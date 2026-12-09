@@ -207,24 +207,27 @@
       padding: 18mm 20mm;
       box-shadow: 0 4px 16px rgba(0,0,0,0.15);
       font-family: 'Times New Roman', Times, serif;
-      font-size: 11.5pt;
+      font-size: 12pt;
       line-height: 1.45;
       color: #000;
       display: flex;
       flex-direction: column;
     }
     .paper.hidden { display: none; }
-    .kop { text-align: center; border-bottom: 3px double #000; padding-bottom: 8px; margin-bottom: 16px; }
-    .kop h2 { font-size: 13pt; font-weight: bold; }
-    .kop h3 { font-size: 12pt; font-weight: bold; }
-    .judul-surat { text-align: center; margin-bottom: 14px; }
+    .kop { text-align: center; margin-bottom: 14px; }
+    .kop h2 { font-size: 12.5pt; font-weight: bold; }
+    .kop h3 { font-size: 12.5pt; font-weight: bold; }
+    .judul-surat { text-align: center; margin-bottom: 16px; }
     .judul-surat .title { font-weight: bold; text-decoration: underline; font-size: 12pt; }
-    .section-table { width: 100%; border-collapse: collapse; margin-bottom: 12px; }
+    .judul-surat .nomor { font-weight: bold; }
+    .section-table { width: 100%; border-collapse: collapse; margin-bottom: 14px; }
     .section-table td { vertical-align: top; padding: 2px 4px; text-align: justify; }
-    .center-bold { text-align: center; font-weight: bold; margin: 10px 0; }
+    .menimbang-sub { width: 100%; border-collapse: collapse; }
+    .menimbang-sub td { vertical-align: top; padding: 1px 2px; text-align: justify; }
+    .center-bold { text-align: center; font-weight: bold; margin: 14px 0; }
     .ttd-wrap { margin-top: 24px; display: flex; justify-content: flex-end; }
-    .ttd-box { width: 52%; text-align: left; }
-    .ttd-space { height: 58px; }
+    .ttd-box { width: 52%; text-align: center; }
+    .ttd-space { height: 64px; }
     .paper-footer {
       margin-top: auto;
       padding-top: 14px;
@@ -306,17 +309,16 @@
               <th>Visum</th>
               <th>No. Surat Tugas</th>
               <th>Tanggal Surat</th>
-              <th>Nama Petugas</th>
-              <th>NIP</th>
-              <th>Maksud / Kegiatan</th>
-              <th>Wilayah Tugas</th>
+              <th>Nama Petugas (Visum/Ket)</th>
+              <th>Maksud / Tujuan Tugas</th>
+              <th>Wilayah Lampiran</th>
               <th>Waktu Mulai</th>
               <th>Waktu Selesai</th>
               <th>Status</th>
             </tr>
           </thead>
           <tbody id="tableBody">
-            <tr><td colspan="12" style="padding:20px; text-align:center;">Memuat data dari Spreadsheet...</td></tr>
+            <tr><td colspan="11" style="padding:20px; text-align:center;">Memuat data dari Spreadsheet...</td></tr>
           </tbody>
         </table>
       </div>
@@ -336,7 +338,7 @@
                 <th style="width:36px;">No</th>
                 <th>Kecamatan</th>
                 <th>Desa/Kelurahan</th>
-                <th style="width:72px;">Jumlah Sampel</th>
+                <th style="width:72px;">Segmen</th>
                 <th>PPL</th>
                 <th>PML</th>
                 <th style="width:42px;">Aksi</th>
@@ -365,7 +367,7 @@
       </div>
 
       <div class="preview-scroll">
-        <!-- PREVIEW 1: SURAT TUGAS -->
+        <!-- PREVIEW 1: SURAT TUGAS (NAMA & NIP TERLAMPIR) -->
         <div class="paper" id="paperSurat">
           <div class="kop">
             <h2>BADAN PUSAT STATISTIK</h2>
@@ -373,23 +375,34 @@
           </div>
 
           <div class="judul-surat">
-            <div class="title">SURAT TUGAS (<span id="pvTipeHeader">PCL</span>)</div>
-            <div>Nomor: <span id="pvNomor">-</span></div>
+            <div class="title">SURAT TUGAS</div>
+            <div class="nomor">Nomor: <span id="pvNomor">-</span></div>
           </div>
 
           <table class="section-table">
             <tr>
-              <td style="width: 100px;">Menimbang</td>
-              <td style="width: 12px;">:</td>
+              <td style="width: 96px;">Menimbang</td>
+              <td style="width: 14px;">:</td>
               <td>
-                a. Undang-Undang Nomor 16 Tahun 1997 tentang Statistik;<br />
-                b. Peraturan Pemerintah Nomor 51 Tahun 1999 tentang Penyelenggaraan Statistik;<br />
-                c. Bahwa untuk kelancaran pelaksanaan kegiatan statistik tersebut, dipandang perlu menugaskan pegawai/mitra Badan Pusat Statistik Kabupaten Lembata yang namanya tercantum dalam lampiran surat tugas ini.
+                <table class="menimbang-sub">
+                  <tr>
+                    <td style="width: 22px;">a.</td>
+                    <td>Undang-Undang Nomor 16 Tahun 1997 tentang Statistik;</td>
+                  </tr>
+                  <tr>
+                    <td>b.</td>
+                    <td>Peraturan Pemerintah Nomor 51 Tahun 1999 tentang Penyelenggaraan Statistik;</td>
+                  </tr>
+                  <tr>
+                    <td>c.</td>
+                    <td>Bahwa untuk kelancaran pelaksanaan kegiatan statistik tersebut, dipandang perlu menugaskan pegawai/mitra Badan Pusat Statistik Kabupaten Lembata yang namanya tercantum dalam lampiran surat tugas ini.</td>
+                  </tr>
+                </table>
               </td>
             </tr>
           </table>
 
-          <div>Yang bertandatangan di bawah ini:</div>
+          <div style="margin-top: 8px;">Yang bertandatangan di bawah ini:</div>
           <div class="center-bold">
             KEPALA BADAN PUSAT STATISTIK<br />
             KABUPATEN LEMBATA
@@ -397,10 +410,9 @@
           <div style="margin-bottom: 8px;">memberi tugas kepada:</div>
 
           <table class="section-table">
-            <tr><td style="width:140px;">Nama</td><td style="width:12px;">:</td><td><strong id="pvNama">-</strong></td></tr>
-            <tr><td>NIP</td><td>:</td><td id="pvNip">-</td></tr>
+            <tr><td style="width:150px;">Nama</td><td style="width:12px;">:</td><td>Terlampir</td></tr>
+            <tr><td>NIP</td><td>:</td><td>Terlampir</td></tr>
             <tr><td>Tujuan Tugas</td><td>:</td><td id="pvMaksud">-</td></tr>
-            <tr><td>Wilayah Tugas</td><td>:</td><td id="pvWilayah">-</td></tr>
             <tr><td>Waktu Pelaksanaan</td><td>:</td><td id="pvWaktu">-</td></tr>
           </table>
 
@@ -481,7 +493,7 @@
           <div id="pvVisumTableContainer"></div>
 
           <div class="ttd-wrap" style="margin-top:32px;">
-            <div class="ttd-box" style="text-align:center;">
+            <div class="ttd-box">
               <div>Kepala Badan Pusat Statistik<br />Kabupaten Lembata</div>
               <div class="ttd-space"></div>
               <div><u>Muhamad Sukin SST, M.Stat</u></div>
@@ -500,7 +512,6 @@
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbzm_TbqBdUoqGCRYtLjCUF1xyB0SctGsnqcAENh9BC6VNzw_E_vfAzvmKE1_v5ky9NQ/exec';
-    /*const API_URL = 'https://script.google.com/macros/s/AKfycbwwhujDz940hUq0f48APA50clM4iA60PXyMa-9uZdW1ONB1Gus-Vy-VbIk7bK8_poEj/exec';*/
 
     let allRows = [];
     let selectedIdx = -1;
@@ -550,7 +561,7 @@
       } catch (err) {
         setStatus('Error: ' + err.message);
         document.getElementById('tableBody').innerHTML =
-          '<tr><td colspan="12" style="padding:20px; color:#b91c1c;">Gagal terhubung ke Apps Script: ' + escapeHtml(err.message) + '</td></tr>';
+          '<tr><td colspan="11" style="padding:20px; color:#b91c1c;">Gagal terhubung ke Apps Script: ' + escapeHtml(err.message) + '</td></tr>';
       }
     }
 
@@ -568,7 +579,7 @@
       tbody.innerHTML = '';
 
       if (allRows.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="12" style="padding:20px; text-align:center; color:#64748b;">Belum ada data. Klik <strong>+ Tambah Surat</strong>.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="11" style="padding:20px; text-align:center; color:#64748b;">Belum ada data. Klik <strong>+ Tambah Surat</strong>.</td></tr>';
         return;
       }
 
@@ -598,9 +609,8 @@
           </td>
           <td><input class="cell-input" value="${escapeHtml(row.noSurtug)}" oninput="updateField(${idx}, 'noSurtug', this.value)" /></td>
           <td><input class="cell-input" value="${escapeHtml(row.tanggalSurat)}" oninput="updateField(${idx}, 'tanggalSurat', this.value)" /></td>
-          <td><input class="cell-input" value="${escapeHtml(row.namaPetugas)}" oninput="updateField(${idx}, 'namaPetugas', this.value)" /></td>
-          <td><input class="cell-input" value="${escapeHtml(row.nip)}" oninput="updateField(${idx}, 'nip', this.value)" /></td>
-          <td><input class="cell-input" style="min-width:170px" value="${escapeHtml(row.maksud)}" oninput="updateField(${idx}, 'maksud', this.value)" /></td>
+          <td><input class="cell-input" placeholder="Opsional / Visum" value="${escapeHtml(row.namaPetugas)}" oninput="updateField(${idx}, 'namaPetugas', this.value)" /></td>
+          <td><input class="cell-input" style="min-width:190px" value="${escapeHtml(row.maksud)}" oninput="updateField(${idx}, 'maksud', this.value)" /></td>
           <td><input class="cell-input" value="${escapeHtml(row.wilayahTugas)}" oninput="updateField(${idx}, 'wilayahTugas', this.value)" /></td>
           <td><input class="cell-input" value="${escapeHtml(row.waktuMulai)}" oninput="updateField(${idx}, 'waktuMulai', this.value)" /></td>
           <td><input class="cell-input" value="${escapeHtml(row.waktuSelesai)}" oninput="updateField(${idx}, 'waktuSelesai', this.value)" /></td>
@@ -649,7 +659,7 @@
       }
 
       const list = row.lampiran || [];
-      titleEl.textContent = `Daftar Wilayah Lampiran: ${row.namaPetugas || 'Baris #' + (selectedIdx + 1)} (${list.length} baris)`;
+      titleEl.textContent = `Daftar Wilayah Lampiran: ${row.noSurtug || 'Baris #' + (selectedIdx + 1)} (${list.length} baris)`;
 
       if (list.length === 0) {
         tbody.innerHTML = '<tr><td colspan="7" style="padding:14px; text-align:center; color:#64748b;">Belum ada wilayah. Klik <strong>+ Tambah Wilayah</strong> (2 wilayah = 2 baris, 3 wilayah = 3 baris, dst).</td></tr>';
@@ -679,9 +689,7 @@
 
       const last = row.lampiran.length > 0 ? row.lampiran[row.lampiran.length - 1] : null;
       const defaultPpl = last ? last.ppl : (row.tipeSurat === 'PCL' ? row.namaPetugas : '');
-      const defaultPml = last ? last.pml : (row.tipeSurat === 'PML'
-        ? (row.namaPetugas + (row.nip && row.nip !== '-' ? ' (' + row.nip.replace(/\s+/g, '') + ')' : ''))
-        : '');
+      const defaultPml = last ? last.pml : (row.tipeSurat === 'PML' ? row.namaPetugas : '');
 
       row.lampiran.push({
         kecamatan: last ? last.kecamatan : '',
@@ -702,7 +710,7 @@
       allRows[selectedIdx].lampiran[wIdx][field] = value;
       allRows[selectedIdx]._dirty = true;
       markRowStatusCell(selectedIdx);
-      renderLampiranPreview();
+      renderPreview();
     }
 
     function removeWilayahRow(wIdx) {
@@ -719,16 +727,22 @@
       const row = allRows[selectedIdx];
       document.getElementById('badgeCountWilayah').textContent = row && row.lampiran ? row.lampiran.length : 0;
 
-      if (!row) return;
+      if (!row) {
+        ['pvNomor', 'pvMaksud', 'pvWaktu', 'pvTanggal', 'pvLampNomor', 'pvLampTanggal', 'pvLampKegiatan', 'pvLampWilayah', 'pvVisumNama', 'pvVisumNomor', 'pvVisumTanggal'].forEach(id => {
+          document.getElementById(id).textContent = '-';
+        });
+        document.getElementById('pvVisumKegiatan').textContent = '-';
+        document.getElementById('pvLampiranBody').innerHTML = '<tr><td colspan="6" class="c" style="padding:18px; color:#64748b;">Tambahkan surat & wilayah untuk melihat preview lampiran.</td></tr>';
+        document.getElementById('pvVisumTableContainer').innerHTML = '';
+        document.getElementById('resultLinks').innerHTML = '';
+        return;
+      }
+
       const waktu = (row.waktuMulai || '-') + (row.waktuSelesai ? ' s.d. ' + row.waktuSelesai : '');
 
-      // Tab Surat Tugas
-      document.getElementById('pvTipeHeader').textContent = row.tipeSurat;
+      // Tab Surat Tugas (Nama & NIP otomatis Terlampir)
       document.getElementById('pvNomor').textContent = row.noSurtug || '-';
-      document.getElementById('pvNama').textContent = row.namaPetugas || '-';
-      document.getElementById('pvNip').textContent = row.nip || '-';
       document.getElementById('pvMaksud').textContent = row.maksud || '-';
-      document.getElementById('pvWilayah').textContent = row.wilayahTugas || '-';
       document.getElementById('pvWaktu').textContent = waktu;
       document.getElementById('pvTanggal').textContent = row.tanggalSurat || '-';
 
@@ -740,8 +754,14 @@
       renderLampiranPreview();
 
       // Tab Visum
+      let namaVisum = (row.namaPetugas || '').trim();
+      if (!namaVisum && row.lampiran && row.lampiran.length > 0) {
+        namaVisum = row.tipeSurat === 'PML'
+          ? (row.lampiran[0].pml || row.lampiran[0].ppl || '')
+          : (row.lampiran[0].ppl || row.lampiran[0].pml || '');
+      }
       document.getElementById('pvVisumKegiatan').textContent = row.maksud || 'KEGIATAN STATISTIK';
-      document.getElementById('pvVisumNama').textContent = row.namaPetugas || '-';
+      document.getElementById('pvVisumNama').textContent = namaVisum || '-';
       document.getElementById('pvVisumNomor').textContent = row.noSurtug || '-';
       document.getElementById('pvVisumTanggal').textContent = row.tanggalSurat || '-';
 
@@ -778,7 +798,6 @@
       }
 
       const list = row.lampiran;
-      // Hitung rowspan otomatis untuk PPL & PML yang berurutan sama
       const pplSpans = computeRowSpans(list.map(x => (x.ppl || '').trim()));
       const pmlSpans = computeRowSpans(list.map(x => (x.pml || '').trim()));
 
@@ -792,12 +811,8 @@
         html += `<td class="l">${escapeHtml(item.kecamatan)}</td>`;
         html += `<td class="l">${escapeHtml(item.desa)}</td>`;
         html += `<td class="c">${escapeHtml(item.segmen)}</td>`;
-        if (pplSpans[i] > 0) {
-          html += `<td class="c" rowspan="${pplSpans[i]}">${escapeHtml(item.ppl)}</td>`;
-        }
-        if (pmlSpans[i] > 0) {
-          html += `<td class="c" rowspan="${pmlSpans[i]}">${escapeHtml(item.pml)}</td>`;
-        }
+        if (pplSpans[i] > 0) html += `<td class="c" rowspan="${pplSpans[i]}">${escapeHtml(item.ppl)}</td>`;
+        if (pmlSpans[i] > 0) html += `<td class="c" rowspan="${pmlSpans[i]}">${escapeHtml(item.pml)}</td>`;
         html += '</tr>';
       });
 
@@ -829,14 +844,14 @@
       allRows.push({
         rowIndex: null,
         tipeSurat: 'PCL',
-        tipeVisum: 'VISUM1',
+        tipeVisum: 'NONE',
         noSurtug: `B-${nextNo}/53083/VS.330/12/2026`,
         tanggalSurat: '09 Desember 2026',
         namaPetugas: '',
         nip: '-',
         jabatan: 'Mitra BPS',
         maksud: '',
-        wilayahTugas: 'Kabupaten Lembata',
+        wilayahTugas: 'Wilayah Kabupaten Lembata',
         waktuMulai: '',
         waktuSelesai: '',
         lampiran: [],
@@ -851,7 +866,7 @@
       renderTable();
       renderLampiranEditor();
       renderPreview();
-      setStatus('Surat baru ditambahkan. Klik "+ Tambah Wilayah" di kiri bawah untuk mengisi baris lampiran.');
+      setStatus('Surat baru ditambahkan. Isi Nomor & Tujuan Tugas, lalu klik "+ Tambah Wilayah" untuk daftar petugas di lampiran.');
     }
 
     async function postToAppsScript(payload) {
@@ -888,7 +903,7 @@
     async function deleteSelectedRow() {
       if (selectedIdx < 0) return alert('Pilih baris yang ingin dihapus.');
       const row = allRows[selectedIdx];
-      if (!confirm('Hapus surat "' + (row.namaPetugas || 'Draft') + '"?')) return;
+      if (!confirm('Hapus surat "' + (row.noSurtug || 'Draft') + '"?')) return;
 
       if (!row.rowIndex) {
         allRows.splice(selectedIdx, 1);
@@ -916,14 +931,14 @@
     async function generateSurat() {
       if (selectedIdx < 0) return alert('Pilih baris surat terlebih dahulu.');
       const row = allRows[selectedIdx];
-      if (!row.namaPetugas || !row.noSurtug) {
-        return alert('Nomor Surat dan Nama Petugas wajib diisi.');
+      if (!row.noSurtug) {
+        return alert('Nomor Surat Tugas wajib diisi sebelum generate.');
       }
 
       const btn = document.getElementById('btnGenerate');
       btn.disabled = true;
       btn.textContent = 'Memproses...';
-      setStatus('Membuat Surat Tugas, Tabel Lampiran (' + (row.lampiran.length) + ' baris), & PDF...');
+      setStatus('Membuat Surat Tugas, Lampiran (' + row.lampiran.length + ' baris), & PDF...');
 
       try {
         const json = await postToAppsScript({ action: 'generate', rowIndex: row.rowIndex, data: row });
