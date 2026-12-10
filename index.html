@@ -438,7 +438,17 @@
       font-weight: 600;
       color: var(--primary);
       background: #fff;
-      max-width: 280px;
+      max-width: 250px;
+    }
+    .ttd-select {
+      border-color: #93c5fd !important;
+      background: #eff6ff !important;
+      color: #1e3a8a !important;
+    }
+    .ttd-select.active-ttd {
+      border-color: #16a34a !important;
+      background: #f0fdf4 !important;
+      color: #166534 !important;
     }
 
     .rangkap-bar {
@@ -505,7 +515,22 @@
     .center-bold { text-align: center; font-weight: bold; margin: 12px 0; }
     .ttd-wrap { margin-top: 22px; display: flex; justify-content: flex-end; }
     .ttd-box { width: 52%; text-align: center; }
-    .ttd-space { height: 58px; }
+    .ttd-space {
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: visible;
+    }
+    .ttd-space img.ttd-img {
+      height: 76px;
+      width: auto;
+      max-width: 170px;
+      object-fit: contain;
+      display: block;
+      mix-blend-mode: multiply;
+      pointer-events: none;
+    }
     .paper-footer {
       margin-top: auto;
       padding-top: 10px;
@@ -902,7 +927,7 @@
         </div>
       </section>
 
-      <!-- RIGHT PANEL: PREVIEW, CETAK LANGSUNG & GENERATE SURAT TUGAS -->
+      <!-- RIGHT PANEL: PREVIEW, VERSI TTD, CETAK LANGSUNG & GENERATE SURAT TUGAS -->
       <section class="panel-right">
         <div class="preview-bar">
           <div class="tab-group">
@@ -921,14 +946,20 @@
           </div>
         </div>
 
-        <!-- Bar Pilihan Cetak Langsung (Semua / Per Nama Petugas) -->
+        <!-- Bar Versi TTD Kepala BPS + Pilihan Cetak Langsung -->
         <div class="print-bar">
           <div class="print-bar-group">
-            <strong style="color:#334155;">Cetak Langsung:</strong>
+            <strong style="color:#334155;">Versi TTD:</strong>
+            <select id="surtugTtdMode" class="ttd-select" onchange="onChangeTtdMode()" title="Pilih versi tanda tangan Kepala BPS untuk Preview, Cetak & Generate">
+              <option value="WITHOUT">Tanpa TTD Kepala BPS</option>
+              <option value="WITH">Dengan TTD Kepala BPS</option>
+            </select>
+          </div>
+          <div class="print-bar-group">
+            <strong style="color:#334155;">Cetak:</strong>
             <select id="printTargetSelect" title="Pilih dokumen yang akan dicetak langsung"></select>
             <button class="btn btn-primary btn-sm" onclick="printSuratTugas()">Cetak</button>
           </div>
-          <span style="font-size:11px; color:#64748b;">Bebas header/URL browser otomatis (A4 penuh)</span>
         </div>
 
         <div class="rangkap-bar">
@@ -982,7 +1013,7 @@
               <div class="ttd-box">
                 <div>Lewoleba, <span id="pvTanggal">-</span></div>
                 <div><strong>Kepala Badan Pusat Statistik<br />Kabupaten Lembata,</strong></div>
-                <div class="ttd-space"></div>
+                <div class="ttd-space" id="pvSuratTtdSpace"></div>
                 <div><strong><u>Muhamad Sukin, SST, M.Stat</u></strong></div>
                 <div><strong>NIP. 198710192010121004</strong></div>
               </div>
@@ -1041,7 +1072,7 @@
             <div class="ttd-wrap" style="margin-top:26px;">
               <div class="ttd-box">
                 <div>Kepala Badan Pusat Statistik<br />Kabupaten Lembata</div>
-                <div class="ttd-space"></div>
+                <div class="ttd-space" id="pvDkTtdSpace"></div>
                 <div><u>Muhamad Sukin, SST, M.Stat</u></div>
                 <div>NIP. 198710192010121004</div>
               </div>
@@ -1331,6 +1362,7 @@
     let mitraSet = new Set();
     let masterWilayah = { kecamatanList: [], desaByKecamatan: {}, allRows: [] };
     let logoBpsDataUri = '';
+    let ttdKepalaDataUri = '';
 
     let selectedIdx = -1;
     let activeMode = 'surtug';
@@ -1339,6 +1371,35 @@
     let kakDraftLines = [];
     let bulkExtraRpdId = '';
     let lastKakResult = null;
+
+    /* =====================================================================
+     * HELPER TANDA TANGAN KEPALA BPS (DENGAN / TANPA TTD)
+     * ===================================================================== */
+    function isWithTtdKepala() {
+      const el = document.getElementById('surtugTtdMode');
+      return el ? el.value === 'WITH' : false;
+    }
+
+    function getTtdKepalaInnerHtml() {
+      if (isWithTtdKepala() && ttdKepalaDataUri) {
+        return `<img class="ttd-img" src="${ttdKepalaDataUri}" alt="TTD Kepala BPS" />`;
+      }
+      return '';
+    }
+
+    function onChangeTtdMode() {
+      const el = document.getElementById('surtugTtdMode');
+      const withTtd = isWithTtdKepala();
+      el.classList.toggle('active-ttd', withTtd);
+      if (withTtd && !ttdKepalaDataUri) {
+        setStatus('Mode "Dengan TTD Kepala BPS" aktif — klik "Muat Ulang" setelah deploy Code.gs terbaru agar gambar TTD dari Drive tampil.');
+      } else {
+        setStatus(withTtd
+          ? 'Mode aktif: Dengan TTD Kepala BPS (berlaku untuk Preview, Cetak Langsung & Generate).'
+          : 'Mode aktif: Tanpa TTD Kepala BPS (ruang tanda tangan kosong untuk tanda tangan basah).');
+      }
+      renderSurtugPreview();
+    }
 
     /* =====================================================================
      * HELPER TANGGAL KALENDER <-> FORMAT INDONESIA ("10 Desember 2026")
@@ -1423,7 +1484,7 @@
 
     /* =====================================================================
      * CETAK LANGSUNG (SEMUA RANGKAP / PER NAMA PETUGAS / TAB AKTIF)
-     * BEBAS HEADER & FOOTER BAWAAN BROWSER — KOLOM LEBAR PENUH A4
+     * DENGAN / TANPA TTD KEPALA BPS — BEBAS HEADER/FOOTER BROWSER
      * ===================================================================== */
     function buildLampiranRowsHtml(row) {
       if (!row || !row.lampiran || row.lampiran.length === 0) {
@@ -1517,7 +1578,7 @@
             <div class="ttd-box">
               <div>Lewoleba, ${escapeHtml(row.tanggalSurat || '-')}</div>
               <div><strong>Kepala Badan Pusat Statistik<br />Kabupaten Lembata,</strong></div>
-              <div class="ttd-space"></div>
+              <div class="ttd-space">${getTtdKepalaInnerHtml()}</div>
               <div><strong><u>Muhamad Sukin, SST, M.Stat</u></strong></div>
               <div><strong>NIP. 198710192010121004</strong></div>
             </div>
@@ -1582,7 +1643,7 @@
           <div class="ttd-wrap" style="margin-top:26px;">
             <div class="ttd-box">
               <div>Kepala Badan Pusat Statistik<br />Kabupaten Lembata</div>
-              <div class="ttd-space"></div>
+              <div class="ttd-space">${getTtdKepalaInnerHtml()}</div>
               <div><u>Muhamad Sukin, SST, M.Stat</u></div>
               <div>NIP. 198710192010121004</div>
             </div>
@@ -2118,6 +2179,9 @@
         const hb = document.getElementById('hdrLogoBerakhlak');
         hb.src = logos.berakhlak; hb.style.display = 'inline-block'; anyHdr = true;
       }
+      if (logos.ttdKepala) {
+        ttdKepalaDataUri = logos.ttdKepala;
+      }
       if (anyHdr) document.getElementById('headerLogos').style.display = 'flex';
     }
 
@@ -2186,7 +2250,7 @@
     }
 
     async function loadData() {
-      setStatus('Memuat Database, RPD, Master Wilayah, Pegawai, Mitra, Preset & Arsip KAK...');
+      setStatus('Memuat Database, RPD, Master Wilayah, Pegawai, Mitra, TTD, Preset & Arsip KAK...');
       try {
         const res = await fetch(API_URL);
         const json = await res.json();
@@ -2225,7 +2289,8 @@
         renderArsipKak();
         renderRpdMonitor();
 
-        setStatus(`Siap — ${allRows.length} Surat, ${rpdItems.length} RPD, ${masterWilayah.kecamatanList.length} Kec / ${masterWilayah.allRows.length} Desa, ${pegawaiList.length} Pegawai, ${mitraList.length} Mitra.`);
+        const ttdReadyText = ttdKepalaDataUri ? 'TTD Kepala Siap' : 'TTD belum termuat';
+        setStatus(`Siap — ${allRows.length} Surat, ${rpdItems.length} RPD, ${masterWilayah.kecamatanList.length} Kec / ${masterWilayah.allRows.length} Desa, ${pegawaiList.length} Pegawai, ${mitraList.length} Mitra (${ttdReadyText}).`);
       } catch (err) {
         setStatus('Error: ' + err.message);
         document.getElementById('suratListBody').innerHTML =
@@ -2877,6 +2942,11 @@
       document.getElementById('badgeCountWilayah').textContent = row && row.lampiran ? row.lampiran.length : 0;
       updateRangkapInfo();
       renderDownloadBar('surtugResultBar', row);
+
+      const ttdHtml = getTtdKepalaInnerHtml();
+      document.getElementById('pvSuratTtdSpace').innerHTML = ttdHtml;
+      document.getElementById('pvDkTtdSpace').innerHTML = ttdHtml;
+
       if (!row) return;
 
       const waktu = (row.waktuMulai || '-') + (row.waktuSelesai ? ' s.d. ' + row.waktuSelesai : '');
@@ -2911,6 +2981,7 @@
       document.getElementById('pvDkNomor').textContent = row.noSurtug || '-';
       document.getElementById('pvDkTanggal').textContent = row.tanggalSurat || '-';
       document.getElementById('pvDkTableContainer').innerHTML = buildDkTableHtml(spec);
+      document.getElementById('pvDkTtdSpace').innerHTML = getTtdKepalaInnerHtml();
     }
 
     function computeRowSpans(arr) {
@@ -3405,15 +3476,24 @@
 
       const multiRangkap = document.getElementById('chkMultiRangkap').checked;
       const outputFormat = document.getElementById('surtugOutputFormat').value;
+      const withTtdKepala = isWithTtdKepala();
       const totalRangkap = multiRangkap ? extractUniquePetugas(row).length : 1;
+      const ttdInfo = withTtdKepala ? 'Dengan TTD' : 'Tanpa TTD';
 
       const btn = document.getElementById('btnGenerate');
       btn.disabled = true;
       btn.textContent = `Memproses (${totalRangkap} Rangkap)...`;
-      setStatus(`Menyusun paket ${outputFormat.toUpperCase()} (${totalRangkap} rangkap)...`);
+      setStatus(`Menyusun paket ${outputFormat.toUpperCase()} [${ttdInfo}] (${totalRangkap} rangkap)...`);
 
       try {
-        const json = await postApi({ action: 'generate', rowIndex: row.rowIndex, data: row, multiRangkap, outputFormat });
+        const json = await postApi({
+          action: 'generate',
+          rowIndex: row.rowIndex,
+          data: row,
+          multiRangkap,
+          outputFormat,
+          withTtdKepala
+        });
         if (json.status !== 'success') throw new Error(json.message);
 
         row.rowIndex = json.rowIndex;
