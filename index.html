@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WebApp Surat Tugas, Lampiran Dinamis & Visum — BPS Kabupaten Lembata</title>
+  <title>Surat Tugas, Daftar Kunjungan, RPD & KAK — BPS Kabupaten Lembata</title>
   <style>
     :root {
       --primary: #0f4c81;
@@ -11,12 +11,10 @@
       --accent: #16a34a;
       --accent-hover: #15803d;
       --danger: #dc2626;
-      --danger-hover: #b91c1c;
       --bg: #f1f5f9;
       --border: #cbd5e1;
       --text: #1e293b;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
@@ -27,57 +25,70 @@
       flex-direction: column;
       overflow: hidden;
     }
-
     header {
       background: var(--primary);
       color: #fff;
-      padding: 10px 18px;
+      padding: 7px 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+      gap: 10px;
+      flex-wrap: wrap;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.14);
     }
-    header h1 { font-size: 15.5px; font-weight: 600; }
+    .brand-wrap { display: flex; align-items: center; gap: 10px; }
+    .brand-logos { display: flex; align-items: center; gap: 8px; background: #fff; padding: 3px 8px; border-radius: 6px; }
+    .brand-logos img { height: 26px; width: auto; display: none; }
+    header h1 { font-size: 14px; font-weight: 600; }
+    .mode-nav { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .mode-btn {
+      padding: 6px 11px;
+      border: 1px solid rgba(255,255,255,0.35);
+      border-radius: 6px;
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .mode-btn.active { background: #fff; color: var(--primary); border-color: #fff; }
+    header select.tim-select {
+      padding: 5px 8px;
+      border-radius: 6px;
+      border: none;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--primary);
+      background: #fff;
+    }
 
     .btn {
-      padding: 6px 11px;
+      padding: 6px 10px;
       border: none;
       border-radius: 6px;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 5px;
     }
-    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
     .btn-light { background: #fff; color: var(--primary); }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-primary:hover { background: var(--primary-hover); }
     .btn-success { background: var(--accent); color: #fff; }
     .btn-success:hover { background: var(--accent-hover); }
     .btn-danger { background: var(--danger); color: #fff; }
-    .btn-danger:hover { background: var(--danger-hover); }
     .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
-    .btn-sm { padding: 3px 7px; font-size: 11.5px; }
+    .btn-sm { padding: 3px 7px; font-size: 11px; }
 
-    .workspace {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      flex: 1;
-      overflow: hidden;
-    }
-
-    /* Panel Kiri */
-    .panel-left {
-      display: flex;
-      flex-direction: column;
-      border-right: 1px solid var(--border);
-      background: #fff;
-      overflow: hidden;
-    }
+    .view-section { flex: 1; display: none; overflow: hidden; }
+    .view-section.active { display: flex; }
+    .workspace { display: grid; grid-template-columns: 1.18fr 0.82fr; width: 100%; height: 100%; overflow: hidden; }
+    .panel-left { display: flex; flex-direction: column; border-right: 1px solid var(--border); background: #fff; overflow: hidden; }
     .toolbar {
-      padding: 8px 12px;
+      padding: 7px 10px;
       background: #f8fafc;
       border-bottom: 1px solid var(--border);
       display: flex;
@@ -85,62 +96,70 @@
       flex-wrap: wrap;
       align-items: center;
     }
-    .toolbar input[type="text"] {
-      flex: 1;
-      min-width: 150px;
-      padding: 6px 9px;
+    .toolbar input[type="text"], .toolbar select {
+      padding: 5px 8px;
       border: 1px solid var(--border);
       border-radius: 6px;
-      font-size: 12.5px;
+      font-size: 12px;
+      background: #fff;
     }
-    .table-wrap { flex: 1.1; overflow: auto; }
+    .toolbar input[type="text"] { flex: 1; min-width: 130px; }
+
+    .table-wrap { flex: 0.95; overflow: auto; }
     table.db-table { width: 100%; border-collapse: collapse; font-size: 12px; }
     table.db-table th {
       position: sticky;
       top: 0;
       background: #e2e8f0;
       text-align: left;
-      padding: 7px;
+      padding: 6px 5px;
       border-bottom: 1px solid var(--border);
       white-space: nowrap;
       z-index: 2;
     }
-    table.db-table td { padding: 4px 5px; border-bottom: 1px solid #e2e8f0; }
+    table.db-table td { padding: 4px 5px; border-bottom: 1px solid #e2e8f0; vertical-align: middle; }
     table.db-table tr.selected { background: #eff6ff; }
     table.db-table tr:hover { background: #f8fafc; }
 
     .cell-input, .cell-select {
       width: 100%;
-      min-width: 95px;
-      padding: 4px 6px;
+      min-width: 80px;
+      padding: 4px 5px;
       border: 1px solid transparent;
       border-radius: 4px;
       background: transparent;
       font-size: 12px;
       font-family: inherit;
     }
-    .cell-input:focus, .cell-select:focus {
-      outline: none;
-      border-color: var(--primary);
-      background: #fff;
+    .cell-input:focus, .cell-select:focus { outline: none; border-color: var(--primary); background: #fff; }
+    .cell-select { cursor: pointer; }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 99px;
+      font-size: 10.5px;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
     }
-    .cell-select { min-width: 78px; cursor: pointer; }
-    .badge { display: inline-block; padding: 2px 6px; border-radius: 99px; font-size: 10.5px; font-weight: 600; text-decoration: none; white-space: nowrap; }
     .badge-ok { background: #dcfce7; color: #166534; }
     .badge-wait { background: #fef3c7; color: #92400e; }
     .badge-dirty { background: #fee2e2; color: #991b1b; }
+    .badge-gray { background: #e2e8f0; color: #475569; }
+    .badge-blue { background: #dbeafe; color: #1e40af; }
 
-    /* Sub-panel Wilayah Lampiran (Kiri Bawah) */
-    .lampiran-editor {
-      flex: 0.9;
+    .sub-split {
+      flex: 1.05;
       display: flex;
       flex-direction: column;
       border-top: 2px solid var(--primary);
-      background: #f8fafc;
       overflow: hidden;
     }
-    .lampiran-editor-header {
-      padding: 8px 12px;
+    .sub-panel { flex: 1; display: flex; flex-direction: column; overflow: hidden; background: #fff; }
+    .sub-panel + .sub-panel { border-top: 1px solid var(--border); flex: 0.85; }
+    .sub-header {
+      padding: 5px 10px;
       background: #e0f2fe;
       border-bottom: 1px solid var(--border);
       display: flex;
@@ -149,28 +168,53 @@
       gap: 8px;
       flex-wrap: wrap;
     }
-    .lampiran-editor-header strong { font-size: 12.5px; color: #0c4a6e; }
-    .lampiran-table-wrap { flex: 1; overflow: auto; background: #fff; }
-    .lampiran-input {
+    .sub-header.alokasi { background: #f0fdf4; }
+    .sub-header strong { font-size: 11.5px; color: #0c4a6e; }
+    .sub-header.alokasi strong { color: #166534; }
+    .sub-wrap { flex: 1; overflow: auto; }
+
+    .form-input, .form-textarea, .form-select {
       width: 100%;
-      min-width: 85px;
       padding: 4px 6px;
-      border: 1px solid #e2e8f0;
-      border-radius: 4px;
+      border: 1px solid var(--border);
+      border-radius: 5px;
       font-size: 12px;
       font-family: inherit;
     }
-    .lampiran-input:focus { outline: none; border-color: var(--primary); }
+    .form-textarea { resize: vertical; min-height: 46px; }
 
-    /* Panel Kanan */
-    .panel-right {
+    .kak-scroll { flex: 1; overflow: auto; padding: 10px; display: flex; flex-direction: column; gap: 10px; }
+    .card { background: #fff; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+    .card-header {
+      background: #f8fafc;
+      padding: 7px 10px;
+      border-bottom: 1px solid var(--border);
       display: flex;
-      flex-direction: column;
-      background: #e2e8f0;
-      overflow: hidden;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      gap: 8px;
+      flex-wrap: wrap;
     }
+    .card-body { padding: 9px 10px; display: flex; flex-direction: column; gap: 7px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .field-label { font-size: 11px; font-weight: 600; color: #475569; margin-bottom: 2px; display: block; }
+    .bulk-extra-bar {
+      padding: 6px 10px;
+      background: #eff6ff;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+    }
+
+    .panel-right { display: flex; flex-direction: column; background: #e2e8f0; overflow: hidden; }
     .preview-bar {
-      padding: 8px 12px;
+      padding: 7px 10px;
       background: #fff;
       border-bottom: 1px solid var(--border);
       display: flex;
@@ -179,9 +223,9 @@
       gap: 6px;
       flex-wrap: wrap;
     }
-    .tab-group { display: flex; gap: 5px; }
+    .tab-group { display: flex; gap: 4px; flex-wrap: wrap; }
     .tab-btn {
-      padding: 6px 10px;
+      padding: 5px 9px;
       border: 1px solid var(--border);
       background: #f8fafc;
       border-radius: 6px;
@@ -191,76 +235,91 @@
     }
     .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-    .preview-scroll {
-      flex: 1;
-      overflow: auto;
-      padding: 18px;
+    .rangkap-bar {
+      padding: 6px 10px;
+      background: #f0fdf4;
+      border-bottom: 1px solid #bbf7d0;
+      font-size: 11.5px;
+      color: #166534;
       display: flex;
-      justify-content: center;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
+    .rangkap-bar label { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; cursor: pointer; }
+    .preview-scroll { flex: 1; overflow: auto; padding: 14px; display: flex; justify-content: center; }
 
-    /* Kertas A4 */
     .paper {
       width: 210mm;
       min-height: 297mm;
       background: #fff;
-      padding: 18mm 20mm;
+      padding: 15mm 18mm;
       box-shadow: 0 4px 16px rgba(0,0,0,0.15);
       font-family: 'Times New Roman', Times, serif;
-      font-size: 12pt;
+      font-size: 11.5pt;
       line-height: 1.45;
       color: #000;
       display: flex;
       flex-direction: column;
     }
     .paper.hidden { display: none; }
-    .kop { text-align: center; margin-bottom: 14px; }
-    .kop h2 { font-size: 12.5pt; font-weight: bold; }
-    .kop h3 { font-size: 12.5pt; font-weight: bold; }
-    .judul-surat { text-align: center; margin-bottom: 16px; }
+    .kop { text-align: center; margin-bottom: 12px; }
+    .kop img { height: 56px; width: auto; margin-bottom: 4px; display: none; }
+    .kop h2, .kop h3 { font-size: 12.5pt; font-weight: bold; }
+    .judul-surat { text-align: center; margin-bottom: 12px; }
     .judul-surat .title { font-weight: bold; text-decoration: underline; font-size: 12pt; }
     .judul-surat .nomor { font-weight: bold; }
-    .section-table { width: 100%; border-collapse: collapse; margin-bottom: 14px; }
+    .section-table { width: 100%; border-collapse: collapse; margin-bottom: 12px; }
     .section-table td { vertical-align: top; padding: 2px 4px; text-align: justify; }
     .menimbang-sub { width: 100%; border-collapse: collapse; }
     .menimbang-sub td { vertical-align: top; padding: 1px 2px; text-align: justify; }
-    .center-bold { text-align: center; font-weight: bold; margin: 14px 0; }
-    .ttd-wrap { margin-top: 24px; display: flex; justify-content: flex-end; }
+    .center-bold { text-align: center; font-weight: bold; margin: 12px 0; }
+    .ttd-wrap { margin-top: 22px; display: flex; justify-content: flex-end; }
     .ttd-box { width: 52%; text-align: center; }
-    .ttd-space { height: 64px; }
+    .ttd-space { height: 58px; }
     .paper-footer {
       margin-top: auto;
-      padding-top: 14px;
+      padding-top: 10px;
       border-top: 1px solid #cbd5e1;
       text-align: center;
       font-size: 9pt;
     }
 
-    /* Tabel Lampiran Preview */
-    .lampiran-meta { display: flex; justify-content: flex-end; margin-bottom: 14px; }
+    .lampiran-meta { display: flex; justify-content: flex-end; margin-bottom: 12px; }
     .lampiran-meta table { font-size: 11pt; border-collapse: collapse; }
     .lampiran-meta td { padding: 1px 4px; }
-    .lampiran-title { text-align: center; font-weight: bold; margin-bottom: 14px; font-size: 11.5pt; }
-    .lampiran-doc-table { width: 100%; border-collapse: collapse; font-size: 10.5pt; }
-    .lampiran-doc-table th, .lampiran-doc-table td {
-      border: 1px solid #000;
-      padding: 4px 6px;
-      vertical-align: middle;
+    .lampiran-title { text-align: center; font-weight: bold; margin-bottom: 12px; font-size: 11.5pt; }
+    .doc-table { width: 100%; border-collapse: collapse; font-size: 9.5pt; margin: 8px 0 12px; }
+    .doc-table th, .doc-table td { border: 1px solid #000; padding: 4px 5px; vertical-align: middle; }
+    .doc-table thead th { background: #d9d9d9; font-weight: bold; text-align: center; }
+    .doc-table tr.subhead th { background: #fff; font-style: italic; font-weight: normal; }
+    .doc-table tr.ma-row td { background: #e0f2fe; font-weight: bold; text-align: left; }
+    .doc-table tr.sub-row td { background: #f1f5f9; font-weight: bold; }
+    .doc-table tr.tot-row td { background: #cbd5e1; font-weight: bold; }
+    .doc-table td.c { text-align: center; }
+    .doc-table td.r { text-align: right; }
+    .doc-table td.l { text-align: left; }
+    .doc-table td.shaded { background: #bfbfbf; }
+
+    .kak-bab { font-weight: bold; margin-top: 10px; margin-bottom: 3px; }
+    .kak-para { text-align: justify; white-space: pre-line; margin-bottom: 6px; font-size: 10.5pt; }
+
+    .dk-paper { font-family: Arial, Helvetica, sans-serif; font-size: 10.5pt; }
+    .dk-table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    .dk-table th, .dk-table td { border: 1px solid #000; padding: 6px; text-align: center; }
+    .dk-table td.tall { height: 68px; }
+    .dk-table td.med { height: 30px; }
+
+    .full-dashboard { width: 100%; height: 100%; padding: 12px; overflow: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .revisi-alert {
+      background: #fef2f2;
+      border-bottom: 1px solid #fecaca;
+      color: #991b1b;
+      padding: 7px 10px;
+      font-size: 11.5px;
+      display: none;
     }
-    .lampiran-doc-table thead tr:first-child th { background: #d9d9d9; font-weight: bold; text-align: center; }
-    .lampiran-doc-table thead tr:nth-child(2) th { font-style: italic; font-weight: normal; text-align: center; }
-    .lampiran-doc-table td.c { text-align: center; }
-    .lampiran-doc-table td.l { text-align: left; }
-    .lampiran-doc-table tr.total-row td { font-weight: bold; text-align: center; }
-    .lampiran-doc-table td.shaded { background: #bfbfbf; }
-
-    /* Tabel Visum */
-    .visum-paper { font-family: Arial, Helvetica, sans-serif; font-size: 10.5pt; }
-    .visum-table { width: 100%; border-collapse: collapse; margin-top: 14px; }
-    .visum-table th, .visum-table td { border: 1px solid #000; padding: 6px; text-align: center; }
-    .visum-table td.tall { height: 68px; }
-    .visum-table td.med { height: 32px; }
-
     .status-bar {
       padding: 6px 14px;
       background: #1e293b;
@@ -276,7 +335,7 @@
 
     @media print {
       body { height: auto; overflow: visible; background: #fff; }
-      header, .panel-left, .preview-bar, .status-bar { display: none !important; }
+      header, .panel-left, .preview-bar, .rangkap-bar, .status-bar { display: none !important; }
       .workspace { display: block; }
       .panel-right, .preview-scroll { padding: 0; overflow: visible; background: #fff; }
       .paper { box-shadow: none; margin: 0; width: 100%; min-height: auto; }
@@ -284,225 +343,473 @@
   </style>
 </head>
 <body>
+  <datalist id="dlAllPetugas"></datalist>
+  <datalist id="dlPegawai"></datalist>
+  <datalist id="dlMitra"></datalist>
 
   <header>
-    <h1>WebApp Surat Tugas, Lampiran Dinamis & Visum — BPS Kabupaten Lembata</h1>
-    <button class="btn btn-light" onclick="loadData()">Muat Ulang Data</button>
+    <div class="brand-wrap">
+      <div class="brand-logos" id="headerLogos" style="display:none;">
+        <img id="hdrLogoBps" alt="BPS" />
+        <img id="hdrLogoBerakhlak" alt="BerAKHLAK" />
+      </div>
+      <h1>Surat Tugas, Daftar Kunjungan, RPD & KAK — BPS Kabupaten Lembata</h1>
+    </div>
+    <div class="mode-nav">
+      <select class="tim-select" id="activeTimFilter" onchange="onChangeTimFilter()" title="Filter Tim Kerja RPD">
+        <option value="Tim Produksi" selected>Tim Produksi (Default)</option>
+        <option value="Tim Distribusi">Tim Distribusi</option>
+        <option value="Tim Sosial">Tim Sosial</option>
+        <option value="Tim Nerwilis">Tim Nerwilis</option>
+        <option value="Tim IPDS">Tim IPDS</option>
+        <option value="Tim Umum">Tim Umum</option>
+        <option value="ALL">Semua Tim</option>
+      </select>
+      <button class="mode-btn active" id="navSurtug" onclick="switchMode('surtug')">1. Surat Tugas</button>
+      <button class="mode-btn" id="navKak" onclick="switchMode('kak')">2. Mode Buat KAK (<span id="countBelumKak">0</span>)</button>
+      <button class="mode-btn" id="navArsip" onclick="switchMode('arsip')">3. Arsip KAK & Monitor RPD</button>
+      <button class="btn btn-light" onclick="loadData()">Muat Ulang</button>
+    </div>
   </header>
 
-  <div class="workspace">
-    <!-- PANEL KIRI -->
-    <section class="panel-left">
-      <div class="toolbar">
-        <input type="text" id="searchInput" placeholder="Cari nama, nomor surat, kegiatan..." oninput="renderTable()" />
-        <button class="btn btn-outline" onclick="addNewRow()">+ Tambah Surat</button>
-        <button class="btn btn-primary" id="btnSave" onclick="saveSelectedRow()">Simpan Edit</button>
-        <button class="btn btn-danger" id="btnDelete" onclick="deleteSelectedRow()">Hapus</button>
-      </div>
-
-      <div class="table-wrap">
-        <table class="db-table">
-          <thead>
-            <tr>
-              <th>#</th>
-              <th>Tipe</th>
-              <th>Visum</th>
-              <th>No. Surat Tugas</th>
-              <th>Tanggal Surat</th>
-              <th>Nama Petugas (Visum/Ket)</th>
-              <th>Maksud / Tujuan Tugas</th>
-              <th>Wilayah Lampiran</th>
-              <th>Waktu Mulai</th>
-              <th>Waktu Selesai</th>
-              <th>Status</th>
-            </tr>
-          </thead>
-          <tbody id="tableBody">
-            <tr><td colspan="11" style="padding:20px; text-align:center;">Memuat data dari Spreadsheet...</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <!-- EDITOR WILAYAH LAMPIRAN DINAMIS -->
-      <div class="lampiran-editor">
-        <div class="lampiran-editor-header">
-          <strong id="lampiranEditorTitle">Daftar Wilayah Lampiran (Pilih baris surat di atas)</strong>
-          <div style="display:flex; gap:6px;">
-            <button class="btn btn-primary btn-sm" onclick="addWilayahRow()">+ Tambah Wilayah</button>
-          </div>
+  <div class="view-section active" id="viewWorkspace">
+    <div class="workspace">
+      <section class="panel-left" id="leftSurtug">
+        <div class="toolbar">
+          <input type="text" id="searchInput" placeholder="Cari nomor, petugas, kegiatan..." oninput="renderTable()" />
+          <select id="filterKakStatus" onchange="renderTable()">
+            <option value="ALL">Semua Status KAK</option>
+            <option value="BELUM">Belum KAK</option>
+            <option value="SUDAH">Sudah KAK</option>
+          </select>
+          <label style="font-size:11.5px; display:inline-flex; align-items:center; gap:4px; cursor:pointer;">
+            <input type="checkbox" id="chkShowAllRpd" onchange="renderTable()" /> Semua RPD
+          </label>
+          <button class="btn btn-outline" onclick="addNewRow()">+ Tambah Surat</button>
+          <button class="btn btn-primary" id="btnSave" onclick="saveSelectedRow()">Simpan Edit</button>
+          <button class="btn btn-danger" id="btnDelete" onclick="deleteSelectedRow()">Hapus</button>
         </div>
-        <div class="lampiran-table-wrap">
+
+        <div class="table-wrap">
           <table class="db-table">
             <thead>
               <tr>
-                <th style="width:36px;">No</th>
-                <th>Kecamatan</th>
-                <th>Desa/Kelurahan</th>
-                <th style="width:72px;">Segmen</th>
-                <th>PPL</th>
-                <th>PML</th>
-                <th style="width:42px;">Aksi</th>
+                <th>#</th>
+                <th>Daftar Kunjungan PPL</th>
+                <th>Daftar Kunjungan PML</th>
+                <th>RPD PPL (Honor / Translok)</th>
+                <th style="width:56px;">Tot PPL</th>
+                <th>RPD PML (Translok / Honor)</th>
+                <th style="width:56px;">Tot PML</th>
+                <th>No. Surat Tugas</th>
+                <th>Tanggal</th>
+                <th>Maksud / Tujuan</th>
+                <th>Wilayah</th>
+                <th>Mulai</th>
+                <th>Selesai</th>
+                <th>Paket File</th>
+                <th>Status KAK</th>
               </tr>
             </thead>
-            <tbody id="lampiranEditorBody">
-              <tr><td colspan="7" style="padding:14px; text-align:center; color:#64748b;">Belum ada wilayah. Klik "+ Tambah Wilayah".</td></tr>
+            <tbody id="tableBody">
+              <tr><td colspan="15" style="padding:20px; text-align:center;">Memuat data...</td></tr>
             </tbody>
           </table>
         </div>
-      </div>
-    </section>
 
-    <!-- PANEL KANAN: PREVIEW -->
-    <section class="panel-right">
-      <div class="preview-bar">
-        <div class="tab-group">
-          <button class="tab-btn active" id="tabSurat" onclick="switchPreviewTab('surat')">Surat Tugas</button>
-          <button class="tab-btn" id="tabLampiran" onclick="switchPreviewTab('lampiran')">Lampiran (<span id="badgeCountWilayah">0</span>)</button>
-          <button class="tab-btn" id="tabVisum" onclick="switchPreviewTab('visum')">Visum</button>
-        </div>
-        <div style="display:flex; gap:6px;">
-          <button class="btn btn-outline" onclick="window.print()">Cetak</button>
-          <button class="btn btn-success" id="btnGenerate" onclick="generateSurat()">Generate Surat Tugas</button>
-        </div>
-      </div>
-
-      <div class="preview-scroll">
-        <!-- PREVIEW 1: SURAT TUGAS (NAMA & NIP TERLAMPIR) -->
-        <div class="paper" id="paperSurat">
-          <div class="kop">
-            <h2>BADAN PUSAT STATISTIK</h2>
-            <h3>KABUPATEN LEMBATA</h3>
-          </div>
-
-          <div class="judul-surat">
-            <div class="title">SURAT TUGAS</div>
-            <div class="nomor">Nomor: <span id="pvNomor">-</span></div>
-          </div>
-
-          <table class="section-table">
-            <tr>
-              <td style="width: 96px;">Menimbang</td>
-              <td style="width: 14px;">:</td>
-              <td>
-                <table class="menimbang-sub">
+        <div class="sub-split">
+          <div class="sub-panel">
+            <div class="sub-header">
+              <strong id="lampiranEditorTitle">A. Daftar Wilayah Lampiran (Pilih baris surat di atas)</strong>
+              <button class="btn btn-primary btn-sm" onclick="addWilayahRow()">+ Tambah Wilayah</button>
+            </div>
+            <div class="sub-wrap">
+              <table class="db-table">
+                <thead>
                   <tr>
-                    <td style="width: 22px;">a.</td>
-                    <td>Undang-Undang Nomor 16 Tahun 1997 tentang Statistik;</td>
+                    <th style="width:34px;">No</th>
+                    <th>Kecamatan</th>
+                    <th>Desa/Kelurahan</th>
+                    <th style="width:86px;">Jumlah Sampel</th>
+                    <th>PPL (Pilih Mitra / Pegawai)</th>
+                    <th>PML (Pilih Pegawai / Mitra)</th>
+                    <th style="width:34px;">Aksi</th>
                   </tr>
-                  <tr>
-                    <td>b.</td>
-                    <td>Peraturan Pemerintah Nomor 51 Tahun 1999 tentang Penyelenggaraan Statistik;</td>
-                  </tr>
-                  <tr>
-                    <td>c.</td>
-                    <td>Bahwa untuk kelancaran pelaksanaan kegiatan statistik tersebut, dipandang perlu menugaskan pegawai/mitra Badan Pusat Statistik Kabupaten Lembata yang namanya tercantum dalam lampiran surat tugas ini.</td>
-                  </tr>
-                </table>
-              </td>
-            </tr>
-          </table>
-
-          <div style="margin-top: 8px;">Yang bertandatangan di bawah ini:</div>
-          <div class="center-bold">
-            KEPALA BADAN PUSAT STATISTIK<br />
-            KABUPATEN LEMBATA
-          </div>
-          <div style="margin-bottom: 8px;">memberi tugas kepada:</div>
-
-          <table class="section-table">
-            <tr><td style="width:150px;">Nama</td><td style="width:12px;">:</td><td>Terlampir</td></tr>
-            <tr><td>NIP</td><td>:</td><td>Terlampir</td></tr>
-            <tr><td>Tujuan Tugas</td><td>:</td><td id="pvMaksud">-</td></tr>
-            <tr><td>Waktu Pelaksanaan</td><td>:</td><td id="pvWaktu">-</td></tr>
-          </table>
-
-          <div class="ttd-wrap">
-            <div class="ttd-box">
-              <div>Lewoleba, <span id="pvTanggal">-</span></div>
-              <div><strong>Kepala Badan Pusat Statistik<br />Kabupaten Lembata,</strong></div>
-              <div class="ttd-space"></div>
-              <div><strong><u>Muhamad Sukin, SST, M.Stat</u></strong></div>
-              <div><strong>NIP. 1987101920101210004</strong></div>
+                </thead>
+                <tbody id="lampiranEditorBody">
+                  <tr><td colspan="7" style="padding:10px; text-align:center; color:#64748b;">Belum ada wilayah.</td></tr>
+                </tbody>
+              </table>
             </div>
           </div>
 
-          <div class="paper-footer">
-            Jl. Trans Lembata – Lewoleba, Telp: (0383) 2343206,<br />
-            Website: https://lembatakab.bps.go.id, E-mail : bps5308@bps.go.id
+          <div class="sub-panel">
+            <div class="sub-header alokasi">
+              <strong id="alokasiTitle">B. Ringkasan Alokasi & Biaya Petugas (Honor Sampel vs. Translok)</strong>
+              <span id="alokasiTotalBadge" class="badge badge-ok">Rp 0</span>
+            </div>
+            <div class="sub-wrap">
+              <table class="db-table">
+                <thead>
+                  <tr>
+                    <th style="width:46px;">Peran</th>
+                    <th>Nama Petugas</th>
+                    <th style="width:68px;">Status</th>
+                    <th>Beban Lampiran</th>
+                    <th>Sumber RPD</th>
+                    <th style="width:86px;">Vol Bayar</th>
+                    <th style="width:92px;">Estimasi (Rp)</th>
+                  </tr>
+                </thead>
+                <tbody id="alokasiBody">
+                  <tr><td colspan="7" style="padding:10px; text-align:center; color:#64748b;">Tambahkan wilayah & pilih RPD PPL/PML untuk menghitung alokasi otomatis.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel-left" id="leftKak" style="display:none;">
+        <div class="toolbar" style="justify-content:space-between;">
+          <strong style="font-size:13px; color:var(--primary);">Pilih Surat Tugas & Susun Rincian KAK per Petugas</strong>
+          <button class="btn btn-success" id="btnGenerateKak" onclick="generateKakDocument()">Generate KAK (Docs & PDF)</button>
+        </div>
+
+        <div class="kak-scroll">
+          <div class="card">
+            <div class="card-header">
+              <span>A. Centang Surat Tugas (Belum KAK)</span>
+              <span id="kakSelectedSummary" style="color:#166534;">0 dipilih</span>
+            </div>
+            <div style="max-height:145px; overflow:auto;">
+              <table class="db-table">
+                <thead>
+                  <tr>
+                    <th style="width:28px;"><input type="checkbox" id="chkAllKak" onchange="toggleSelectAllKak(this.checked)" /></th>
+                    <th>No. Surtug</th>
+                    <th>Kegiatan / Maksud</th>
+                    <th>Petugas</th>
+                    <th>Vol PPL / PML</th>
+                  </tr>
+                </thead>
+                <tbody id="kakChecklistBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <span>B. Rincian Biaya per Petugas (Dari AlokasiJSON + Non-Surat Tugas)</span>
+              <button class="btn btn-primary btn-sm" onclick="addExtraKakItem()">+ 1 Baris Non-Surtug</button>
+            </div>
+            <div class="bulk-extra-bar">
+              <strong>Terapkan cepat:</strong>
+              <select id="bulkExtraRpd" class="form-select" style="flex:1; min-width:170px;"></select>
+              <input id="bulkExtraVol" class="form-input" type="number" step="0.1" min="0.1" value="1" style="width:58px; text-align:center;" />
+              <button class="btn btn-outline btn-sm" onclick="applyBulkExtraToPetugas('PPL')">+ Ke Semua PPL</button>
+              <button class="btn btn-outline btn-sm" onclick="applyBulkExtraToPetugas('ALL')">+ Ke Semua Petugas</button>
+            </div>
+            <div style="max-height:195px; overflow:auto;">
+              <table class="db-table">
+                <thead>
+                  <tr>
+                    <th>Rincian RPD</th>
+                    <th>Nama Petugas</th>
+                    <th style="width:54px;">Jml</th>
+                    <th>Lokasi</th>
+                    <th>Tgl Tugas</th>
+                    <th style="width:30px;"></th>
+                  </tr>
+                </thead>
+                <tbody id="kakLinesBody">
+                  <tr><td colspan="6" style="padding:10px; text-align:center; color:#64748b;">Centang Surat Tugas di atas atau tambahkan item Non-Surat Tugas.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <span>C. Judul, Narasi (Bab I–IV) & Penanda Tangan</span>
+              <select id="presetSelect" class="form-select" style="width:auto; min-width:165px;" onchange="applySelectedPreset()">
+                <option value="">-- Pilih Preset KAK --</option>
+              </select>
+            </div>
+            <div class="card-body">
+              <div class="grid-2">
+                <div>
+                  <label class="field-label">Judul KAK</label>
+                  <input class="form-input" id="kakJudul" oninput="renderKakPreview()" />
+                </div>
+                <div>
+                  <label class="field-label">Tanggal KAK</label>
+                  <input class="form-input" id="kakTanggal" oninput="renderKakPreview()" value="10 Desember 2026" />
+                </div>
+              </div>
+              <div>
+                <label class="field-label">I. Latar Belakang</label>
+                <textarea class="form-textarea" id="kakLatar" oninput="renderKakPreview()"></textarea>
+              </div>
+              <div class="grid-2">
+                <div>
+                  <label class="field-label">II. Maksud dan Tujuan</label>
+                  <textarea class="form-textarea" id="kakMaksud" oninput="renderKakPreview()"></textarea>
+                </div>
+                <div>
+                  <label class="field-label">III. Ruang Lingkup</label>
+                  <textarea class="form-textarea" id="kakRuang" oninput="renderKakPreview()"></textarea>
+                </div>
+              </div>
+              <div>
+                <label class="field-label">IV. Narasi Pendanaan</label>
+                <input class="form-input" id="kakPendanaan" oninput="renderKakPreview()" />
+              </div>
+              <div class="grid-2">
+                <div>
+                  <label class="field-label">Jabatan Penanda Tangan</label>
+                  <input class="form-input" id="kakJabatanTtd" oninput="renderKakPreview()" />
+                </div>
+                <div>
+                  <label class="field-label">Nama & NIP Penanda Tangan</label>
+                  <div style="display:flex; gap:6px;">
+                    <input class="form-input" id="kakNamaTtd" list="dlPegawai" placeholder="Pilih Pegawai" oninput="onKakTtdChange(this.value)" />
+                    <input class="form-input" id="kakNipTtd" placeholder="NIP" oninput="renderKakPreview()" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel-right">
+        <div class="preview-bar">
+          <div class="tab-group">
+            <button class="tab-btn active" id="tabSurat" onclick="switchPreviewTab('surat')">Surat Tugas</button>
+            <button class="tab-btn" id="tabLampiran" onclick="switchPreviewTab('lampiran')">Lampiran (<span id="badgeCountWilayah">0</span>)</button>
+            <button class="tab-btn" id="tabDk" onclick="switchPreviewTab('dk')">Daftar Kunjungan</button>
+            <button class="tab-btn" id="tabKak" onclick="switchPreviewTab('kak')">Preview KAK</button>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button class="btn btn-outline" onclick="window.print()">Cetak</button>
+            <button class="btn btn-success" id="btnGenerate" onclick="generateSurat()">Generate Paket</button>
           </div>
         </div>
 
-        <!-- PREVIEW 2: LAMPIRAN DINAMIS -->
-        <div class="paper hidden" id="paperLampiran">
-          <div class="lampiran-meta">
-            <table>
-              <tr><td colspan="3">Lampiran</td></tr>
-              <tr><td>Nomor</td><td>:</td><td id="pvLampNomor">-</td></tr>
-              <tr><td>Tanggal</td><td>:</td><td id="pvLampTanggal">-</td></tr>
+        <div class="rangkap-bar" id="rangkapBar">
+          <label>
+            <input type="checkbox" id="chkMultiRangkap" checked onchange="updateRangkapInfo()" />
+            <span id="rangkapInfoText">Otomatis semua rangkap dalam 1 file gabungan</span>
+          </label>
+          <div id="dkPetugasSwitcherWrap" style="display:none; align-items:center; gap:5px; flex-wrap:wrap;">
+            <select id="dkPetugasSelect" class="form-select" style="width:auto; padding:3px 6px;" onchange="onChangePreviewPetugas()"></select>
+            <select id="dkPageSelect" class="form-select" style="width:auto; padding:3px 6px;" onchange="renderDkPreview()"></select>
+          </div>
+        </div>
+
+        <div class="preview-scroll">
+          <div class="paper" id="paperSurat">
+            <div class="kop">
+              <img class="pv-logo-bps" alt="Logo BPS" />
+              <h2>BADAN PUSAT STATISTIK</h2>
+              <h3>KABUPATEN LEMBATA</h3>
+            </div>
+            <div class="judul-surat">
+              <div class="title">SURAT TUGAS</div>
+              <div class="nomor">Nomor: <span id="pvNomor">-</span></div>
+            </div>
+            <table class="section-table">
+              <tr>
+                <td style="width:94px;">Menimbang</td>
+                <td style="width:12px;">:</td>
+                <td>
+                  <table class="menimbang-sub">
+                    <tr><td style="width:20px;">a.</td><td>Undang-Undang Nomor 16 Tahun 1997 tentang Statistik;</td></tr>
+                    <tr><td>b.</td><td>Peraturan Pemerintah Nomor 51 Tahun 1999 tentang Penyelenggaraan Statistik;</td></tr>
+                    <tr><td>c.</td><td>Bahwa untuk kelancaran pelaksanaan kegiatan statistik tersebut, dipandang perlu menugaskan pegawai/mitra Badan Pusat Statistik Kabupaten Lembata yang namanya tercantum dalam lampiran surat tugas ini.</td></tr>
+                  </table>
+                </td>
+              </tr>
             </table>
+            <div>Yang bertandatangan di bawah ini:</div>
+            <div class="center-bold">KEPALA BADAN PUSAT STATISTIK<br />KABUPATEN LEMBATA</div>
+            <div style="margin-bottom:6px;">memberi tugas kepada:</div>
+            <table class="section-table">
+              <tr><td style="width:145px;">Nama</td><td style="width:12px;">:</td><td>Terlampir</td></tr>
+              <tr><td>NIP</td><td>:</td><td>Terlampir</td></tr>
+              <tr><td>Tujuan Tugas</td><td>:</td><td id="pvMaksud">-</td></tr>
+              <tr><td>Waktu Pelaksanaan</td><td>:</td><td id="pvWaktu">-</td></tr>
+            </table>
+            <div class="ttd-wrap">
+              <div class="ttd-box">
+                <div>Lewoleba, <span id="pvTanggal">-</span></div>
+                <div><strong>Kepala Badan Pusat Statistik<br />Kabupaten Lembata,</strong></div>
+                <div class="ttd-space"></div>
+                <div><strong><u>Muhamad Sukin, SST, M.Stat</u></strong></div>
+                <div><strong>NIP. 198710192010121004</strong></div>
+              </div>
+            </div>
+            <div class="paper-footer">
+              Jl. Trans Lembata – Lewoleba, Telp: (0383) 2343206,<br />
+              Website: https://lembatakab.bps.go.id, E-mail : bps5308@bps.go.id
+            </div>
           </div>
 
-          <div class="lampiran-title">
-            Daftar Petugas/Mitra yang Melaksanakan <span id="pvLampKegiatan">-</span><br />
-            di <span id="pvLampWilayah">-</span>
+          <div class="paper hidden" id="paperLampiran">
+            <div class="lampiran-meta">
+              <table>
+                <tr><td colspan="3">Lampiran</td></tr>
+                <tr><td>Nomor</td><td>:</td><td id="pvLampNomor">-</td></tr>
+                <tr><td>Tanggal</td><td>:</td><td id="pvLampTanggal">-</td></tr>
+              </table>
+            </div>
+            <div class="lampiran-title">
+              Daftar Petugas/Mitra yang Melaksanakan <span id="pvLampKegiatan">-</span><br />
+              di <span id="pvLampWilayah">-</span>
+            </div>
+            <table class="doc-table">
+              <thead>
+                <tr>
+                  <th style="width:36px;">No.</th>
+                  <th>Kecamatan</th>
+                  <th>Desa/Kelurahan</th>
+                  <th style="width:66px;">Jumlah<br />Sampel</th>
+                  <th>PPL</th>
+                  <th>PML</th>
+                </tr>
+                <tr class="subhead"><th>(1)</th><th>(2)</th><th>(3)</th><th>(4)</th><th>(5)</th><th>(6)</th></tr>
+              </thead>
+              <tbody id="pvLampiranBody"></tbody>
+            </table>
+            <div class="paper-footer">
+              Jl. Trans Lembata – Lewoleba, Telp: (0383) 2343206,<br />
+              Website: https://lembatakab.bps.go.id, E-mail : bps5308@bps.go.id
+            </div>
           </div>
 
-          <table class="lampiran-doc-table">
+          <div class="paper dk-paper hidden" id="paperDk">
+            <div style="text-align:center; font-weight:bold; margin-bottom:14px;">
+              <div>DAFTAR KUNJUNGAN</div>
+              <div id="pvDkKegiatan" style="margin-top:4px; text-transform:uppercase;">-</div>
+            </div>
+            <table class="section-table" style="margin-bottom:8px;">
+              <tr><td style="width:165px;">NAMA PETUGAS</td><td style="width:12px;">:</td><td><strong id="pvDkNama">-</strong></td></tr>
+              <tr><td>NOMOR SURAT TUGAS</td><td>:</td><td id="pvDkNomor">-</td></tr>
+              <tr><td>TANGGAL SURAT TUGAS</td><td>:</td><td id="pvDkTanggal">-</td></tr>
+            </table>
+            <div id="pvDkTableContainer"></div>
+            <div class="ttd-wrap" style="margin-top:26px;">
+              <div class="ttd-box">
+                <div>Kepala Badan Pusat Statistik<br />Kabupaten Lembata</div>
+                <div class="ttd-space"></div>
+                <div><u>Muhamad Sukin, SST, M.Stat</u></div>
+                <div>NIP. 198710192010121004</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="paper hidden" id="paperKak">
+            <div class="kop">
+              <img class="pv-logo-bps" alt="Logo BPS" />
+              <h2>BADAN PUSAT STATISTIK</h2>
+              <h3>KABUPATEN LEMBATA</h3>
+            </div>
+            <div style="text-align:center; font-weight:bold; margin-bottom:12px;">
+              <div>KERANGKA ACUAN KERJA</div>
+              <div id="pvKakJudul">-</div>
+            </div>
+            <div class="kak-bab">I. LATAR BELAKANG</div>
+            <div class="kak-para" id="pvKakLatar">-</div>
+            <div class="kak-bab">II. MAKSUD DAN TUJUAN</div>
+            <div class="kak-para" id="pvKakMaksud">-</div>
+            <div class="kak-bab">III. RUANG LINGKUP</div>
+            <div class="kak-para" id="pvKakRuang">-</div>
+            <div class="kak-bab">IV. PENDANAAN</div>
+            <div class="kak-para" id="pvKakPendanaan">-</div>
+            <table class="doc-table">
+              <thead>
+                <tr>
+                  <th>Rincian</th>
+                  <th>Nama Petugas</th>
+                  <th>Jml</th>
+                  <th>Sat</th>
+                  <th>Harga Satuan (Rp)</th>
+                  <th>Total (Rp)</th>
+                  <th>Lokasi</th>
+                  <th>Tanggal Tugas</th>
+                </tr>
+              </thead>
+              <tbody id="pvKakTableBody">
+                <tr><td colspan="8" class="c" style="padding:14px; color:#64748b;">Centang Surat Tugas pada "Mode Buat KAK" untuk melihat tabel pendanaan otomatis.</td></tr>
+              </tbody>
+            </table>
+            <div class="kak-para">Demikian Kerangka Acuan Kerja (KAK) ini disusun sebagai acuan pelaksanaan kegiatan agar berjalan tertib, akuntabel, dan tepat sasaran.</div>
+            <div class="ttd-wrap">
+              <div class="ttd-box">
+                <div>Lewoleba, <span id="pvKakTanggal">-</span></div>
+                <div><strong id="pvKakJabatanTtd">-</strong></div>
+                <div class="ttd-space"></div>
+                <div><strong><u id="pvKakNamaTtd">-</u></strong></div>
+                <div id="pvKakNipTtd"></div>
+              </div>
+            </div>
+            <div class="paper-footer">
+              Jl. Trans Lembata – Lewoleba, Telp: (0383) 2343206 | Website: https://lembatakab.bps.go.id | E-mail: bps5308@bps.go.id
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="view-section" id="viewArsip">
+    <div class="full-dashboard">
+      <div class="card" style="display:flex; flex-direction:column;">
+        <div class="card-header">
+          <span>Arsip KAK & Status Pencairan</span>
+          <span id="arsipCountBadge" class="badge badge-blue">0 KAK</span>
+        </div>
+        <div style="flex:1; overflow:auto;">
+          <table class="db-table">
             <thead>
               <tr>
-                <th style="width:38px;">No.</th>
-                <th>Kecamatan</th>
-                <th>Desa/<br />Kelurahan</th>
-                <th style="width:66px;">Jumlah<br />Segmen</th>
-                <th>PPL</th>
-                <th>PML</th>
-              </tr>
-              <tr>
-                <th>(1)</th>
-                <th>(2)</th>
-                <th>(3)</th>
-                <th>(4)</th>
-                <th>(5)</th>
-                <th>(6)</th>
+                <th>ID KAK</th>
+                <th>Tanggal</th>
+                <th>Judul KAK</th>
+                <th>Total (Rp)</th>
+                <th>File</th>
+                <th>Sudah Cair</th>
               </tr>
             </thead>
-            <tbody id="pvLampiranBody">
-              <tr><td colspan="6" class="c" style="padding:18px; color:#64748b;">Tambahkan wilayah pada panel kiri bawah untuk melihat tabel lampiran dinamis.</td></tr>
-            </tbody>
+            <tbody id="arsipKakBody"></tbody>
           </table>
-
-          <div class="paper-footer">
-            Jl. Trans Lembata – Lewoleba, Telp: (0383) 2343206,<br />
-            Website: https://lembatakab.bps.go.id, E-mail : bps5308@bps.go.id
-          </div>
-        </div>
-
-        <!-- PREVIEW 3: VISUM -->
-        <div class="paper visum-paper hidden" id="paperVisum">
-          <div style="text-align:center; font-weight:bold; margin-bottom:16px;">
-            <div>DAFTAR KUNJUNGAN</div>
-            <div id="pvVisumKegiatan" style="margin-top:4px; text-transform:uppercase;">-</div>
-          </div>
-
-          <table class="section-table" style="margin-bottom:10px;">
-            <tr><td style="width:165px;">NAMA PETUGAS</td><td style="width:12px;">:</td><td id="pvVisumNama">-</td></tr>
-            <tr><td>NOMOR SURAT TUGAS</td><td>:</td><td id="pvVisumNomor">-</td></tr>
-            <tr><td>TANGGAL SURAT TUGAS</td><td>:</td><td id="pvVisumTanggal">-</td></tr>
-          </table>
-
-          <div id="pvVisumTableContainer"></div>
-
-          <div class="ttd-wrap" style="margin-top:32px;">
-            <div class="ttd-box">
-              <div>Kepala Badan Pusat Statistik<br />Kabupaten Lembata</div>
-              <div class="ttd-space"></div>
-              <div><u>Muhamad Sukin SST, M.Stat</u></div>
-              <div>NIP. 198710192010121004</div>
-            </div>
-          </div>
         </div>
       </div>
-    </section>
+
+      <div class="card" style="display:flex; flex-direction:column;">
+        <div class="card-header">
+          <span>Monitor Kuota RPD (Otomatis dari Sheet RPD)</span>
+          <input type="text" id="searchRpd" placeholder="Filter rincian RPD..." oninput="renderRpdMonitor()" style="padding:4px 8px; border:1px solid #cbd5e1; border-radius:5px; font-size:11.5px; font-weight:normal;" />
+        </div>
+        <div id="revisiGuardBox" class="revisi-alert"></div>
+        <div style="flex:1; overflow:auto;">
+          <table class="db-table">
+            <thead>
+              <tr>
+                <th>Tim / Mata Anggaran</th>
+                <th>Rincian RPD</th>
+                <th>Pagu Vol</th>
+                <th>Terpakai</th>
+                <th>Sisa Vol</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="rpdMonitorBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
   </div>
 
   <div class="status-bar">
@@ -514,7 +821,18 @@
     const API_URL = 'https://script.google.com/macros/s/AKfycbzm_TbqBdUoqGCRYtLjCUF1xyB0SctGsnqcAENh9BC6VNzw_E_vfAzvmKE1_v5ky9NQ/exec';
 
     let allRows = [];
+    let rpdItems = [];
+    let rpdMap = {};
+    let presets = [];
+    let arsipKak = [];
+    let pegawaiList = [];
+    let mitraList = [];
+    let pegawaiMap = {};
+    let mitraSet = new Set();
     let selectedIdx = -1;
+
+    let selectedKakRowIndices = new Set();
+    let kakDraftLines = [];
 
     function setStatus(msg, linksHtml = '') {
       document.getElementById('statusText').textContent = msg;
@@ -523,68 +841,406 @@
 
     function escapeHtml(str) {
       return String(str ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function fmtRp(num) {
+      return Math.round(Number(num) || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    }
+
+    function applyLogos(logos) {
+      if (!logos) return;
+      let anyHdr = false;
+      if (logos.bps) {
+        const h = document.getElementById('hdrLogoBps');
+        h.src = logos.bps; h.style.display = 'inline-block'; anyHdr = true;
+        document.querySelectorAll('.pv-logo-bps').forEach(img => { img.src = logos.bps; img.style.display = 'inline-block'; });
+      }
+      if (logos.berakhlak) {
+        const hb = document.getElementById('hdrLogoBerakhlak');
+        hb.src = logos.berakhlak; hb.style.display = 'inline-block'; anyHdr = true;
+      }
+      if (anyHdr) document.getElementById('headerLogos').style.display = 'flex';
+    }
+
+    function detectStatusPetugas(nama) {
+      const key = String(nama || '').trim().toLowerCase();
+      if (!key) return '-';
+      if (pegawaiMap[key]) return 'Organik';
+      if (mitraSet.has(key)) return 'Mitra';
+      return 'Mitra/Lain';
+    }
+
+    function resolveTipeDKForRole(row, role) {
+      const pplType = row.tipeDkPpl || 'NONE';
+      if (role === 'PML') {
+        const pmlType = row.tipeDkPml || 'SAMA';
+        return (pmlType === 'SAMA') ? pplType : pmlType;
+      }
+      return pplType;
+    }
+
+    function extractUniquePetugas(row) {
+      if (!row) return [];
+      const list = [], map = {};
+      const lamp = Array.isArray(row.lampiran) ? row.lampiran : [];
+
+      function addEntry(raw, role, sampelVal, kec, desa) {
+        const clean = String(raw || '').replace(/\s*\(\d{10,}\)\s*$/, '').trim();
+        if (!clean) return;
+        const key = role + '::' + clean.toLowerCase();
+        const sNum = Number(sampelVal) || 0;
+        const kc = String(kec || '').trim();
+        const ds = String(desa || '').trim();
+        const dKey = (kc + '|' + ds).toLowerCase();
+        if (!map[key]) {
+          map[key] = { nama: clean, role, totalSampel: 0, desaMap: {}, desaList: [], kecamatanList: [] };
+          list.push(map[key]);
+        }
+        const entry = map[key];
+        entry.totalSampel += sNum;
+        if (kc && !entry.kecamatanList.includes(kc)) entry.kecamatanList.push(kc);
+        if (!entry.desaMap[dKey]) {
+          const obj = { kecamatan: kc, desa: ds, sampel: 0 };
+          entry.desaMap[dKey] = obj;
+          entry.desaList.push(obj);
+        }
+        entry.desaMap[dKey].sampel += sNum;
+      }
+
+      lamp.forEach(it => addEntry(it.ppl, 'PPL', it.sampel, it.kecamatan, it.desa));
+      lamp.forEach(it => addEntry(it.pml, 'PML', it.sampel, it.kecamatan, it.desa));
+
+      if (list.length === 0) {
+        list.push({
+          nama: String(row.namaPetugas || '').trim(),
+          role: row.tipeSurat === 'PML' ? 'PML' : 'PPL',
+          totalSampel: 1,
+          desaList: [{ kecamatan: row.wilayahTugas || '', desa: '', sampel: 1 }],
+          kecamatanList: row.wilayahTugas ? [row.wilayahTugas] : []
+        });
+      }
+      return list;
+    }
+
+    function buildDkPageSpecsForPetugas(row, petugas) {
+      const tipeDK = resolveTipeDKForRole(row, petugas.role);
+      if (tipeDK !== 'TIPE1' && tipeDK !== 'TIPE2') return [];
+      const pages = [];
+
+      if (tipeDK === 'TIPE1') {
+        const count = Math.max(1, Math.ceil((petugas.totalSampel || 1) / 3));
+        for (let i = 0; i < count; i++) pages.push({ tipe: 'TIPE1', mode: 'TIPE1', desasOnPage: 1, label: `Hal ${i + 1}/${count} (Tipe 1, 3 baris)` });
+        return pages;
+      }
+
+      const desaList = (petugas.desaList && petugas.desaList.length > 0)
+        ? petugas.desaList : [{ kecamatan: '', desa: '', sampel: petugas.totalSampel || 1 }];
+
+      if (petugas.role === 'PML') {
+        const totalPages = Math.max(1, Math.ceil(desaList.length / 3));
+        for (let idx = 0, pg = 1; idx < desaList.length; idx += 3, pg++) {
+          const c = Math.min(3, desaList.length - idx);
+          pages.push({ tipe: 'TIPE2', mode: 'PML3', desasOnPage: c, label: `Hal ${pg}/${totalPages} (PML: ${c} Desa, ${c * 3} baris)` });
+        }
+        return pages;
+      }
+
+      let pgNo = 1;
+      desaList.forEach((ds, dIdx) => {
+        const pgCount = Math.max(1, Math.ceil((ds.sampel || 1) / 10));
+        for (let p = 0; p < pgCount; p++) {
+          pages.push({
+            tipe: 'TIPE2', mode: 'PCL10', desasOnPage: 1,
+            label: `Hal ${pgNo++} (${ds.desa || 'Desa ' + (dIdx + 1)}${pgCount > 1 ? ' #' + (p + 1) : ''}, 10 baris)`
+          });
+        }
+      });
+      return pages;
+    }
+
+    function syncRowAlokasi(row, forceRecalcVol = false) {
+      if (!row || row.tipeSurat === 'NON_SURTUG') return;
+      const uniqueList = extractUniquePetugas(row).filter(p => p.nama !== '');
+      const prevMap = {};
+      (Array.isArray(row.alokasi) ? row.alokasi : []).forEach(a => {
+        prevMap[(a.role + '::' + String(a.nama || '').toLowerCase())] = a;
+      });
+
+      const newAlokasi = uniqueList.map(p => {
+        const key = p.role + '::' + p.nama.toLowerCase();
+        const prev = prevMap[key];
+        const idRpd = (p.role === 'PML') ? (row.idRpdPml || '') : (row.idRpdPpl || '');
+        const rpd = rpdMap[idRpd];
+        const isDok = rpd && /^dok/i.test((rpd.satuan || '').trim());
+
+        let volBayar;
+        if (!forceRecalcVol && prev && prev.manualEdited && prev.idRpd === idRpd) {
+          volBayar = Number(prev.volBayar) || 0;
+        } else {
+          volBayar = isDok ? (p.totalSampel || 0) : (idRpd ? 1 : 0);
+        }
+
+        return {
+          role: p.role,
+          nama: p.nama,
+          status: detectStatusPetugas(p.nama),
+          totalSampel: p.totalSampel,
+          desaCount: p.desaList.length,
+          kecamatan: p.kecamatanList.join(', ') || row.wilayahTugas || '-',
+          idRpd: idRpd,
+          volBayar: volBayar,
+          manualEdited: Boolean(!forceRecalcVol && prev && prev.manualEdited && prev.idRpd === idRpd)
+        };
+      });
+
+      row.alokasi = newAlokasi;
+      recalcRowTotalsFromAlokasi(row);
+    }
+
+    function recalcRowTotalsFromAlokasi(row) {
+      if (!row || !Array.isArray(row.alokasi) || row.alokasi.length === 0) return;
+      let sumPpl = 0, sumPml = 0;
+      row.alokasi.forEach(a => {
+        if (a.role === 'PML') sumPml += Number(a.volBayar) || 0;
+        else sumPpl += Number(a.volBayar) || 0;
+      });
+      if (row.idRpdPpl) row.volPpl = Math.round(sumPpl * 1000) / 1000;
+      if (row.idRpdPml) row.volPml = Math.round(sumPml * 1000) / 1000;
+    }
+
+    function renderAlokasiPanel() {
+      const tbody = document.getElementById('alokasiBody');
+      const badge = document.getElementById('alokasiTotalBadge');
+      const row = allRows[selectedIdx];
+      if (!row || !Array.isArray(row.alokasi) || row.alokasi.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" style="padding:10px; text-align:center; color:#64748b;">Tambahkan wilayah (nama PPL/PML) di atas untuk melihat alokasi Honor Sampel vs. Translok.</td></tr>';
+        badge.textContent = 'Rp 0';
+        return;
+      }
+
+      tbody.innerHTML = '';
+      let grandEst = 0;
+      row.alokasi.forEach((a, i) => {
+        const rpd = rpdMap[a.idRpd];
+        const harga = rpd ? rpd.hargaSatuan : 0;
+        const sat = rpd ? rpd.satuan : '-';
+        const est = Math.round((Number(a.volBayar) || 0) * harga);
+        grandEst += est;
+        const bebanTxt = a.role === 'PML' ? `${a.desaCount} Desa (${a.totalSampel} spl)` : `${a.totalSampel} sampel (${a.desaCount} Desa)`;
+        const statusCls = a.status === 'Organik' ? 'badge-blue' : 'badge-wait';
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><strong>${escapeHtml(a.role)}</strong></td>
+          <td>${escapeHtml(a.nama)}</td>
+          <td><span class="badge ${statusCls}">${escapeHtml(a.status)}</span></td>
+          <td style="font-size:11px; color:#475569;">${escapeHtml(bebanTxt)}</td>
+          <td style="font-size:11px;">${rpd ? escapeHtml(rpd.uraian) : '<span style="color:#94a3b8;">(Belum pilih RPD ' + a.role + ')</span>'}</td>
+          <td>
+            <div style="display:flex; align-items:center; gap:3px;">
+              <input class="form-input" style="width:52px; text-align:center;" type="number" step="0.1" min="0" value="${escapeHtml(a.volBayar)}" oninput="updateAlokasiVol(${i}, this.value)" />
+              <span style="font-size:10.5px; color:#475569;">${escapeHtml(sat)}</span>
+            </div>
+          </td>
+          <td style="text-align:right; font-weight:600;">Rp ${fmtRp(est)}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+      badge.textContent = 'Est. Rp ' + fmtRp(grandEst);
+    }
+
+    function updateAlokasiVol(alokIdx, val) {
+      const row = allRows[selectedIdx];
+      if (!row || !row.alokasi[alokIdx]) return;
+      row.alokasi[alokIdx].volBayar = Number(val) || 0;
+      row.alokasi[alokIdx].manualEdited = true;
+      row._dirty = true;
+      recalcRowTotalsFromAlokasi(row);
+      renderTable();
+      renderAlokasiPanel();
+    }
+
+    function populateAutocompleteLists() {
+      pegawaiMap = {};
+      mitraSet = new Set();
+      let htmlPeg = '', htmlMit = '', htmlAll = '';
+      pegawaiList.forEach(p => {
+        pegawaiMap[p.nama.toLowerCase()] = p;
+        const lbl = p.timKerja ? `${p.timKerja} — ${p.jabatan}` : p.jabatan;
+        htmlPeg += `<option value="${escapeHtml(p.nama)}">${escapeHtml(lbl)}</option>`;
+        htmlAll += `<option value="${escapeHtml(p.nama)}">Organik (${escapeHtml(p.timKerja || p.jabatan)})</option>`;
+      });
+      mitraList.forEach(m => {
+        mitraSet.add(m.nama.toLowerCase());
+        htmlMit += `<option value="${escapeHtml(m.nama)}">Mitra BPS</option>`;
+        htmlAll += `<option value="${escapeHtml(m.nama)}">Mitra BPS</option>`;
+      });
+      document.getElementById('dlPegawai').innerHTML = htmlPeg;
+      document.getElementById('dlMitra').innerHTML = htmlMit;
+      document.getElementById('dlAllPetugas').innerHTML = htmlAll;
+    }
+
+    function onChangeTimFilter() {
+      renderTable();
+      document.getElementById('bulkExtraRpd').innerHTML = buildRpdOptionsHtml('', true);
+      renderRpdMonitor();
+    }
+
+    function switchMode(mode) {
+      document.getElementById('navSurtug').classList.toggle('active', mode === 'surtug');
+      document.getElementById('navKak').classList.toggle('active', mode === 'kak');
+      document.getElementById('navArsip').classList.toggle('active', mode === 'arsip');
+
+      document.getElementById('viewWorkspace').classList.toggle('active', mode !== 'arsip');
+      document.getElementById('viewArsip').classList.toggle('active', mode === 'arsip');
+
+      document.getElementById('leftSurtug').style.display = (mode === 'surtug') ? 'flex' : 'none';
+      document.getElementById('leftKak').style.display = (mode === 'kak') ? 'flex' : 'none';
+      document.getElementById('btnGenerate').style.display = (mode === 'surtug') ? 'inline-flex' : 'none';
+      document.getElementById('rangkapBar').style.display = (mode === 'surtug') ? 'flex' : 'none';
+
+      if (mode === 'kak') {
+        switchPreviewTab('kak');
+        document.getElementById('bulkExtraRpd').innerHTML = buildRpdOptionsHtml('', true);
+        renderKakChecklist();
+        renderKakLinesTable();
+        renderKakPreview();
+      } else if (mode === 'surtug') {
+        switchPreviewTab('surat');
+      } else if (mode === 'arsip') {
+        renderArsipKak();
+        renderRpdMonitor();
+      }
     }
 
     function switchPreviewTab(tab) {
-      ['surat', 'lampiran', 'visum'].forEach(t => {
+      ['surat', 'lampiran', 'dk', 'kak'].forEach(t => {
         const cap = t.charAt(0).toUpperCase() + t.slice(1);
         document.getElementById('tab' + cap).classList.toggle('active', tab === t);
         document.getElementById('paper' + cap).classList.toggle('hidden', tab !== t);
       });
+      document.getElementById('dkPetugasSwitcherWrap').style.display = (tab === 'dk') ? 'inline-flex' : 'none';
     }
 
     async function loadData() {
-      setStatus('Mengambil data dari Spreadsheet...');
+      setStatus('Memuat Database, RPD, data_pegawai, data_mitra, Preset, Arsip KAK & Logo...');
       try {
         const res = await fetch(API_URL);
         const json = await res.json();
         if (json.status !== 'success') throw new Error(json.message || 'Gagal memuat data.');
 
-        allRows = json.rows.map(r => ({
-          ...r,
-          lampiran: Array.isArray(r.lampiran) ? r.lampiran : [],
-          _dirty: false
-        }));
+        applyLogos(json.logos);
+        setRpdItems(json.rpdItems || []);
+        presets = json.presets || [];
+        arsipKak = json.arsipKak || [];
+        pegawaiList = json.pegawai || [];
+        mitraList = json.mitra || [];
+        populateAutocompleteLists();
+
+        allRows = (json.rows || []).map(r => {
+          const obj = {
+            ...r,
+            tipeDkPpl: r.tipeDkPpl || 'NONE',
+            tipeDkPml: r.tipeDkPml || 'SAMA',
+            lampiran: Array.isArray(r.lampiran) ? r.lampiran : [],
+            alokasi: Array.isArray(r.alokasi) ? r.alokasi : [],
+            _dirty: false
+          };
+          if (obj.alokasi.length === 0 && obj.lampiran.length > 0) syncRowAlokasi(obj, false);
+          return obj;
+        });
+
+        populatePresetDropdown();
         selectedIdx = allRows.length > 0 ? allRows.length - 1 : -1;
+
         renderTable();
         renderLampiranEditor();
+        renderAlokasiPanel();
         renderPreview();
-        setStatus(
-          allRows.length > 0
-            ? 'Berhasil memuat ' + allRows.length + ' baris data.'
-            : 'Spreadsheet masih kosong. Klik "+ Tambah Surat" untuk mulai mengisi.'
-        );
+        renderKakChecklist();
+        renderKakLinesTable();
+        renderKakPreview();
+        renderArsipKak();
+        renderRpdMonitor();
+
+        setStatus(`Siap — ${allRows.length} Surat, ${rpdItems.length} RPD, ${pegawaiList.length} Pegawai, ${mitraList.length} Mitra Diterima.`);
       } catch (err) {
         setStatus('Error: ' + err.message);
         document.getElementById('tableBody').innerHTML =
-          '<tr><td colspan="11" style="padding:20px; color:#b91c1c;">Gagal terhubung ke Apps Script: ' + escapeHtml(err.message) + '</td></tr>';
+          `<tr><td colspan="15" style="padding:20px; color:#b91c1c;">Gagal terhubung: ${escapeHtml(err.message)}</td></tr>`;
       }
     }
 
-    function getStatusBadgeHtml(row) {
+    function setRpdItems(list) {
+      rpdItems = list;
+      rpdMap = {};
+      rpdItems.forEach(it => { rpdMap[it.idRpd] = it; });
+    }
+
+    function buildRpdOptionsHtml(selectedId, onlyAvailable = false) {
+      const timFilter = document.getElementById('activeTimFilter').value;
+      const showAll = document.getElementById('chkShowAllRpd').checked;
+      let html = '<option value="">-- Pilih Rincian RPD --</option>';
+
+      rpdItems.forEach(it => {
+        const isSelected = (it.idRpd === selectedId);
+        if (!isSelected) {
+          if (onlyAvailable && !it.tersedia) return;
+          if (!showAll) {
+            if (it.isPegawai) return;
+            if (it.statusKuota.includes('DIBLOKIR')) return;
+            if (timFilter !== 'ALL' && it.timKerja !== timFilter) return;
+          }
+        }
+        const tag = it.tersedia ? `[Sisa ${it.sisaVol} ${it.satuan}]` : `[${it.statusKuota}]`;
+        html += `<option value="${escapeHtml(it.idRpd)}" ${isSelected ? 'selected' : ''}>${escapeHtml(tag + ' ' + it.uraian)}</option>`;
+      });
+      return html;
+    }
+
+    function updateBelumKakCounter() {
+      const count = allRows.filter(r => r.rowIndex && !r.sudahKak && r.tipeSurat !== 'NON_SURTUG').length;
+      document.getElementById('countBelumKak').textContent = count;
+    }
+
+    function getStatusSuratHtml(row) {
       if (row._dirty) return '<span class="badge badge-dirty">Belum Disimpan</span>';
+      if (row.tipeSurat === 'NON_SURTUG') return '<span class="badge badge-gray">Non-Surtug</span>';
       if (row.generated && row.pdfUrl) {
-        return `<a href="${escapeHtml(row.pdfUrl)}" target="_blank" class="badge badge-ok" onclick="event.stopPropagation()">PDF Ready</a>`;
+        const lbl = row.jumlahRangkap > 1 ? `PDF (${row.jumlahRangkap} Rangkap)` : 'PDF Ready';
+        return `<a href="${escapeHtml(row.pdfUrl)}" target="_blank" class="badge badge-ok" onclick="event.stopPropagation()">${lbl}</a>`;
       }
       return '<span class="badge badge-wait">Belum</span>';
     }
 
+    function getStatusKakHtml(row, idx) {
+      if (row.sudahKak) {
+        const link = row.kakPdfUrl
+          ? `<a href="${escapeHtml(row.kakPdfUrl)}" target="_blank" class="badge badge-ok" onclick="event.stopPropagation()">Sudah KAK</a>`
+          : '<span class="badge badge-ok">Sudah KAK</span>';
+        return `${link} <button class="btn btn-outline btn-sm" title="Reset status KAK" onclick="event.stopPropagation(); resetKakStatus(${idx})">↺</button>`;
+      }
+      return '<span class="badge badge-wait">Belum KAK</span>';
+    }
+
     function renderTable() {
+      updateBelumKakCounter();
       const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const fKak = document.getElementById('filterKakStatus').value;
       const tbody = document.getElementById('tableBody');
       tbody.innerHTML = '';
 
       if (allRows.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="11" style="padding:20px; text-align:center; color:#64748b;">Belum ada data. Klik <strong>+ Tambah Surat</strong>.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="15" style="padding:20px; text-align:center; color:#64748b;">Belum ada data. Klik <strong>+ Tambah Surat</strong>.</td></tr>';
         return;
       }
 
       allRows.forEach((row, idx) => {
-        const hay = (row.noSurtug + ' ' + row.namaPetugas + ' ' + row.maksud + ' ' + row.wilayahTugas).toLowerCase();
+        if (fKak === 'BELUM' && row.sudahKak) return;
+        if (fKak === 'SUDAH' && !row.sudahKak) return;
+        const hay = `${row.noSurtug} ${row.namaPetugas} ${row.maksud} ${row.wilayahTugas} ${row.idRpdPpl} ${row.idRpdPml}`.toLowerCase();
         if (q && !hay.includes(q)) return;
 
         const tr = document.createElement('tr');
@@ -595,29 +1251,56 @@
         tr.innerHTML = `
           <td>${idx + 1}</td>
           <td>
-            <select class="cell-select" onchange="updateField(${idx}, 'tipeSurat', this.value)">
-              <option value="PCL" ${row.tipeSurat === 'PCL' ? 'selected' : ''}>PCL</option>
-              <option value="PML" ${row.tipeSurat === 'PML' ? 'selected' : ''}>PML</option>
+            <select class="cell-select" style="min-width:155px;" onchange="updateField(${idx}, 'tipeDkPpl', this.value)">
+              <option value="NONE" ${row.tipeDkPpl === 'NONE' ? 'selected' : ''}>Tanpa</option>
+              <option value="TIPE1" ${row.tipeDkPpl === 'TIPE1' ? 'selected' : ''}>Tipe 1 (Perusahaan / 1 TTD)</option>
+              <option value="TIPE2" ${row.tipeDkPpl === 'TIPE2' ? 'selected' : ''}>Tipe 2 (IMK / Resp + Desa)</option>
             </select>
           </td>
           <td>
-            <select class="cell-select" onchange="updateField(${idx}, 'tipeVisum', this.value)">
-              <option value="NONE" ${row.tipeVisum === 'NONE' ? 'selected' : ''}>Tanpa</option>
-              <option value="VISUM1" ${row.tipeVisum === 'VISUM1' ? 'selected' : ''}>VISUM 1</option>
-              <option value="VISUM2" ${row.tipeVisum === 'VISUM2' ? 'selected' : ''}>VISUM 2</option>
+            <select class="cell-select" style="min-width:128px;" onchange="updateField(${idx}, 'tipeDkPml', this.value)">
+              <option value="SAMA" ${row.tipeDkPml === 'SAMA' ? 'selected' : ''}>Sama dgn PPL</option>
+              <option value="NONE" ${row.tipeDkPml === 'NONE' ? 'selected' : ''}>Tanpa</option>
+              <option value="TIPE1" ${row.tipeDkPml === 'TIPE1' ? 'selected' : ''}>Tipe 1 (1 TTD)</option>
+              <option value="TIPE2" ${row.tipeDkPml === 'TIPE2' ? 'selected' : ''}>Tipe 2 (Resp + Desa)</option>
             </select>
           </td>
-          <td><input class="cell-input" value="${escapeHtml(row.noSurtug)}" oninput="updateField(${idx}, 'noSurtug', this.value)" /></td>
+          <td>
+            <select class="cell-select" style="min-width:190px;" onchange="onSelectRpd(${idx}, 'idRpdPpl', this.value)">
+              ${buildRpdOptionsHtml(row.idRpdPpl, false)}
+            </select>
+          </td>
+          <td><input class="cell-input" style="min-width:50px; text-align:center;" type="number" step="0.1" min="0" value="${escapeHtml(row.volPpl)}" oninput="updateField(${idx}, 'volPpl', this.value)" /></td>
+          <td>
+            <select class="cell-select" style="min-width:180px;" onchange="onSelectRpd(${idx}, 'idRpdPml', this.value)">
+              ${buildRpdOptionsHtml(row.idRpdPml, false)}
+            </select>
+          </td>
+          <td><input class="cell-input" style="min-width:50px; text-align:center;" type="number" step="0.1" min="0" value="${escapeHtml(row.volPml)}" oninput="updateField(${idx}, 'volPml', this.value)" /></td>
+          <td><input class="cell-input" style="min-width:158px;" value="${escapeHtml(row.noSurtug)}" oninput="updateField(${idx}, 'noSurtug', this.value)" /></td>
           <td><input class="cell-input" value="${escapeHtml(row.tanggalSurat)}" oninput="updateField(${idx}, 'tanggalSurat', this.value)" /></td>
-          <td><input class="cell-input" placeholder="Opsional / Visum" value="${escapeHtml(row.namaPetugas)}" oninput="updateField(${idx}, 'namaPetugas', this.value)" /></td>
-          <td><input class="cell-input" style="min-width:190px" value="${escapeHtml(row.maksud)}" oninput="updateField(${idx}, 'maksud', this.value)" /></td>
+          <td><input class="cell-input" style="min-width:165px;" value="${escapeHtml(row.maksud)}" oninput="updateField(${idx}, 'maksud', this.value)" /></td>
           <td><input class="cell-input" value="${escapeHtml(row.wilayahTugas)}" oninput="updateField(${idx}, 'wilayahTugas', this.value)" /></td>
           <td><input class="cell-input" value="${escapeHtml(row.waktuMulai)}" oninput="updateField(${idx}, 'waktuMulai', this.value)" /></td>
           <td><input class="cell-input" value="${escapeHtml(row.waktuSelesai)}" oninput="updateField(${idx}, 'waktuSelesai', this.value)" /></td>
-          <td class="status-cell">${getStatusBadgeHtml(row)}</td>
+          <td class="status-cell">${getStatusSuratHtml(row)}</td>
+          <td style="white-space:nowrap;">${getStatusKakHtml(row, idx)}</td>
         `;
         tbody.appendChild(tr);
       });
+    }
+
+    function onSelectRpd(idx, idField, val) {
+      const row = allRows[idx];
+      row[idField] = val;
+      const rpd = rpdMap[val];
+      if (rpd && !row.maksud && idField === 'idRpdPpl') row.maksud = rpd.uraian;
+      row._dirty = true;
+      selectedIdx = idx;
+      syncRowAlokasi(row, true);
+      renderTable();
+      renderAlokasiPanel();
+      renderPreview();
     }
 
     function selectRow(idx) {
@@ -627,6 +1310,7 @@
         tr.classList.toggle('selected', Number(tr.dataset.idx) === selectedIdx);
       });
       renderLampiranEditor();
+      renderAlokasiPanel();
       renderPreview();
     }
 
@@ -634,195 +1318,240 @@
       allRows[idx][field] = value;
       allRows[idx]._dirty = true;
       if (selectedIdx !== idx) selectRow(idx);
-      markRowStatusCell(idx);
+      const tr = document.querySelector(`#tableBody tr[data-idx="${idx}"]`);
+      if (tr) {
+        const sc = tr.querySelector('.status-cell');
+        if (sc) sc.innerHTML = getStatusSuratHtml(allRows[idx]);
+      }
       renderPreview();
     }
 
-    function markRowStatusCell(idx) {
-      const tr = document.querySelector(`#tableBody tr[data-idx="${idx}"]`);
-      if (tr) {
-        const statusCell = tr.querySelector('.status-cell');
-        if (statusCell) statusCell.innerHTML = getStatusBadgeHtml(allRows[idx]);
-      }
-    }
-
-    /* ===== EDITOR WILAYAH LAMPIRAN DINAMIS ===== */
     function renderLampiranEditor() {
       const titleEl = document.getElementById('lampiranEditorTitle');
       const tbody = document.getElementById('lampiranEditorBody');
       const row = allRows[selectedIdx];
-
       if (!row) {
-        titleEl.textContent = 'Daftar Wilayah Lampiran (Pilih baris surat di atas)';
-        tbody.innerHTML = '<tr><td colspan="7" style="padding:14px; text-align:center; color:#64748b;">Belum ada surat yang dipilih.</td></tr>';
+        titleEl.textContent = 'A. Daftar Wilayah Lampiran (Pilih baris surat di atas)';
+        tbody.innerHTML = '<tr><td colspan="7" style="padding:10px; text-align:center; color:#64748b;">Belum ada surat yang dipilih.</td></tr>';
         return;
       }
-
       const list = row.lampiran || [];
-      titleEl.textContent = `Daftar Wilayah Lampiran: ${row.noSurtug || 'Baris #' + (selectedIdx + 1)} (${list.length} baris)`;
-
+      renderLampiranEditorTitleOnly();
       if (list.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="7" style="padding:14px; text-align:center; color:#64748b;">Belum ada wilayah. Klik <strong>+ Tambah Wilayah</strong> (2 wilayah = 2 baris, 3 wilayah = 3 baris, dst).</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="7" style="padding:10px; text-align:center; color:#64748b;">Klik "+ Tambah Wilayah" lalu pilih nama PPL/PML langsung dari database.</td></tr>';
         return;
       }
-
       tbody.innerHTML = '';
       list.forEach((item, wIdx) => {
         const tr = document.createElement('tr');
         tr.innerHTML = `
           <td style="text-align:center;">${String(wIdx + 1).padStart(2, '0')}.</td>
-          <td><input class="lampiran-input" placeholder="Kecamatan" value="${escapeHtml(item.kecamatan)}" oninput="updateWilayahField(${wIdx}, 'kecamatan', this.value)" /></td>
-          <td><input class="lampiran-input" placeholder="Desa/Kelurahan" value="${escapeHtml(item.desa)}" oninput="updateWilayahField(${wIdx}, 'desa', this.value)" /></td>
-          <td><input class="lampiran-input" style="min-width:56px; text-align:center;" type="number" min="0" value="${escapeHtml(item.segmen)}" oninput="updateWilayahField(${wIdx}, 'segmen', this.value)" /></td>
-          <td><input class="lampiran-input" placeholder="Nama PPL" value="${escapeHtml(item.ppl)}" oninput="updateWilayahField(${wIdx}, 'ppl', this.value)" /></td>
-          <td><input class="lampiran-input" placeholder="Nama PML" value="${escapeHtml(item.pml)}" oninput="updateWilayahField(${wIdx}, 'pml', this.value)" /></td>
+          <td><input class="form-input" placeholder="Kecamatan" value="${escapeHtml(item.kecamatan)}" oninput="updateWilayahField(${wIdx}, 'kecamatan', this.value)" /></td>
+          <td><input class="form-input" placeholder="Desa/Kelurahan" value="${escapeHtml(item.desa)}" oninput="updateWilayahField(${wIdx}, 'desa', this.value)" /></td>
+          <td><input class="form-input" style="text-align:center;" type="number" min="0" value="${escapeHtml(item.sampel)}" oninput="updateWilayahField(${wIdx}, 'sampel', this.value)" /></td>
+          <td><input class="form-input" list="dlAllPetugas" placeholder="Pilih Mitra / Pegawai..." value="${escapeHtml(item.ppl)}" oninput="updateWilayahField(${wIdx}, 'ppl', this.value)" /></td>
+          <td><input class="form-input" list="dlAllPetugas" placeholder="Pilih Pegawai / Mitra..." value="${escapeHtml(item.pml)}" oninput="updateWilayahField(${wIdx}, 'pml', this.value)" /></td>
           <td style="text-align:center;"><button class="btn btn-danger btn-sm" onclick="removeWilayahRow(${wIdx})">×</button></td>
         `;
         tbody.appendChild(tr);
       });
     }
 
+    function renderLampiranEditorTitleOnly() {
+      const row = allRows[selectedIdx];
+      if (!row) return;
+      const u = extractUniquePetugas(row).filter(x => x.nama);
+      const pplC = u.filter(x => x.role === 'PPL').length;
+      const pmlC = u.filter(x => x.role === 'PML').length;
+      document.getElementById('lampiranEditorTitle').textContent =
+        `A. Daftar Wilayah Lampiran: ${row.noSurtug || 'Baris #' + (selectedIdx + 1)} (${row.lampiran.length} wilayah | ${pplC} PPL, ${pmlC} PML)`;
+    }
+
     function addWilayahRow() {
-      if (selectedIdx < 0) return alert('Pilih atau tambahkan baris Surat Tugas terlebih dahulu.');
+      if (selectedIdx < 0) return alert('Pilih baris Surat Tugas terlebih dahulu.');
       const row = allRows[selectedIdx];
       if (!Array.isArray(row.lampiran)) row.lampiran = [];
-
       const last = row.lampiran.length > 0 ? row.lampiran[row.lampiran.length - 1] : null;
-      const defaultPpl = last ? last.ppl : (row.tipeSurat === 'PCL' ? row.namaPetugas : '');
-      const defaultPml = last ? last.pml : (row.tipeSurat === 'PML' ? row.namaPetugas : '');
-
       row.lampiran.push({
         kecamatan: last ? last.kecamatan : '',
         desa: '',
-        segmen: 1,
-        ppl: defaultPpl,
-        pml: defaultPml
+        sampel: 1,
+        ppl: last ? last.ppl : '',
+        pml: last ? last.pml : ''
       });
       row._dirty = true;
-      markRowStatusCell(selectedIdx);
+      syncRowAlokasi(row, false);
+      renderTable();
       renderLampiranEditor();
+      renderAlokasiPanel();
       renderPreview();
       switchPreviewTab('lampiran');
     }
 
     function updateWilayahField(wIdx, field, value) {
-      if (selectedIdx < 0) return;
-      allRows[selectedIdx].lampiran[wIdx][field] = value;
-      allRows[selectedIdx]._dirty = true;
-      markRowStatusCell(selectedIdx);
+      const row = allRows[selectedIdx];
+      row.lampiran[wIdx][field] = value;
+      row._dirty = true;
+      syncRowAlokasi(row, false);
+      renderLampiranEditorTitleOnly();
+      renderAlokasiPanel();
+      renderTable();
       renderPreview();
     }
 
     function removeWilayahRow(wIdx) {
-      if (selectedIdx < 0) return;
-      allRows[selectedIdx].lampiran.splice(wIdx, 1);
-      allRows[selectedIdx]._dirty = true;
-      markRowStatusCell(selectedIdx);
+      const row = allRows[selectedIdx];
+      row.lampiran.splice(wIdx, 1);
+      row._dirty = true;
+      syncRowAlokasi(row, false);
       renderLampiranEditor();
+      renderAlokasiPanel();
+      renderTable();
       renderPreview();
     }
 
-    /* ===== PREVIEW KANAN ===== */
-    function renderPreview() {
+    function updateRangkapInfo() {
       const row = allRows[selectedIdx];
-      document.getElementById('badgeCountWilayah').textContent = row && row.lampiran ? row.lampiran.length : 0;
-
+      const multi = document.getElementById('chkMultiRangkap').checked;
+      const btn = document.getElementById('btnGenerate');
+      const infoEl = document.getElementById('rangkapInfoText');
       if (!row) {
-        ['pvNomor', 'pvMaksud', 'pvWaktu', 'pvTanggal', 'pvLampNomor', 'pvLampTanggal', 'pvLampKegiatan', 'pvLampWilayah', 'pvVisumNama', 'pvVisumNomor', 'pvVisumTanggal'].forEach(id => {
-          document.getElementById(id).textContent = '-';
-        });
-        document.getElementById('pvVisumKegiatan').textContent = '-';
-        document.getElementById('pvLampiranBody').innerHTML = '<tr><td colspan="6" class="c" style="padding:18px; color:#64748b;">Tambahkan surat & wilayah untuk melihat preview lampiran.</td></tr>';
-        document.getElementById('pvVisumTableContainer').innerHTML = '';
-        document.getElementById('resultLinks').innerHTML = '';
+        infoEl.textContent = 'Pilih baris surat untuk melihat jumlah rangkap.';
+        btn.textContent = 'Generate Paket';
         return;
       }
 
-      const waktu = (row.waktuMulai || '-') + (row.waktuSelesai ? ' s.d. ' + row.waktuSelesai : '');
+      const uniqueList = extractUniquePetugas(row);
+      const targetList = multi ? uniqueList : [uniqueList[0]];
+      let totalDkPages = 0;
+      targetList.forEach(ptg => { totalDkPages += buildDkPageSpecsForPetugas(row, ptg).length; });
 
-      // Tab Surat Tugas (Nama & NIP otomatis Terlampir)
+      const pplC = uniqueList.filter(x => x.role === 'PPL').length;
+      const pmlC = uniqueList.filter(x => x.role === 'PML').length;
+      infoEl.textContent = multi
+        ? `Semua rangkap otomatis: ${targetList.length} rangkap (${pplC} PPL, ${pmlC} PML) • Total ${totalDkPages} hal. Daftar Kunjungan`
+        : `1 rangkap saja • ${totalDkPages} hal. Daftar Kunjungan`;
+      btn.textContent = `Generate Paket (${targetList.length} Rangkap)`;
+
+      const sel = document.getElementById('dkPetugasSelect');
+      const prevIdx = sel.value;
+      sel.innerHTML = '';
+      uniqueList.forEach((ptg, i) => {
+        const pgs = buildDkPageSpecsForPetugas(row, ptg).length;
+        sel.innerHTML += `<option value="${i}">${i + 1}/${uniqueList.length}: ${escapeHtml(ptg.nama || '(Kosong)')} (${ptg.role}, ${pgs > 0 ? pgs + ' hal.' : 'Tanpa DK'})</option>`;
+      });
+      if (prevIdx && Number(prevIdx) < uniqueList.length) sel.value = prevIdx;
+      populateDkPageSelect();
+    }
+
+    function populateDkPageSelect() {
+      const row = allRows[selectedIdx];
+      const pageSel = document.getElementById('dkPageSelect');
+      if (!row) { pageSel.style.display = 'none'; return; }
+      const uniqueList = extractUniquePetugas(row);
+      const ptg = uniqueList[Number(document.getElementById('dkPetugasSelect').value) || 0];
+      if (!ptg) { pageSel.style.display = 'none'; return; }
+      const specs = buildDkPageSpecsForPetugas(row, ptg);
+      if (specs.length === 0) { pageSel.style.display = 'none'; return; }
+
+      const prevPg = Number(pageSel.value) || 0;
+      pageSel.innerHTML = '';
+      specs.forEach((sp, idx) => { pageSel.innerHTML += `<option value="${idx}">${escapeHtml(sp.label)}</option>`; });
+      pageSel.value = prevPg < specs.length ? prevPg : 0;
+      pageSel.style.display = 'inline-block';
+    }
+
+    function onChangePreviewPetugas() { populateDkPageSelect(); renderDkPreview(); }
+
+    function renderPreview() {
+      const row = allRows[selectedIdx];
+      document.getElementById('badgeCountWilayah').textContent = row && row.lampiran ? row.lampiran.length : 0;
+      updateRangkapInfo();
+      if (!row) return;
+
+      const waktu = (row.waktuMulai || '-') + (row.waktuSelesai ? ' s.d. ' + row.waktuSelesai : '');
       document.getElementById('pvNomor').textContent = row.noSurtug || '-';
       document.getElementById('pvMaksud').textContent = row.maksud || '-';
       document.getElementById('pvWaktu').textContent = waktu;
       document.getElementById('pvTanggal').textContent = row.tanggalSurat || '-';
 
-      // Tab Lampiran
       document.getElementById('pvLampNomor').textContent = row.noSurtug || '-';
       document.getElementById('pvLampTanggal').textContent = row.tanggalSurat || '-';
       document.getElementById('pvLampKegiatan').textContent = row.maksud || '-';
       document.getElementById('pvLampWilayah').textContent = row.wilayahTugas || '-';
       renderLampiranPreview();
-
-      // Tab Visum
-      let namaVisum = (row.namaPetugas || '').trim();
-      if (!namaVisum && row.lampiran && row.lampiran.length > 0) {
-        namaVisum = row.tipeSurat === 'PML'
-          ? (row.lampiran[0].pml || row.lampiran[0].ppl || '')
-          : (row.lampiran[0].ppl || row.lampiran[0].pml || '');
-      }
-      document.getElementById('pvVisumKegiatan').textContent = row.maksud || 'KEGIATAN STATISTIK';
-      document.getElementById('pvVisumNama').textContent = namaVisum || '-';
-      document.getElementById('pvVisumNomor').textContent = row.noSurtug || '-';
-      document.getElementById('pvVisumTanggal').textContent = row.tanggalSurat || '-';
-
-      const vContainer = document.getElementById('pvVisumTableContainer');
-      if (row.tipeVisum === 'VISUM1') {
-        let rowsHtml = '';
-        for (let i = 1; i <= 3; i++) rowsHtml += `<tr><td>${i}</td><td class="tall"></td><td class="tall"></td><td class="tall"></td></tr>`;
-        vContainer.innerHTML = `<table class="visum-table"><thead><tr><th style="width:40px;">No</th><th>Nama</th><th>Tgl Kunjungan</th><th>Tanda Tangan/Stempel</th></tr></thead><tbody>${rowsHtml}</tbody></table>`;
-      } else if (row.tipeVisum === 'VISUM2') {
-        let rowsHtml = '';
-        for (let i = 1; i <= 10; i++) {
-          const desaCell = i === 1 ? '<td rowspan="10"></td>' : '';
-          rowsHtml += `<tr><td>${i}</td><td class="med"></td><td class="med"></td><td class="med"></td>${desaCell}</tr>`;
-        }
-        vContainer.innerHTML = `<table class="visum-table"><thead><tr><th style="width:36px;">No</th><th>Nama Responden</th><th>Tgl Kunjungan</th><th>Tanda Tangan Responden</th><th>Tanda Tangan Desa/Kelurahan</th></tr></thead><tbody>${rowsHtml}</tbody></table>`;
-      } else {
-        vContainer.innerHTML = '<p style="margin:24px 0; color:#64748b; text-align:center;">Baris ini diatur ke <strong>Tanpa Visum</strong>.</p>';
-      }
+      renderDkPreview();
 
       let links = '';
-      if (row.docUrl) links += `<a href="${escapeHtml(row.docUrl)}" target="_blank">Surat Tugas (Docs)</a>`;
-      if (row.pdfUrl) links += `<a href="${escapeHtml(row.pdfUrl)}" target="_blank">Surat Tugas (PDF)</a>`;
-      if (row.visumDocUrl) links += `<a href="${escapeHtml(row.visumDocUrl)}" target="_blank">Visum (Docs)</a>`;
-      if (row.visumPdfUrl) links += `<a href="${escapeHtml(row.visumPdfUrl)}" target="_blank">Visum (PDF)</a>`;
+      if (row.docUrl) links += `<a href="${escapeHtml(row.docUrl)}" target="_blank">Paket Lengkap (Docs)</a>`;
+      if (row.pdfUrl) links += `<a href="${escapeHtml(row.pdfUrl)}" target="_blank">Paket Lengkap (PDF)</a>`;
+      if (row.kakPdfUrl) links += `<a href="${escapeHtml(row.kakPdfUrl)}" target="_blank">KAK (PDF)</a>`;
       document.getElementById('resultLinks').innerHTML = links;
+    }
+
+    function renderDkPreview() {
+      const row = allRows[selectedIdx];
+      if (!row) return;
+      const uniqueList = extractUniquePetugas(row);
+      const ptg = uniqueList[Number(document.getElementById('dkPetugasSelect').value) || 0] || { nama: '-', role: 'PPL', desaList: [] };
+      const specs = buildDkPageSpecsForPetugas(row, ptg);
+      const spec = specs[Number(document.getElementById('dkPageSelect').value) || 0] || null;
+
+      document.getElementById('pvDkKegiatan').textContent = row.maksud || 'KEGIATAN STATISTIK';
+      document.getElementById('pvDkNama').textContent = ptg.nama || '-';
+      document.getElementById('pvDkNomor').textContent = row.noSurtug || '-';
+      document.getElementById('pvDkTanggal').textContent = row.tanggalSurat || '-';
+
+      const box = document.getElementById('pvDkTableContainer');
+      if (!spec) {
+        box.innerHTML = '<p style="margin:24px 0; color:#64748b; text-align:center;">Petugas ini diatur ke <strong>Tanpa</strong> Daftar Kunjungan.</p>';
+        return;
+      }
+
+      if (spec.mode === 'TIPE1') {
+        let h = '';
+        for (let i = 1; i <= 3; i++) h += `<tr><td>${i}</td><td class="tall"></td><td class="tall"></td><td class="tall"></td></tr>`;
+        box.innerHTML = `<table class="dk-table"><thead><tr><th style="width:40px;">No</th><th>Nama</th><th>Tgl Kunjungan</th><th>Tanda Tangan/Stempel</th></tr></thead><tbody>${h}</tbody></table>`;
+      } else if (spec.mode === 'PML3') {
+        let h = '';
+        const totalRows = spec.desasOnPage * 3;
+        for (let i = 1; i <= totalRows; i++) {
+          const isBlockStart = ((i - 1) % 3 === 0);
+          h += `<tr><td>${i}</td><td class="med"></td><td class="med"></td><td class="med"></td>${isBlockStart ? '<td rowspan="3"></td>' : ''}</tr>`;
+        }
+        box.innerHTML = `<table class="dk-table"><thead><tr><th style="width:36px;">No</th><th>Nama Responden</th><th>Tgl Kunjungan</th><th>Tanda Tangan Responden</th><th>Tanda Tangan Desa/Kelurahan</th></tr></thead><tbody>${h}</tbody></table>`;
+      } else {
+        let h = '';
+        for (let i = 1; i <= 10; i++) {
+          h += `<tr><td>${i}</td><td class="med"></td><td class="med"></td><td class="med"></td>${i === 1 ? '<td rowspan="10"></td>' : ''}</tr>`;
+        }
+        box.innerHTML = `<table class="dk-table"><thead><tr><th style="width:36px;">No</th><th>Nama Responden</th><th>Tgl Kunjungan</th><th>Tanda Tangan Responden</th><th>Tanda Tangan Desa/Kelurahan</th></tr></thead><tbody>${h}</tbody></table>`;
+      }
     }
 
     function renderLampiranPreview() {
       const row = allRows[selectedIdx];
       const tbody = document.getElementById('pvLampiranBody');
       if (!row || !row.lampiran || row.lampiran.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="6" class="c" style="padding:18px; color:#64748b;">Tambahkan wilayah pada panel kiri bawah untuk melihat tabel lampiran dinamis.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="6" class="c" style="padding:16px; color:#64748b;">Tambahkan wilayah di kiri bawah untuk melihat tabel lampiran.</td></tr>';
         return;
       }
-
       const list = row.lampiran;
       const pplSpans = computeRowSpans(list.map(x => (x.ppl || '').trim()));
       const pmlSpans = computeRowSpans(list.map(x => (x.pml || '').trim()));
-
-      let html = '';
-      let totalSegmen = 0;
-
-      list.forEach((item, i) => {
-        totalSegmen += Number(item.segmen) || 0;
+      let html = '', tot = 0;
+      list.forEach((it, i) => {
+        tot += Number(it.sampel) || 0;
         html += '<tr>';
         html += `<td class="c">${String(i + 1).padStart(2, '0')}.</td>`;
-        html += `<td class="l">${escapeHtml(item.kecamatan)}</td>`;
-        html += `<td class="l">${escapeHtml(item.desa)}</td>`;
-        html += `<td class="c">${escapeHtml(item.segmen)}</td>`;
-        if (pplSpans[i] > 0) html += `<td class="c" rowspan="${pplSpans[i]}">${escapeHtml(item.ppl)}</td>`;
-        if (pmlSpans[i] > 0) html += `<td class="c" rowspan="${pmlSpans[i]}">${escapeHtml(item.pml)}</td>`;
+        html += `<td class="l">${escapeHtml(it.kecamatan)}</td>`;
+        html += `<td class="l">${escapeHtml(it.desa)}</td>`;
+        html += `<td class="c">${escapeHtml(it.sampel)}</td>`;
+        if (pplSpans[i] > 0) html += `<td class="c" rowspan="${pplSpans[i]}">${escapeHtml(it.ppl)}</td>`;
+        if (pmlSpans[i] > 0) html += `<td class="c" rowspan="${pmlSpans[i]}">${escapeHtml(it.pml)}</td>`;
         html += '</tr>';
       });
-
-      html += `
-        <tr class="total-row">
-          <td colspan="3">Total</td>
-          <td>${totalSegmen}</td>
-          <td class="shaded"></td>
-          <td class="shaded"></td>
-        </tr>`;
+      html += `<tr class="tot-row"><td colspan="3" class="c">Total</td><td class="c">${tot}</td><td class="shaded"></td><td class="shaded"></td></tr>`;
       tbody.innerHTML = html;
     }
 
@@ -830,46 +1559,311 @@
       const spans = new Array(arr.length).fill(0);
       let i = 0;
       while (i < arr.length) {
-        const val = arr[i];
         let j = i + 1;
-        while (j < arr.length && val !== '' && arr[j] === val) j++;
+        while (j < arr.length && arr[i] !== '' && arr[j] === arr[i]) j++;
         spans[i] = j - i;
         i = j;
       }
       return spans;
     }
 
-    function addNewRow() {
-      const nextNo = String(allRows.length + 1).padStart(3, '0');
-      allRows.push({
-        rowIndex: null,
-        tipeSurat: 'PCL',
-        tipeVisum: 'NONE',
-        noSurtug: `B-${nextNo}/53083/VS.330/12/2026`,
-        tanggalSurat: '09 Desember 2026',
-        namaPetugas: '',
-        nip: '-',
-        jabatan: 'Mitra BPS',
-        maksud: '',
-        wilayahTugas: 'Wilayah Kabupaten Lembata',
-        waktuMulai: '',
-        waktuSelesai: '',
-        lampiran: [],
-        docUrl: '',
-        pdfUrl: '',
-        visumDocUrl: '',
-        visumPdfUrl: '',
-        generated: false,
-        _dirty: true
-      });
-      selectedIdx = allRows.length - 1;
-      renderTable();
-      renderLampiranEditor();
-      renderPreview();
-      setStatus('Surat baru ditambahkan. Isi Nomor & Tujuan Tugas, lalu klik "+ Tambah Wilayah" untuk daftar petugas di lampiran.');
+    function populatePresetDropdown() {
+      const sel = document.getElementById('presetSelect');
+      sel.innerHTML = '<option value="">-- Pilih Preset KAK --</option>';
+      presets.forEach((p, idx) => { sel.innerHTML += `<option value="${idx}">${escapeHtml(p.namaPreset)}</option>`; });
+      if (presets.length > 0 && !document.getElementById('kakJudul').value) {
+        sel.value = '0';
+        applySelectedPreset();
+      }
     }
 
-    async function postToAppsScript(payload) {
+    function applySelectedPreset() {
+      const idx = document.getElementById('presetSelect').value;
+      if (idx === '' || !presets[idx]) return;
+      const p = presets[idx];
+      document.getElementById('kakJudul').value = p.judulKak || '';
+      document.getElementById('kakLatar').value = p.latarBelakang || '';
+      document.getElementById('kakMaksud').value = p.maksudTujuan || '';
+      document.getElementById('kakRuang').value = p.ruangLingkup || '';
+      document.getElementById('kakPendanaan').value = p.pendanaanNarasi || '';
+      document.getElementById('kakJabatanTtd').value = p.jabatanTtd || '';
+      document.getElementById('kakNamaTtd').value = p.namaTtd || '';
+      document.getElementById('kakNipTtd').value = p.nipTtd || '';
+      renderKakPreview();
+    }
+
+    function onKakTtdChange(val) {
+      const peg = pegawaiMap[String(val || '').trim().toLowerCase()];
+      if (peg) {
+        document.getElementById('kakNipTtd').value = peg.nip ? 'NIP. ' + peg.nip : '';
+        if (peg.timKerja || peg.jabatan) document.getElementById('kakJabatanTtd').value = peg.timKerja || peg.jabatan;
+      }
+      renderKakPreview();
+    }
+
+    function expandSuratRowToKakLines(row) {
+      const tgl = ((row.waktuMulai || '') + (row.waktuSelesai ? ' - ' + row.waktuSelesai : '')).trim() || row.tanggalSurat || '-';
+      if (!Array.isArray(row.alokasi) || row.alokasi.length === 0) syncRowAlokasi(row, false);
+      return (row.alokasi || []).filter(a => Number(a.volBayar) > 0 || a.idRpd).map(a => ({
+        sourceRowIndex: row.rowIndex,
+        role: a.role,
+        isExtra: false,
+        idRpd: a.idRpd || '',
+        namaPetugas: a.nama,
+        jumlah: Number(a.volBayar) || 1,
+        lokasi: a.kecamatan || row.wilayahTugas || '-',
+        tanggalTugas: tgl
+      }));
+    }
+
+    function renderKakChecklist() {
+      const tbody = document.getElementById('kakChecklistBody');
+      const eligible = allRows.filter(r => r.rowIndex && !r.sudahKak && r.tipeSurat !== 'NON_SURTUG');
+      if (eligible.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" style="padding:12px; text-align:center; color:#64748b;">Tidak ada Surat Tugas berstatus Belum KAK.</td></tr>';
+        updateKakSelectedSummary();
+        return;
+      }
+      tbody.innerHTML = '';
+      eligible.forEach(row => {
+        const u = extractUniquePetugas(row).filter(x => x.nama);
+        const checked = selectedKakRowIndices.has(row.rowIndex);
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td style="text-align:center;"><input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleKakRow(${row.rowIndex}, this.checked)" /></td>
+          <td>${escapeHtml(row.noSurtug || '-')}</td>
+          <td>${escapeHtml(row.maksud || '-')}</td>
+          <td>${u.length} petugas</td>
+          <td style="text-align:center;">${row.volPpl || 0} / ${row.volPml || 0}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+      updateKakSelectedSummary();
+    }
+
+    function toggleKakRow(rowIndex, checked) {
+      if (checked) {
+        selectedKakRowIndices.add(rowIndex);
+        const row = allRows.find(r => r.rowIndex === rowIndex);
+        if (row) kakDraftLines = kakDraftLines.concat(expandSuratRowToKakLines(row));
+      } else {
+        selectedKakRowIndices.delete(rowIndex);
+        kakDraftLines = kakDraftLines.filter(l => l.sourceRowIndex !== rowIndex);
+      }
+      updateKakSelectedSummary();
+      renderKakLinesTable();
+      renderKakPreview();
+    }
+
+    function toggleSelectAllKak(checked) {
+      selectedKakRowIndices.clear();
+      kakDraftLines = kakDraftLines.filter(l => l.isExtra);
+      if (checked) {
+        allRows.forEach(r => {
+          if (r.rowIndex && !r.sudahKak && r.tipeSurat !== 'NON_SURTUG') {
+            selectedKakRowIndices.add(r.rowIndex);
+            kakDraftLines = kakDraftLines.concat(expandSuratRowToKakLines(r));
+          }
+        });
+      }
+      renderKakChecklist();
+      renderKakLinesTable();
+      renderKakPreview();
+    }
+
+    function addExtraKakItem() {
+      kakDraftLines.push({
+        sourceRowIndex: null, role: 'EXTRA', isExtra: true,
+        idRpd: '', namaPetugas: '', jumlah: 1,
+        lokasi: 'Kabupaten Lembata', tanggalTugas: document.getElementById('kakTanggal').value || ''
+      });
+      updateKakSelectedSummary();
+      renderKakLinesTable();
+      renderKakPreview();
+    }
+
+    function applyBulkExtraToPetugas(targetRole) {
+      const idRpd = document.getElementById('bulkExtraRpd').value;
+      const vol = Number(document.getElementById('bulkExtraVol').value) || 0;
+      if (!idRpd || vol <= 0) return alert('Pilih rincian RPD tambahan (mis. Paket Data) dan isi volume > 0.');
+
+      const seen = {};
+      const targets = [];
+      kakDraftLines.filter(l => !l.isExtra).forEach(l => {
+        if (targetRole === 'PPL' && l.role !== 'PPL') return;
+        const k = String(l.namaPetugas || '').toLowerCase();
+        if (k && !seen[k]) { seen[k] = true; targets.push(l); }
+      });
+      if (targets.length === 0) return alert('Centang minimal 1 Surat Tugas di bagian A terlebih dahulu.');
+
+      targets.forEach(t => {
+        kakDraftLines.push({
+          sourceRowIndex: null, role: 'EXTRA', isExtra: true,
+          idRpd: idRpd, namaPetugas: t.namaPetugas, jumlah: vol,
+          lokasi: t.lokasi, tanggalTugas: t.tanggalTugas
+        });
+      });
+      updateKakSelectedSummary();
+      renderKakLinesTable();
+      renderKakPreview();
+    }
+
+    function renderKakLinesTable() {
+      const tbody = document.getElementById('kakLinesBody');
+      if (kakDraftLines.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" style="padding:10px; text-align:center; color:#64748b;">Centang Surat Tugas di atas atau tambahkan item Non-Surat Tugas.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = '';
+      kakDraftLines.forEach((it, i) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><select class="form-select" onchange="updateKakLine(${i}, 'idRpd', this.value)">${buildRpdOptionsHtml(it.idRpd, it.isExtra)}</select></td>
+          <td><input class="form-input" list="dlAllPetugas" placeholder="Nama Petugas" value="${escapeHtml(it.namaPetugas)}" oninput="updateKakLine(${i}, 'namaPetugas', this.value)" /></td>
+          <td><input class="form-input" style="text-align:center;" type="number" step="0.1" min="0" value="${escapeHtml(it.jumlah)}" oninput="updateKakLine(${i}, 'jumlah', this.value)" /></td>
+          <td><input class="form-input" placeholder="Lokasi" value="${escapeHtml(it.lokasi)}" oninput="updateKakLine(${i}, 'lokasi', this.value)" /></td>
+          <td><input class="form-input" placeholder="Tgl Tugas" value="${escapeHtml(it.tanggalTugas)}" oninput="updateKakLine(${i}, 'tanggalTugas', this.value)" /></td>
+          <td><button class="btn btn-danger btn-sm" onclick="removeKakLine(${i})">×</button></td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function updateKakLine(i, field, val) { kakDraftLines[i][field] = val; renderKakPreview(); }
+    function removeKakLine(i) { kakDraftLines.splice(i, 1); updateKakSelectedSummary(); renderKakLinesTable(); renderKakPreview(); }
+    function updateKakSelectedSummary() {
+      document.getElementById('kakSelectedSummary').textContent = `${selectedKakRowIndices.size} Surat • ${kakDraftLines.length} baris rincian`;
+    }
+
+    function renderKakPreview() {
+      document.getElementById('pvKakJudul').textContent = document.getElementById('kakJudul').value || '-';
+      document.getElementById('pvKakLatar').textContent = document.getElementById('kakLatar').value || '-';
+      document.getElementById('pvKakMaksud').textContent = document.getElementById('kakMaksud').value || '-';
+      document.getElementById('pvKakRuang').textContent = document.getElementById('kakRuang').value || '-';
+      document.getElementById('pvKakPendanaan').textContent = document.getElementById('kakPendanaan').value || '-';
+      document.getElementById('pvKakTanggal').textContent = document.getElementById('kakTanggal').value || '-';
+      document.getElementById('pvKakJabatanTtd').textContent = document.getElementById('kakJabatanTtd').value || '-';
+      document.getElementById('pvKakNamaTtd').textContent = document.getElementById('kakNamaTtd').value || '-';
+      document.getElementById('pvKakNipTtd').textContent = document.getElementById('kakNipTtd').value || '';
+
+      const tbody = document.getElementById('pvKakTableBody');
+      const items = kakDraftLines.filter(l => Number(l.jumlah) > 0).map(l => {
+        const rpd = rpdMap[l.idRpd];
+        const jml = Number(l.jumlah) || 0;
+        const harga = rpd ? rpd.hargaSatuan : 0;
+        return {
+          mataAnggaran: rpd ? rpd.mataAnggaran : 'Tanpa Kode Mata Anggaran',
+          rincian: rpd ? rpd.uraian : '(Pilih Rincian RPD)',
+          namaPetugas: l.namaPetugas || '-',
+          jumlah: jml, satuan: rpd ? rpd.satuan : 'OK',
+          hargaSatuan: harga, total: Math.round(jml * harga),
+          lokasi: l.lokasi || '-', tanggalTugas: l.tanggalTugas || '-'
+        };
+      });
+
+      if (items.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="8" class="c" style="padding:14px; color:#64748b;">Centang Surat Tugas atau tambahkan item Non-Surtug untuk melihat preview tabel KAK.</td></tr>';
+        return;
+      }
+
+      const groupOrder = [], groups = {};
+      let grandTotal = 0;
+      items.forEach(it => {
+        grandTotal += it.total;
+        if (!groups[it.mataAnggaran]) { groups[it.mataAnggaran] = []; groupOrder.push(it.mataAnggaran); }
+        groups[it.mataAnggaran].push(it);
+      });
+
+      let html = '';
+      groupOrder.forEach(ma => {
+        const list = groups[ma].sort((a, b) => a.rincian.localeCompare(b.rincian));
+        const spans = computeRowSpans(list.map(x => x.rincian));
+        let subTotal = 0;
+        html += `<tr class="ma-row"><td colspan="8">Mata Anggaran: ${escapeHtml(ma)}</td></tr>`;
+        list.forEach((it, i) => {
+          subTotal += it.total;
+          html += '<tr>';
+          if (spans[i] > 0) html += `<td class="l" rowspan="${spans[i]}">${escapeHtml(it.rincian)}</td>`;
+          html += `<td class="l">${escapeHtml(it.namaPetugas)}</td><td class="c">${escapeHtml(it.jumlah)}</td><td class="c">${escapeHtml(it.satuan)}</td><td class="r">${fmtRp(it.hargaSatuan)}</td><td class="r">${fmtRp(it.total)}</td><td class="l">${escapeHtml(it.lokasi)}</td><td class="l">${escapeHtml(it.tanggalTugas)}</td></tr>`;
+        });
+        html += `<tr class="sub-row"><td colspan="5" class="r">Subtotal ${escapeHtml(ma)}</td><td class="r">${fmtRp(subTotal)}</td><td colspan="2"></td></tr>`;
+      });
+      html += `<tr class="tot-row"><td colspan="5" class="r">TOTAL KEBUTUHAN ANGGARAN</td><td class="r">Rp ${fmtRp(grandTotal)}</td><td colspan="2"></td></tr>`;
+      tbody.innerHTML = html;
+    }
+
+    function renderArsipKak() {
+      document.getElementById('arsipCountBadge').textContent = arsipKak.length + ' KAK';
+      const tbody = document.getElementById('arsipKakBody');
+      if (arsipKak.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" style="padding:16px; text-align:center; color:#64748b;">Belum ada KAK yang di-generate.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = '';
+      arsipKak.forEach(k => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><strong>${escapeHtml(k.idKak)}</strong></td>
+          <td>${escapeHtml(k.tanggalKak)}</td>
+          <td>${escapeHtml(k.judulKak)}</td>
+          <td style="text-align:right;">Rp ${fmtRp(k.totalBiaya)}</td>
+          <td style="white-space:nowrap;">
+            ${k.kakDocUrl ? `<a href="${escapeHtml(k.kakDocUrl)}" target="_blank" class="badge badge-blue">Docs</a>` : ''}
+            ${k.kakPdfUrl ? `<a href="${escapeHtml(k.kakPdfUrl)}" target="_blank" class="badge badge-ok">PDF</a>` : ''}
+          </td>
+          <td style="text-align:center;"><input type="checkbox" ${k.sudahCair ? 'checked' : ''} onchange="toggleCair(${k.arsipRowIndex}, this.checked)" /></td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderRevisiGuard() {
+      const box = document.getElementById('revisiGuardBox');
+      const unmatched = [];
+      allRows.forEach(r => {
+        if (!r.generated) return;
+        [r.idRpdPpl, r.idRpdPml].forEach(idVal => {
+          if (idVal && !rpdMap[idVal] && !unmatched.includes(idVal)) unmatched.push(idVal);
+        });
+      });
+      if (unmatched.length === 0) {
+        box.style.display = 'none';
+        box.innerHTML = '';
+        return;
+      }
+      box.style.display = 'block';
+      box.innerHTML = `<strong>Peringatan Revisi POK:</strong> Ada rincian terpakai yang tidak lagi ditemukan persis di sheet RPD saat ini: <code>${escapeHtml(unmatched.join(' ; '))}</code>. Pilih kembali RPD penggantinya di tabel Surat Tugas bila uraiannya berubah.`;
+    }
+
+    function renderRpdMonitor() {
+      renderRevisiGuard();
+      const q = (document.getElementById('searchRpd').value || '').trim().toLowerCase();
+      const timFilter = document.getElementById('activeTimFilter').value;
+      const tbody = document.getElementById('rpdMonitorBody');
+      tbody.innerHTML = '';
+
+      rpdItems.forEach(it => {
+        if (timFilter !== 'ALL' && it.timKerja !== timFilter) return;
+        if (q && !(it.uraian + ' ' + it.mataAnggaran + ' ' + it.statusKuota + ' ' + it.timKerja).toLowerCase().includes(q)) return;
+
+        let cls = 'badge-ok';
+        if (it.statusKuota.includes('HABIS') || it.statusKuota.includes('OVER')) cls = 'badge-dirty';
+        else if (it.statusKuota.includes('DIBLOKIR')) cls = 'badge-gray';
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td style="font-size:11px; white-space:nowrap;"><strong>${escapeHtml(it.timKerja)}</strong><br />${escapeHtml(it.mataAnggaran)}</td>
+          <td>${escapeHtml(it.uraian)}</td>
+          <td style="text-align:center;">${it.volume} ${escapeHtml(it.satuan)}</td>
+          <td style="text-align:center;">${it.terpakai}</td>
+          <td style="text-align:center;"><strong>${it.sisaVol}</strong></td>
+          <td><span class="badge ${cls}">${escapeHtml(it.statusKuota)}</span></td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    async function postApi(payload) {
       const res = await fetch(API_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -878,23 +1872,41 @@
       return await res.json();
     }
 
+    function addNewRow() {
+      const nextNo = String(allRows.length + 1).padStart(3, '0');
+      allRows.push({
+        rowIndex: null, tipeSurat: 'PCL', tipeDkPpl: 'TIPE1', tipeDkPml: 'SAMA',
+        noSurtug: `B-${nextNo}/53083/VS.330/12/2026`, tanggalSurat: '10 Desember 2026',
+        namaPetugas: '', nip: '-', jabatan: 'Mitra BPS', maksud: '',
+        wilayahTugas: 'Kabupaten Lembata', waktuMulai: '', waktuSelesai: '',
+        lampiran: [], alokasi: [], jumlahRangkap: 0,
+        idRpdPpl: '', volPpl: 0, idRpdPml: '', volPml: 0,
+        docUrl: '', pdfUrl: '', generated: false,
+        idKak: '', sudahKak: false, kakPdfUrl: '', _dirty: true
+      });
+      selectedIdx = allRows.length - 1;
+      renderTable();
+      renderLampiranEditor();
+      renderAlokasiPanel();
+      renderPreview();
+      setStatus('Baris baru ditambahkan. Pilih Daftar Kunjungan, RPD PPL/PML, dan tambahkan wilayah lampiran.');
+    }
+
     async function saveSelectedRow() {
       if (selectedIdx < 0) return alert('Pilih baris terlebih dahulu.');
       const row = allRows[selectedIdx];
       const btn = document.getElementById('btnSave');
       btn.disabled = true;
-      setStatus('Menyimpan ke Spreadsheet...');
+      setStatus('Menyimpan perubahan...');
       try {
-        const action = row.rowIndex ? 'saveRow' : 'addRow';
-        const json = await postToAppsScript({ action, rowIndex: row.rowIndex, data: row });
+        const json = await postApi({ action: row.rowIndex ? 'saveRow' : 'addRow', rowIndex: row.rowIndex, data: row });
         if (json.status !== 'success') throw new Error(json.message);
         if (json.rowIndex) row.rowIndex = json.rowIndex;
         row._dirty = false;
         renderTable();
         setStatus(json.message);
       } catch (err) {
-        setStatus('Gagal menyimpan: ' + err.message);
-        alert(err.message);
+        alert('Gagal menyimpan: ' + err.message);
       } finally {
         btn.disabled = false;
       }
@@ -903,64 +1915,153 @@
     async function deleteSelectedRow() {
       if (selectedIdx < 0) return alert('Pilih baris yang ingin dihapus.');
       const row = allRows[selectedIdx];
-      if (!confirm('Hapus surat "' + (row.noSurtug || 'Draft') + '"?')) return;
-
+      if (!confirm('Hapus baris "' + (row.noSurtug || 'Draft') + '"?')) return;
       if (!row.rowIndex) {
         allRows.splice(selectedIdx, 1);
-        selectedIdx = allRows.length > 0 ? Math.min(selectedIdx, allRows.length - 1) : -1;
-        renderTable();
-        renderLampiranEditor();
-        renderPreview();
+        selectedIdx = Math.min(selectedIdx, allRows.length - 1);
+        renderTable(); renderLampiranEditor(); renderAlokasiPanel(); renderPreview();
         return;
       }
-
-      const btn = document.getElementById('btnDelete');
-      btn.disabled = true;
       try {
-        const json = await postToAppsScript({ action: 'deleteRow', rowIndex: row.rowIndex });
+        const json = await postApi({ action: 'deleteRow', rowIndex: row.rowIndex });
         if (json.status !== 'success') throw new Error(json.message);
         await loadData();
-        setStatus(json.message);
       } catch (err) {
         alert('Gagal menghapus: ' + err.message);
-      } finally {
-        btn.disabled = false;
       }
     }
 
     async function generateSurat() {
       if (selectedIdx < 0) return alert('Pilih baris surat terlebih dahulu.');
       const row = allRows[selectedIdx];
-      if (!row.noSurtug) {
-        return alert('Nomor Surat Tugas wajib diisi sebelum generate.');
-      }
+      if (!row.noSurtug) return alert('Nomor Surat Tugas wajib diisi.');
+
+      const multiRangkap = document.getElementById('chkMultiRangkap').checked;
+      const totalRangkap = multiRangkap ? extractUniquePetugas(row).length : 1;
 
       const btn = document.getElementById('btnGenerate');
       btn.disabled = true;
-      btn.textContent = 'Memproses...';
-      setStatus('Membuat Surat Tugas, Lampiran (' + row.lampiran.length + ' baris), & PDF...');
+      btn.textContent = `Memproses ${totalRangkap} Rangkap...`;
+      setStatus(`Menyusun 1 file gabungan (${totalRangkap} rangkap: Surat Tugas + Lampiran + Daftar Kunjungan)...`);
 
       try {
-        const json = await postToAppsScript({ action: 'generate', rowIndex: row.rowIndex, data: row });
+        const json = await postApi({ action: 'generate', rowIndex: row.rowIndex, data: row, multiRangkap });
         if (json.status !== 'success') throw new Error(json.message);
 
         row.rowIndex = json.rowIndex;
+        row.jumlahRangkap = json.jumlahRangkap || totalRangkap;
         row.docUrl = json.docUrl;
         row.pdfUrl = json.pdfUrl;
-        row.visumDocUrl = json.visumDocUrl || '';
-        row.visumPdfUrl = json.visumPdfUrl || '';
         row.generated = true;
         row._dirty = false;
+        if (json.rpdItems) setRpdItems(json.rpdItems);
 
         renderTable();
+        renderAlokasiPanel();
         renderPreview();
         setStatus(json.message, document.getElementById('resultLinks').innerHTML);
       } catch (err) {
-        setStatus('Error: ' + err.message);
-        alert('Gagal generate: ' + err.message);
+        setStatus('Gagal: ' + err.message);
+        alert(err.message);
       } finally {
         btn.disabled = false;
-        btn.textContent = 'Generate Surat Tugas';
+        updateRangkapInfo();
+      }
+    }
+
+    async function generateKakDocument() {
+      const validLines = kakDraftLines.filter(l => Number(l.jumlah) > 0);
+      if (validLines.length === 0) return alert('Centang minimal 1 Surat Tugas atau tambahkan item Non-Surat Tugas dengan jumlah > 0.');
+
+      const presetIdx = document.getElementById('presetSelect').value;
+      const kakMeta = {
+        namaPreset: (presetIdx !== '' && presets[presetIdx]) ? presets[presetIdx].namaPreset : 'Custom',
+        judulKak: document.getElementById('kakJudul').value.trim(),
+        tanggalKak: document.getElementById('kakTanggal').value.trim(),
+        latarBelakang: document.getElementById('kakLatar').value.trim(),
+        maksudTujuan: document.getElementById('kakMaksud').value.trim(),
+        ruangLingkup: document.getElementById('kakRuang').value.trim(),
+        pendanaanNarasi: document.getElementById('kakPendanaan').value.trim(),
+        jabatanTtd: document.getElementById('kakJabatanTtd').value.trim(),
+        namaTtd: document.getElementById('kakNamaTtd').value.trim(),
+        nipTtd: document.getElementById('kakNipTtd').value.trim()
+      };
+
+      const btn = document.getElementById('btnGenerateKak');
+      btn.disabled = true;
+      btn.textContent = 'Memproses KAK...';
+      setStatus('Menyusun dokumen KAK & mengelompokkan Mata Anggaran...');
+
+      try {
+        const json = await postApi({
+          action: 'generateKak',
+          selectedRowIndices: Array.from(selectedKakRowIndices),
+          kakItems: validLines,
+          kakMeta
+        });
+        if (json.status !== 'success') throw new Error(json.message);
+
+        allRows = (json.rows || []).map(r => ({
+          ...r,
+          tipeDkPpl: r.tipeDkPpl || 'NONE',
+          tipeDkPml: r.tipeDkPml || 'SAMA',
+          lampiran: Array.isArray(r.lampiran) ? r.lampiran : [],
+          alokasi: Array.isArray(r.alokasi) ? r.alokasi : [],
+          _dirty: false
+        }));
+        if (json.rpdItems) setRpdItems(json.rpdItems);
+        if (json.arsipKak) arsipKak = json.arsipKak;
+
+        selectedKakRowIndices.clear();
+        kakDraftLines = [];
+        document.getElementById('chkAllKak').checked = false;
+
+        renderTable();
+        renderKakChecklist();
+        renderKakLinesTable();
+        renderKakPreview();
+        renderArsipKak();
+        renderRpdMonitor();
+
+        setStatus(
+          json.message,
+          `<a href="${escapeHtml(json.kakDocUrl)}" target="_blank">Buka KAK (Docs)</a>
+           <a href="${escapeHtml(json.kakPdfUrl)}" target="_blank">Download KAK (PDF)</a>`
+        );
+      } catch (err) {
+        setStatus('Error KAK: ' + err.message);
+        alert('Gagal generate KAK: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Generate KAK (Docs & PDF)';
+      }
+    }
+
+    async function resetKakStatus(idx) {
+      const row = allRows[idx];
+      if (!row || !row.rowIndex) return;
+      if (!confirm('Reset status KAK untuk baris ini agar bisa dimasukkan kembali ke KAK baru?')) return;
+      try {
+        const json = await postApi({ action: 'resetKakStatus', rowIndex: row.rowIndex });
+        if (json.status !== 'success') throw new Error(json.message);
+        allRows = (json.rows || []).map(r => ({ ...r, tipeDkPpl: r.tipeDkPpl || 'NONE', tipeDkPml: r.tipeDkPml || 'SAMA', lampiran: Array.isArray(r.lampiran) ? r.lampiran : [], alokasi: Array.isArray(r.alokasi) ? r.alokasi : [], _dirty: false }));
+        renderTable();
+        renderKakChecklist();
+        setStatus(json.message);
+      } catch (err) {
+        alert(err.message);
+      }
+    }
+
+    async function toggleCair(arsipRowIndex, checked) {
+      try {
+        const json = await postApi({ action: 'toggleCair', arsipRowIndex, sudahCair: checked });
+        if (json.status !== 'success') throw new Error(json.message);
+        if (json.arsipKak) arsipKak = json.arsipKak;
+        setStatus(json.message);
+      } catch (err) {
+        alert('Gagal memperbarui status cair: ' + err.message);
+        renderArsipKak();
       }
     }
 
