@@ -477,23 +477,23 @@
       align-items: flex-start;
     }
 
-    /* PAPER STYLES */
+    /* PAPER STYLES (LEBAR PENUH A4 190mm UNTUK CETAK LANGSUNG) */
     .paper {
       width: 210mm;
       min-height: 297mm;
       background: #fff;
-      padding: 14mm 17mm;
+      padding: 12mm 10mm;
       box-shadow: 0 4px 18px rgba(15, 23, 42, 0.16);
       font-family: 'Times New Roman', Times, serif;
       font-size: 11.5pt;
-      line-height: 1.45;
+      line-height: 1.48;
       color: #000;
       display: flex;
       flex-direction: column;
     }
     .paper.hidden { display: none; }
     .kop { text-align: center; margin-bottom: 12px; }
-    .kop img { height: 52px; width: auto; margin-bottom: 4px; display: none; }
+    .kop img { height: 54px; width: auto; margin-bottom: 4px; display: none; }
     .kop h2, .kop h3 { font-size: 12.5pt; font-weight: bold; }
     .judul-surat { text-align: center; margin-bottom: 12px; }
     .judul-surat .title { font-weight: bold; text-decoration: underline; font-size: 12pt; }
@@ -504,8 +504,8 @@
     .menimbang-sub td { vertical-align: top; padding: 1px 2px; text-align: justify; }
     .center-bold { text-align: center; font-weight: bold; margin: 12px 0; }
     .ttd-wrap { margin-top: 22px; display: flex; justify-content: flex-end; }
-    .ttd-box { width: 54%; text-align: center; }
-    .ttd-space { height: 56px; }
+    .ttd-box { width: 52%; text-align: center; }
+    .ttd-space { height: 58px; }
     .paper-footer {
       margin-top: auto;
       padding-top: 10px;
@@ -517,7 +517,7 @@
     .lampiran-meta { display: flex; justify-content: flex-end; margin-bottom: 12px; }
     .lampiran-meta table { font-size: 11pt; border-collapse: collapse; }
     .lampiran-meta td { padding: 1px 4px; }
-    .lampiran-title { text-align: center; font-weight: bold; margin-bottom: 12px; font-size: 11.5pt; }
+    .lampiran-title { text-align: center; font-weight: bold; margin-bottom: 14px; font-size: 11.5pt; }
     .doc-table { width: 100%; border-collapse: collapse; font-size: 9.5pt; margin: 8px 0 12px; }
     .doc-table th, .doc-table td { border: 1px solid #000; padding: 4px 5px; vertical-align: middle; }
     .doc-table thead th { background: #d9d9d9; font-weight: bold; text-align: center; }
@@ -530,18 +530,28 @@
     .doc-table td.l { text-align: left; }
     .doc-table td.shaded { background: #bfbfbf; }
 
+    .doc-table.lampiran-table {
+      table-layout: fixed;
+      font-size: 10.5pt;
+    }
+    .doc-table.lampiran-table th,
+    .doc-table.lampiran-table td {
+      padding: 7px 7px;
+      word-wrap: break-word;
+    }
+
     .kak-bab { font-weight: bold; margin-top: 10px; margin-bottom: 3px; }
     .kak-para { text-align: justify; white-space: pre-line; margin-bottom: 6px; font-size: 10.5pt; }
 
     .dk-paper { font-family: Arial, Helvetica, sans-serif; font-size: 10.5pt; }
-    .dk-table { width: 100%; border-collapse: collapse; margin-top: 12px; table-layout: fixed; }
-    .dk-table th { background: #e2e8f0; border: 1px solid #000; padding: 7px 5px; text-align: center; font-size: 9.5pt; }
-    .dk-table td { border: 1px solid #000; padding: 6px 5px; text-align: center; }
-    .dk-table td.tall { height: 105px; }
-    .dk-table td.pml-lg { height: 96px; }
-    .dk-table td.pml-md { height: 60px; }
-    .dk-table td.pml-sm { height: 40px; }
-    .dk-table td.med { height: 34px; }
+    .dk-table { width: 100%; border-collapse: collapse; margin-top: 14px; table-layout: fixed; }
+    .dk-table th { background: #e2e8f0; border: 1px solid #000; padding: 9px 6px; text-align: center; font-size: 10pt; }
+    .dk-table td { border: 1px solid #000; padding: 7px 6px; text-align: center; font-size: 10pt; }
+    .dk-table td.tall { height: 155px; }
+    .dk-table td.pml-lg { height: 150px; }
+    .dk-table td.pml-md { height: 82px; }
+    .dk-table td.pml-sm { height: 56px; }
+    .dk-table td.med { height: 50px; }
 
     /* ARSIP & MONITOR DASHBOARD */
     .full-dashboard {
@@ -627,7 +637,7 @@
         width: 210mm !important;
         min-height: 296mm !important;
         margin: 0 !important;
-        padding: 14mm 17mm !important;
+        padding: 12mm 10mm !important;
         box-shadow: none !important;
         border: none !important;
         background: #fff !important;
@@ -918,7 +928,7 @@
             <select id="printTargetSelect" title="Pilih dokumen yang akan dicetak langsung"></select>
             <button class="btn btn-primary btn-sm" onclick="printSuratTugas()">Cetak</button>
           </div>
-          <span style="font-size:11px; color:#64748b;">Bebas header/URL browser otomatis (A4)</span>
+          <span style="font-size:11px; color:#64748b;">Bebas header/URL browser otomatis (A4 penuh)</span>
         </div>
 
         <div class="rangkap-bar">
@@ -996,15 +1006,15 @@
               Daftar Petugas/Mitra yang Melaksanakan <span id="pvLampKegiatan">-</span><br />
               di <span id="pvLampWilayah">-</span>
             </div>
-            <table class="doc-table">
+            <table class="doc-table lampiran-table">
               <thead>
                 <tr>
-                  <th style="width:36px;">No.</th>
-                  <th>Kecamatan</th>
-                  <th>Desa/Kelurahan</th>
-                  <th style="width:66px;">Jumlah<br />Sampel</th>
-                  <th>PPL</th>
-                  <th>PML</th>
+                  <th style="width:6%;">No.</th>
+                  <th style="width:17%;">Kecamatan</th>
+                  <th style="width:20%;">Desa/Kelurahan</th>
+                  <th style="width:11%;">Jumlah<br />Sampel</th>
+                  <th style="width:23%;">PPL</th>
+                  <th style="width:23%;">PML</th>
                 </tr>
                 <tr class="subhead"><th>(1)</th><th>(2)</th><th>(3)</th><th>(4)</th><th>(5)</th><th>(6)</th></tr>
               </thead>
@@ -1413,7 +1423,7 @@
 
     /* =====================================================================
      * CETAK LANGSUNG (SEMUA RANGKAP / PER NAMA PETUGAS / TAB AKTIF)
-     * BEBAS HEADER & FOOTER BAWAAN BROWSER
+     * BEBAS HEADER & FOOTER BAWAAN BROWSER — KOLOM LEBAR PENUH A4
      * ===================================================================== */
     function buildLampiranRowsHtml(row) {
       if (!row || !row.lampiran || row.lampiran.length === 0) {
@@ -1446,7 +1456,7 @@
       if (spec.mode === 'TIPE1') {
         let h = '';
         for (let i = 1; i <= 3; i++) h += `<tr><td>${i}</td><td class="tall"></td><td class="tall"></td><td class="tall"></td></tr>`;
-        return `<table class="dk-table"><thead><tr><th style="width:7%;">No</th><th style="width:38%;">Nama</th><th style="width:22%;">Tgl Kunjungan</th><th style="width:33%;">Tanda Tangan / Stempel</th></tr></thead><tbody>${h}</tbody></table>`;
+        return `<table class="dk-table"><thead><tr><th style="width:6%;">No</th><th style="width:36%;">Nama</th><th style="width:20%;">Tgl Kunjungan</th><th style="width:38%;">Tanda Tangan / Stempel</th></tr></thead><tbody>${h}</tbody></table>`;
       }
       if (spec.mode === 'PML3') {
         let h = '';
@@ -1456,19 +1466,19 @@
           const isBlockStart = ((i - 1) % 3 === 0);
           h += `<tr><td>${i}</td><td class="${hCls}"></td><td class="${hCls}"></td><td class="${hCls}"></td>${isBlockStart ? '<td rowspan="3"></td>' : ''}</tr>`;
         }
-        return `<table class="dk-table"><thead><tr><th style="width:7%;">No</th><th style="width:32%;">Nama Responden</th><th style="width:17%;">Tgl Kunjungan</th><th style="width:22%;">Tanda Tangan Responden</th><th style="width:22%;">Tanda Tangan Desa/Kelurahan</th></tr></thead><tbody>${h}</tbody></table>`;
+        return `<table class="dk-table"><thead><tr><th style="width:5%;">No</th><th style="width:31%;">Nama Responden</th><th style="width:15%;">Tgl Kunjungan</th><th style="width:24.5%;">Tanda Tangan Responden</th><th style="width:24.5%;">Tanda Tangan Desa/Kelurahan</th></tr></thead><tbody>${h}</tbody></table>`;
       }
       let h = '';
       for (let i = 1; i <= 10; i++) {
         h += `<tr><td>${i}</td><td class="med"></td><td class="med"></td><td class="med"></td>${i === 1 ? '<td rowspan="10"></td>' : ''}</tr>`;
       }
-      return `<table class="dk-table"><thead><tr><th style="width:6%;">No</th><th style="width:32%;">Nama Responden</th><th style="width:16%;">Tgl Kunjungan</th><th style="width:23%;">Tanda Tangan Responden</th><th style="width:23%;">Tanda Tangan Desa/Kelurahan</th></tr></thead><tbody>${h}</tbody></table>`;
+      return `<table class="dk-table"><thead><tr><th style="width:5%;">No</th><th style="width:31%;">Nama Responden</th><th style="width:15%;">Tgl Kunjungan</th><th style="width:24.5%;">Tanda Tangan Responden</th><th style="width:24.5%;">Tanda Tangan Desa/Kelurahan</th></tr></thead><tbody>${h}</tbody></table>`;
     }
 
     function buildSuratTugasPageHtml(row) {
       const waktu = (row.waktuMulai || '-') + (row.waktuSelesai ? ' s.d. ' + row.waktuSelesai : '');
       const logoTag = logoBpsDataUri
-        ? `<img src="${logoBpsDataUri}" alt="Logo BPS" style="height:52px; width:auto; margin-bottom:4px; display:inline-block;" />`
+        ? `<img src="${logoBpsDataUri}" alt="Logo BPS" style="height:54px; width:auto; margin-bottom:4px; display:inline-block;" />`
         : '';
       return `
         <div class="paper print-page">
@@ -1534,15 +1544,15 @@
             Daftar Petugas/Mitra yang Melaksanakan ${escapeHtml(row.maksud || '-')}<br />
             di ${escapeHtml(row.wilayahTugas || '-')}
           </div>
-          <table class="doc-table">
+          <table class="doc-table lampiran-table">
             <thead>
               <tr>
-                <th style="width:36px;">No.</th>
-                <th>Kecamatan</th>
-                <th>Desa/Kelurahan</th>
-                <th style="width:66px;">Jumlah<br />Sampel</th>
-                <th>PPL</th>
-                <th>PML</th>
+                <th style="width:6%;">No.</th>
+                <th style="width:17%;">Kecamatan</th>
+                <th style="width:20%;">Desa/Kelurahan</th>
+                <th style="width:11%;">Jumlah<br />Sampel</th>
+                <th style="width:23%;">PPL</th>
+                <th style="width:23%;">PML</th>
               </tr>
               <tr class="subhead"><th>(1)</th><th>(2)</th><th>(3)</th><th>(4)</th><th>(5)</th><th>(6)</th></tr>
             </thead>
@@ -1609,7 +1619,6 @@
         const specs = buildDkPageSpecsForPetugas(row, ptg);
         specs.forEach(sp => pagesHtml.push(buildDkPageHtml(row, ptg, sp)));
       } else {
-        // ALL: Cetak semua rangkap (untuk setiap petugas: Surat Tugas + Lampiran + semua halaman DK)
         uniqueList.forEach(ptg => {
           pagesHtml.push(buildSuratTugasPageHtml(row));
           pagesHtml.push(buildLampiranPageHtml(row));
@@ -1720,7 +1729,6 @@
       }
     });
 
-    // Abaikan scroll di dalam #comboMenu agar mouse wheel & scrollbar berfungsi mulus
     window.addEventListener('scroll', (e) => {
       const menu = document.getElementById('comboMenu');
       if (!menu || menu.style.display !== 'block') return;
@@ -2061,6 +2069,7 @@
       document.getElementById('edDirtyBadge').innerHTML = getStatusSuratHtml(row);
       renderSurtugValidationUI();
       renderSuratList();
+      renderSurtugPreview();
       setStatus('Total Vol PPL & PML di Bagian 2 berhasil disinkronkan dengan Ringkasan Alokasi (Bagian 4).');
     }
 
@@ -2231,7 +2240,7 @@
     }
 
     /* =====================================================================
-     * LOGIKA PETUGAS, DAFTAR KUNJUNGAN & ALOKASI BIAYA
+     * LOGIKA PETUGAS, DAFTAR KUNJUNGAN (PML TIPE 1 = PERJALANAN) & ALOKASI
      * ===================================================================== */
     function detectStatusPetugas(nama) {
       const key = String(nama || '').trim().toLowerCase();
@@ -2293,14 +2302,36 @@
       return list;
     }
 
+    function getPmlPerjalananCount(row, petugas) {
+      const alokasi = Array.isArray(row.alokasi) ? row.alokasi : [];
+      const targetName = String(petugas.nama || '').trim().toLowerCase();
+      const matched = alokasi.find(a =>
+        String(a.role || '').toUpperCase() === 'PML' &&
+        String(a.nama || '').trim().toLowerCase() === targetName
+      );
+      if (matched && toInt(matched.volBayar) > 0) {
+        return toInt(matched.volBayar);
+      }
+      if (toInt(row.volPml) > 0) {
+        return toInt(row.volPml);
+      }
+      return Math.max(1, (petugas.desaList && petugas.desaList.length) ? petugas.desaList.length : 1);
+    }
+
     function buildDkPageSpecsForPetugas(row, petugas) {
       const tipeDK = resolveTipeDKForRole(row, petugas.role);
       if (tipeDK !== 'TIPE1' && tipeDK !== 'TIPE2') return [];
       const pages = [];
 
       if (tipeDK === 'TIPE1') {
-        const count = Math.max(1, Math.ceil((petugas.totalSampel || 1) / 3));
-        for (let i = 0; i < count; i++) pages.push({ tipe: 'TIPE1', mode: 'TIPE1', desasOnPage: 1, label: `Hal ${i + 1}/${count} (Tipe 1, 3 baris)` });
+        const basisJumlah = (petugas.role === 'PML')
+          ? getPmlPerjalananCount(row, petugas)
+          : (petugas.totalSampel || 1);
+        const count = Math.max(1, Math.ceil(basisJumlah / 3));
+        const satuanLbl = (petugas.role === 'PML') ? `${basisJumlah} perjalanan` : `${basisJumlah} sampel`;
+        for (let i = 0; i < count; i++) {
+          pages.push({ tipe: 'TIPE1', mode: 'TIPE1', desasOnPage: 1, label: `Hal ${i + 1}/${count} (Tipe 1, ${satuanLbl})` });
+        }
         return pages;
       }
 
@@ -2558,6 +2589,7 @@
       renderAlokasiPanel();
       renderSurtugValidationUI();
       renderSuratList();
+      renderSurtugPreview();
     }
 
     function renderLampiranEditor() {
@@ -2742,6 +2774,7 @@
       renderAlokasiPanel();
       renderSurtugValidationUI();
       renderSuratList();
+      renderSurtugPreview();
     }
 
     /* =====================================================================
@@ -2773,7 +2806,6 @@
         : `1 rangkap saja • ${totalDkPages} hal. Daftar Kunjungan`;
       btn.textContent = `Generate (${targetList.length} Rangkap)`;
 
-      // Perbarui opsi dropdown Cetak Langsung (Semua / Per Nama / Tab Aktif)
       const prevPrintVal = printSel.value;
       let totalAllPages = 0;
       uniqueList.forEach(ptg => { totalAllPages += 2 + buildDkPageSpecsForPetugas(row, ptg).length; });
@@ -2789,7 +2821,6 @@
         printSel.value = prevPrintVal;
       }
 
-      // Perbarui switcher preview Daftar Kunjungan
       const sel = document.getElementById('dkPetugasSelect');
       const prevIdx = sel.value;
       sel.innerHTML = '';
