@@ -110,6 +110,8 @@
     .btn-success:hover { background: var(--accent-hover); }
     .btn-danger { background: var(--danger); color: #fff; }
     .btn-danger:hover { background: #b91c1c; }
+    .btn-warn { background: var(--warn); color: #fff; }
+    .btn-warn:hover { background: #b45309; }
     .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
     .btn-outline:hover { background: #f8fafc; }
     .btn-soft-blue { background: #dbeafe; color: #1e40af; }
@@ -165,8 +167,8 @@
     .toolbar input[type="text"] { flex: 1; min-width: 150px; }
 
     .list-box {
-      max-height: 185px;
-      min-height: 110px;
+      max-height: 180px;
+      min-height: 105px;
       overflow: auto;
       background: var(--surface);
       border-bottom: 2px solid var(--primary);
@@ -230,7 +232,7 @@
 
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
-    .grid-rpd { display: grid; grid-template-columns: 1fr 92px; gap: 8px; align-items: end; }
+    .grid-rpd { display: grid; grid-template-columns: 1fr 98px; gap: 8px; align-items: start; }
     .field-label {
       font-size: 11.5px;
       font-weight: 600;
@@ -243,6 +245,9 @@
       color: var(--muted);
       margin-top: 2px;
     }
+    .field-hint.danger { color: #b91c1c; font-weight: 600; }
+    .field-hint.warn { color: #b45309; font-weight: 600; }
+    .field-hint.ok { color: #15803d; font-weight: 600; }
 
     .form-input, .form-textarea, .form-select {
       width: 100%;
@@ -259,8 +264,47 @@
       border-color: var(--primary);
       box-shadow: 0 0 0 2px rgba(15, 76, 129, 0.14);
     }
+    .form-input.input-error {
+      border-color: #dc2626 !important;
+      background: #fef2f2 !important;
+      color: #991b1b !important;
+    }
+    .form-input.input-warn {
+      border-color: #d97706 !important;
+      background: #fffbeb !important;
+      color: #92400e !important;
+    }
     .form-textarea { resize: vertical; min-height: 54px; }
     .num-input { text-align: center; font-weight: 600; }
+
+    /* WARNING BANNERS */
+    .alert-box {
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      line-height: 1.4;
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .alert-box.visible { display: flex; }
+    .alert-danger {
+      background: #fef2f2;
+      border: 1px solid #fca5a5;
+      color: #991b1b;
+    }
+    .alert-warn {
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      color: #92400e;
+    }
+    .alert-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
 
     /* SEARCHABLE COMBOBOX INPUT */
     .combo-wrap { position: relative; display: flex; align-items: center; width: 100%; }
@@ -284,13 +328,14 @@
       position: fixed;
       z-index: 9999;
       background: #fff;
-      border: 1px solid #94a3b8;
+      border: 1px solid #64748b;
       border-radius: 8px;
-      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.22);
-      max-height: 260px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.24);
+      max-height: 270px;
       overflow-y: auto;
+      overscroll-behavior: contain;
       display: none;
-      min-width: 220px;
+      min-width: 240px;
     }
     .combo-item {
       padding: 7px 10px;
@@ -420,7 +465,7 @@
     }
     .paper.hidden { display: none; }
     .kop { text-align: center; margin-bottom: 12px; }
-    .kop img { height: 56px; width: auto; margin-bottom: 4px; display: none; }
+    .kop img { height: 52px; width: auto; margin-bottom: 4px; display: none; }
     .kop h2, .kop h3 { font-size: 12.5pt; font-weight: bold; }
     .judul-surat { text-align: center; margin-bottom: 12px; }
     .judul-surat .title { font-weight: bold; text-decoration: underline; font-size: 12pt; }
@@ -432,7 +477,7 @@
     .center-bold { text-align: center; font-weight: bold; margin: 12px 0; }
     .ttd-wrap { margin-top: 22px; display: flex; justify-content: flex-end; }
     .ttd-box { width: 54%; text-align: center; }
-    .ttd-space { height: 58px; }
+    .ttd-space { height: 56px; }
     .paper-footer {
       margin-top: auto;
       padding-top: 10px;
@@ -461,10 +506,14 @@
     .kak-para { text-align: justify; white-space: pre-line; margin-bottom: 6px; font-size: 10.5pt; }
 
     .dk-paper { font-family: Arial, Helvetica, sans-serif; font-size: 10.5pt; }
-    .dk-table { width: 100%; border-collapse: collapse; margin-top: 12px; }
-    .dk-table th, .dk-table td { border: 1px solid #000; padding: 6px; text-align: center; }
-    .dk-table td.tall { height: 68px; }
-    .dk-table td.med { height: 30px; }
+    .dk-table { width: 100%; border-collapse: collapse; margin-top: 12px; table-layout: fixed; }
+    .dk-table th { background: #e2e8f0; border: 1px solid #000; padding: 7px 5px; text-align: center; font-size: 9.5pt; }
+    .dk-table td { border: 1px solid #000; padding: 6px 5px; text-align: center; }
+    .dk-table td.tall { height: 108px; }
+    .dk-table td.pml-lg { height: 96px; }
+    .dk-table td.pml-md { height: 60px; }
+    .dk-table td.pml-sm { height: 42px; }
+    .dk-table td.med { height: 34px; }
 
     /* ARSIP & MONITOR DASHBOARD */
     .full-dashboard {
@@ -527,7 +576,7 @@
   </style>
 </head>
 <body>
-  <!-- FLOATING SEARCHABLE COMBOBOX MENU -->
+  <!-- FLOATING SEARCHABLE COMBOBOX MENU (BISA SCROLL MOUSE BEBAS) -->
   <div id="comboMenu" class="combo-menu"></div>
 
   <header>
@@ -560,7 +609,7 @@
   </header>
 
   <!-- ====================================================================== -->
-  <!-- MODUL 1: PEMBUATAN SURAT TUGAS (TERPISAH DARI KAK)                     -->
+  <!-- MODUL 1: PEMBUATAN SURAT TUGAS                                         -->
   <!-- ====================================================================== -->
   <div class="view-section active" id="viewSurtug">
     <div class="workspace">
@@ -577,7 +626,6 @@
           <button class="btn btn-danger" id="btnDelete" onclick="deleteSelectedRow()">Hapus</button>
         </div>
 
-        <!-- Daftar Ringkas Surat Tugas -->
         <div class="list-box">
           <table class="db-table">
             <thead>
@@ -596,7 +644,6 @@
           </table>
         </div>
 
-        <!-- Form Detail Surat Tugas Terpilih -->
         <div class="editor-scroll">
           <div id="surtugEmptyState" class="empty-state" style="display:none;">
             Belum ada Surat Tugas yang dipilih. Klik <strong>+ Surat Baru</strong> di atas untuk memulai.
@@ -670,15 +717,18 @@
               </div>
             </div>
 
-            <!-- Card 2: Sumber Anggaran RPD -->
+            <!-- Card 2: Sumber Anggaran RPD + Validasi Kuota & Sinkronisasi -->
             <div class="card">
               <div class="card-header">
-                <span>2. Sumber Anggaran RPD (Ketik kata kunci untuk mencari)</span>
+                <span>2. Sumber Anggaran RPD (Ketik & scroll untuk mencari)</span>
                 <label style="font-size:11.5px; font-weight:600; color:#334155; display:inline-flex; align-items:center; gap:5px; cursor:pointer;">
                   <input type="checkbox" id="chkShowAllRpd" onchange="onToggleAllRpd()" /> Tampilkan Semua Tim/Akun
                 </label>
               </div>
               <div class="card-body">
+                <div id="surtugQuotaAlert" class="alert-box alert-danger"></div>
+                <div id="surtugSyncAlert" class="alert-box alert-warn"></div>
+
                 <div class="grid-rpd">
                   <div>
                     <label class="field-label">RPD PPL (Honor / Translok)</label>
@@ -687,6 +737,7 @@
                         onfocus="openRpdCombo(this, 'ppl')" oninput="openRpdCombo(this, 'ppl')" />
                       <button type="button" class="combo-clear" title="Hapus pilihan RPD PPL" onclick="clearSurtugRpd('ppl')">×</button>
                     </div>
+                    <div class="field-hint" id="hintQuotaPpl">Pilih rincian RPD PPL untuk melihat sisa kuota.</div>
                   </div>
                   <div>
                     <label class="field-label">Total Vol PPL</label>
@@ -702,6 +753,7 @@
                         onfocus="openRpdCombo(this, 'pml')" oninput="openRpdCombo(this, 'pml')" />
                       <button type="button" class="combo-clear" title="Hapus pilihan RPD PML" onclick="clearSurtugRpd('pml')">×</button>
                     </div>
+                    <div class="field-hint" id="hintQuotaPml">Pilih rincian RPD PML untuk melihat sisa kuota.</div>
                   </div>
                   <div>
                     <label class="field-label">Total Vol PML</label>
@@ -739,8 +791,12 @@
             <div class="card">
               <div class="card-header green">
                 <span>4. Ringkasan Alokasi & Estimasi Biaya Petugas</span>
-                <span id="alokasiTotalBadge" class="badge badge-ok">Est. Rp 0</span>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <span id="alokasiSyncBadge"></span>
+                  <span id="alokasiTotalBadge" class="badge badge-ok">Est. Rp 0</span>
+                </div>
               </div>
+              <div id="alokasiSyncAlert" class="alert-box alert-warn" style="margin:8px 10px 0;"></div>
               <div style="overflow:auto;">
                 <table class="db-table">
                   <thead>
@@ -793,7 +849,6 @@
           </div>
         </div>
 
-        <!-- Bar Tautan Unduh & Buka File Hasil Generate -->
         <div class="download-bar" id="surtugResultBar"></div>
 
         <div class="preview-scroll">
@@ -905,7 +960,7 @@
   </div>
 
   <!-- ====================================================================== -->
-  <!-- MODUL 2: PEMBUATAN KAK (RUANG KERJA KHUSUS & TERPISAH)                 -->
+  <!-- MODUL 2: PEMBUATAN KAK (TERPISAH)                                      -->
   <!-- ====================================================================== -->
   <div class="view-section" id="viewKak">
     <div class="workspace">
@@ -955,6 +1010,7 @@
               <button class="btn btn-outline btn-sm" onclick="applyBulkExtraToPetugas('PPL')">+ Semua PPL</button>
               <button class="btn btn-outline btn-sm" onclick="applyBulkExtraToPetugas('ALL')">+ Semua Petugas</button>
             </div>
+            <div id="kakQuotaAlert" class="alert-box alert-danger" style="margin:8px 10px 0;"></div>
             <div style="max-height:220px; overflow:auto;">
               <table class="db-table">
                 <thead>
@@ -1194,20 +1250,16 @@
      * ===================================================================== */
     function getTodayIso() {
       const d = new Date();
-      const y = d.getFullYear();
-      const m = String(d.getMonth() + 1).padStart(2, '0');
-      const day = String(d.getDate()).padStart(2, '0');
-      return `${y}-${m}-${day}`;
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
 
     function isoToIndonesianDate(isoStr) {
       if (!isoStr || !/^\d{4}-\d{2}-\d{2}$/.test(isoStr)) return '';
       const parts = isoStr.split('-');
-      const y = parts[0];
       const mIdx = Number(parts[1]) - 1;
       const day = Number(parts[2]);
       if (mIdx < 0 || mIdx > 11 || !day) return '';
-      return `${day} ${BULAN_ID[mIdx]} ${y}`;
+      return `${day} ${BULAN_ID[mIdx]} ${parts[0]}`;
     }
 
     function indonesianDateToIso(text, fallbackYear) {
@@ -1216,9 +1268,7 @@
       if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
 
       const slash = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
-      if (slash) {
-        return `${slash[3]}-${slash[2].padStart(2, '0')}-${slash[1].padStart(2, '0')}`;
-      }
+      if (slash) return `${slash[3]}-${slash[2].padStart(2, '0')}-${slash[1].padStart(2, '0')}`;
 
       const idMatch = s.match(/^(\d{1,2})\s+([A-Za-z]+)(?:\s+(\d{4}))?$/);
       if (idMatch) {
@@ -1277,11 +1327,28 @@
     }
 
     /* =====================================================================
-     * FLOATING SEARCHABLE COMBOBOX ENGINE (RPD, NAMA, KECAMATAN, DESA)
+     * FLOATING SEARCHABLE COMBOBOX (PERBAIKAN SCROLL MOUSE)
      * ===================================================================== */
     let activeComboInput = null;
     let activeComboItems = [];
     let activeComboOnSelect = null;
+
+    function positionComboMenu(inputEl) {
+      const menu = document.getElementById('comboMenu');
+      const rect = inputEl.getBoundingClientRect();
+      const menuWidth = Math.max(rect.width, 280);
+      menu.style.left = Math.max(8, Math.min(rect.left, window.innerWidth - menuWidth - 12)) + 'px';
+      menu.style.width = menuWidth + 'px';
+
+      const spaceBelow = window.innerHeight - rect.bottom - 10;
+      if (spaceBelow < 185 && rect.top > 220) {
+        menu.style.top = 'auto';
+        menu.style.bottom = (window.innerHeight - rect.top + 4) + 'px';
+      } else {
+        menu.style.bottom = 'auto';
+        menu.style.top = (rect.bottom + 3) + 'px';
+      }
+    }
 
     function showComboMenu(inputEl, items, onSelect, emptyText = 'Tidak ada pilihan yang cocok.') {
       activeComboInput = inputEl;
@@ -1289,29 +1356,19 @@
       activeComboOnSelect = onSelect;
 
       const menu = document.getElementById('comboMenu');
-      const rect = inputEl.getBoundingClientRect();
-      menu.style.left = Math.max(8, Math.min(rect.left, window.innerWidth - Math.max(rect.width, 280) - 12)) + 'px';
-      menu.style.width = Math.max(rect.width, 260) + 'px';
-
-      const spaceBelow = window.innerHeight - rect.bottom - 10;
-      if (spaceBelow < 180 && rect.top > 220) {
-        menu.style.top = 'auto';
-        menu.style.bottom = (window.innerHeight - rect.top + 4) + 'px';
-      } else {
-        menu.style.bottom = 'auto';
-        menu.style.top = (rect.bottom + 3) + 'px';
-      }
+      positionComboMenu(inputEl);
 
       if (!items || items.length === 0) {
         menu.innerHTML = `<div class="combo-empty">${escapeHtml(emptyText)}</div>`;
       } else {
-        menu.innerHTML = items.slice(0, 80).map((it, idx) => `
+        menu.innerHTML = items.slice(0, 300).map((it, idx) => `
           <div class="combo-item" onmousedown="event.preventDefault(); pickComboItem(${idx})">
             <div class="combo-item-title">${escapeHtml(it.label)}</div>
             ${it.sub ? `<div class="combo-item-sub">${escapeHtml(it.sub)}</div>` : ''}
           </div>
         `).join('');
       }
+      menu.scrollTop = 0;
       menu.style.display = 'block';
     }
 
@@ -1333,7 +1390,28 @@
         hideComboMenu();
       }
     });
-    window.addEventListener('scroll', hideComboMenu, true);
+
+    // KRUSIAL: Jangan tutup menu saat user meng-scroll isi #comboMenu dengan mouse wheel atau scrollbar!
+    window.addEventListener('scroll', (e) => {
+      const menu = document.getElementById('comboMenu');
+      if (!menu || menu.style.display !== 'block') return;
+      if (e.target === menu || (e.target && menu.contains(e.target))) return;
+      if (activeComboInput) {
+        const rect = activeComboInput.getBoundingClientRect();
+        if (rect.bottom < 0 || rect.top > window.innerHeight) {
+          hideComboMenu();
+        } else {
+          positionComboMenu(activeComboInput);
+        }
+      }
+    }, true);
+
+    window.addEventListener('resize', () => {
+      const menu = document.getElementById('comboMenu');
+      if (menu && menu.style.display === 'block' && activeComboInput) {
+        positionComboMenu(activeComboInput);
+      }
+    });
 
     function getFilteredRpdOptions(query, onlyAvailable = false) {
       const timFilter = document.getElementById('activeTimFilter').value;
@@ -1363,8 +1441,7 @@
     }
 
     function openRpdCombo(inputEl, target, lineIdx) {
-      const q = (target === 'ppl' || target === 'pml' || target === 'bulkExtra' || target === 'kakLine')
-        ? inputEl.value.replace(/\s*\[Sisa[^\]]*\]\s*$/i, '') : inputEl.value;
+      const q = inputEl.value.replace(/\s*\[Sisa[^\]]*\]\s*$/i, '');
       const onlyAvail = (target === 'bulkExtra');
       const items = getFilteredRpdOptions(q, onlyAvail);
 
@@ -1379,6 +1456,7 @@
         } else if (target === 'kakLine') {
           kakDraftLines[lineIdx].idRpd = picked.value;
           inputEl.value = formatRpdDisplay(picked.value);
+          renderKakQuotaValidation();
           renderKakPreview();
         }
       }, 'Tidak ada RPD cocok. Centang "Tampilkan Semua Tim/Akun" jika perlu.');
@@ -1483,6 +1561,216 @@
     }
 
     /* =====================================================================
+     * VALIDASI KUOTA RPD & SINKRONISASI BAGIAN 2 vs BAGIAN 4
+     * ===================================================================== */
+    function evaluateSurtugValidation(row) {
+      const res = {
+        quotaErrors: [],
+        syncWarnings: [],
+        pplOver: false,
+        pmlOver: false,
+        pplMismatch: false,
+        pmlMismatch: false,
+        sumAlokPpl: 0,
+        sumAlokPml: 0,
+        availPpl: null,
+        availPml: null
+      };
+      if (!row || row.tipeSurat === 'NON_SURTUG') return res;
+
+      const alok = Array.isArray(row.alokasi) ? row.alokasi : [];
+      let hasPplAlok = false, hasPmlAlok = false;
+      alok.forEach(a => {
+        if (a.role === 'PML') { hasPmlAlok = true; res.sumAlokPml += toInt(a.volBayar); }
+        else { hasPplAlok = true; res.sumAlokPpl += toInt(a.volBayar); }
+      });
+
+      const volPpl = toInt(row.volPpl);
+      const volPml = toInt(row.volPml);
+
+      // 1. Cek Sinkronisasi Total Vol (Bagian 2) vs Total Vol Bayar (Bagian 4)
+      if ((hasPplAlok || row.idRpdPpl) && volPpl !== res.sumAlokPpl) {
+        res.pplMismatch = true;
+        res.syncWarnings.push(
+          `Total Vol PPL di Bagian 2 (${volPpl}) ≠ jumlah Vol Bayar PPL di Bagian 4 (${res.sumAlokPpl}).`
+        );
+      }
+      if ((hasPmlAlok || row.idRpdPml) && volPml !== res.sumAlokPml) {
+        res.pmlMismatch = true;
+        res.syncWarnings.push(
+          `Total Vol PML di Bagian 2 (${volPml}) ≠ jumlah Vol Bayar PML di Bagian 4 (${res.sumAlokPml}).`
+        );
+      }
+
+      // 2. Cek Sisa Kuota RPD (memperhitungkan volume tersimpan baris ini sendiri jika sudah generated)
+      const ownSaved = {};
+      if (row.generated) {
+        if (row.savedIdRpdPpl) ownSaved[row.savedIdRpdPpl] = (ownSaved[row.savedIdRpdPpl] || 0) + toInt(row.savedVolPpl);
+        if (row.savedIdRpdPml) ownSaved[row.savedIdRpdPml] = (ownSaved[row.savedIdRpdPml] || 0) + toInt(row.savedVolPml);
+      }
+
+      const reqByRpd = {};
+      if (row.idRpdPpl && volPpl > 0) reqByRpd[row.idRpdPpl] = (reqByRpd[row.idRpdPpl] || 0) + volPpl;
+      if (row.idRpdPml && volPml > 0) reqByRpd[row.idRpdPml] = (reqByRpd[row.idRpdPml] || 0) + volPml;
+
+      if (row.idRpdPpl && rpdMap[row.idRpdPpl]) {
+        const it = rpdMap[row.idRpdPpl];
+        res.availPpl = Math.round((it.sisaVol + (ownSaved[row.idRpdPpl] || 0)) * 1000) / 1000;
+      }
+      if (row.idRpdPml && rpdMap[row.idRpdPml]) {
+        const it = rpdMap[row.idRpdPml];
+        res.availPml = Math.round((it.sisaVol + (ownSaved[row.idRpdPml] || 0)) * 1000) / 1000;
+      }
+
+      Object.keys(reqByRpd).forEach(idRpd => {
+        const it = rpdMap[idRpd];
+        if (!it) return;
+        const avail = Math.round((it.sisaVol + (ownSaved[idRpd] || 0)) * 1000) / 1000;
+        const req = reqByRpd[idRpd];
+        if (avail <= 0 || req > avail) {
+          if (idRpd === row.idRpdPpl) res.pplOver = true;
+          if (idRpd === row.idRpdPml) res.pmlOver = true;
+          const diff = Math.round((req - Math.max(0, avail)) * 1000) / 1000;
+          res.quotaErrors.push(
+            `Kuota RPD "${it.uraian}" tidak mencukupi: diminta ${req} ${it.satuan}, sisa tersedia ${Math.max(0, avail)} ${it.satuan} (kelebihan ${diff} ${it.satuan}).`
+          );
+        }
+      });
+
+      return res;
+    }
+
+    function renderSurtugValidationUI() {
+      const row = allRows[selectedIdx];
+      const quotaBox = document.getElementById('surtugQuotaAlert');
+      const syncBox = document.getElementById('surtugSyncAlert');
+      const alokSyncBox = document.getElementById('alokasiSyncAlert');
+      const alokBadge = document.getElementById('alokasiSyncBadge');
+      const inpPpl = document.getElementById('edVolPpl');
+      const inpPml = document.getElementById('edVolPml');
+      const hintPpl = document.getElementById('hintQuotaPpl');
+      const hintPml = document.getElementById('hintQuotaPml');
+
+      if (!row) {
+        quotaBox.classList.remove('visible');
+        syncBox.classList.remove('visible');
+        alokSyncBox.classList.remove('visible');
+        return;
+      }
+
+      const v = evaluateSurtugValidation(row);
+
+      // Highlight kotak input Vol PPL & Vol PML
+      inpPpl.classList.remove('input-error', 'input-warn');
+      inpPml.classList.remove('input-error', 'input-warn');
+      if (v.pplOver) inpPpl.classList.add('input-error');
+      else if (v.pplMismatch) inpPpl.classList.add('input-warn');
+
+      if (v.pmlOver) inpPml.classList.add('input-error');
+      else if (v.pmlMismatch) inpPml.classList.add('input-warn');
+
+      // Hint kuota per RPD
+      const rpdPpl = rpdMap[row.idRpdPpl];
+      if (rpdPpl) {
+        hintPpl.className = 'field-hint ' + (v.pplOver ? 'danger' : 'ok');
+        hintPpl.textContent = v.pplOver
+          ? `MELEBIHI KUOTA! Sisa tersedia: ${Math.max(0, v.availPpl)} ${rpdPpl.satuan} (diminta ${toInt(row.volPpl)})`
+          : `Sisa tersedia: ${v.availPpl} ${rpdPpl.satuan} • Rp ${fmtRp(rpdPpl.hargaSatuan)}/${rpdPpl.satuan}`;
+      } else {
+        hintPpl.className = 'field-hint';
+        hintPpl.textContent = 'Pilih rincian RPD PPL untuk melihat sisa kuota.';
+      }
+
+      const rpdPml = rpdMap[row.idRpdPml];
+      if (rpdPml) {
+        hintPml.className = 'field-hint ' + (v.pmlOver ? 'danger' : 'ok');
+        hintPml.textContent = v.pmlOver
+          ? `MELEBIHI KUOTA! Sisa tersedia: ${Math.max(0, v.availPml)} ${rpdPml.satuan} (diminta ${toInt(row.volPml)})`
+          : `Sisa tersedia: ${v.availPml} ${rpdPml.satuan} • Rp ${fmtRp(rpdPml.hargaSatuan)}/${rpdPml.satuan}`;
+      } else {
+        hintPml.className = 'field-hint';
+        hintPml.textContent = 'Pilih rincian RPD PML untuk melihat sisa kuota.';
+      }
+
+      // Banner Peringatan Kuota (Merah)
+      if (v.quotaErrors.length > 0) {
+        quotaBox.innerHTML = `<strong>Peringatan Kuota RPD Terlampaui:</strong>` +
+          v.quotaErrors.map(e => `<div>• ${escapeHtml(e)}</div>`).join('');
+        quotaBox.classList.add('visible');
+      } else {
+        quotaBox.classList.remove('visible');
+        quotaBox.innerHTML = '';
+      }
+
+      // Banner Peringatan Sinkronisasi Bagian 2 vs Bagian 4 (Kuning)
+      if (v.syncWarnings.length > 0) {
+        const syncHtml = `
+          <div class="alert-row">
+            <div>
+              <strong>Peringatan Ketidaksesuaian Volume (Bagian 2 vs Bagian 4):</strong>
+              ${v.syncWarnings.map(w => `<div>• ${escapeHtml(w)}</div>`).join('')}
+            </div>
+            <button type="button" class="btn btn-warn btn-sm" onclick="syncTotalsToAlokasi()">Sinkronkan ke Alokasi</button>
+          </div>
+        `;
+        syncBox.innerHTML = syncHtml;
+        syncBox.classList.add('visible');
+        alokSyncBox.innerHTML = syncHtml;
+        alokSyncBox.classList.add('visible');
+        alokBadge.innerHTML = '<span class="badge badge-dirty">Belum Sinkron</span>';
+      } else {
+        syncBox.classList.remove('visible');
+        syncBox.innerHTML = '';
+        alokSyncBox.classList.remove('visible');
+        alokSyncBox.innerHTML = '';
+        alokBadge.innerHTML = (row.alokasi && row.alokasi.length > 0)
+          ? '<span class="badge badge-ok">Sinkron</span>' : '';
+      }
+    }
+
+    function syncTotalsToAlokasi() {
+      const row = allRows[selectedIdx];
+      if (!row) return;
+      recalcRowTotalsFromAlokasi(row, true);
+      row._dirty = true;
+      document.getElementById('edVolPpl').value = toInt(row.volPpl);
+      document.getElementById('edVolPml').value = toInt(row.volPml);
+      document.getElementById('edDirtyBadge').innerHTML = getStatusSuratHtml(row);
+      renderSurtugValidationUI();
+      renderSuratList();
+      setStatus('Total Vol PPL & PML di Bagian 2 berhasil disinkronkan dengan Ringkasan Alokasi (Bagian 4).');
+    }
+
+    function evaluateKakQuotaWarnings() {
+      const usage = {};
+      kakDraftLines.filter(l => l.isExtra && l.idRpd && toInt(l.jumlah) > 0).forEach(l => {
+        usage[l.idRpd] = (usage[l.idRpd] || 0) + toInt(l.jumlah);
+      });
+      const errs = [];
+      Object.keys(usage).forEach(idRpd => {
+        const it = rpdMap[idRpd];
+        if (!it) return;
+        if (usage[idRpd] > it.sisaVol) {
+          errs.push(`Item Non-Surtug "${it.uraian}" melebihi sisa kuota: diminta ${usage[idRpd]} ${it.satuan}, sisa tersedia ${it.sisaVol} ${it.satuan}.`);
+        }
+      });
+      return errs;
+    }
+
+    function renderKakQuotaValidation() {
+      const box = document.getElementById('kakQuotaAlert');
+      const errs = evaluateKakQuotaWarnings();
+      if (errs.length > 0) {
+        box.innerHTML = `<strong>Peringatan Kuota RPD KAK Terlampaui:</strong>` +
+          errs.map(e => `<div>• ${escapeHtml(e)}</div>`).join('');
+        box.classList.add('visible');
+      } else {
+        box.classList.remove('visible');
+        box.innerHTML = '';
+      }
+    }
+
+    /* =====================================================================
      * NAVIGASI & INISIALISASI
      * ===================================================================== */
     function applyLogos(logos) {
@@ -1514,6 +1802,7 @@
       if (mode === 'kak') {
         renderKakChecklist();
         renderKakLinesTable();
+        renderKakQuotaValidation();
         renderKakPreview();
       } else if (mode === 'arsip') {
         renderArsipKak();
@@ -1543,6 +1832,25 @@
         : 'Menampilkan RPD sesuai Tim Kerja aktif.');
     }
 
+    function normalizeRowFromServer(r) {
+      const obj = {
+        ...r,
+        tipeDkPpl: r.tipeDkPpl || 'NONE',
+        tipeDkPml: r.tipeDkPml || 'SAMA',
+        volPpl: toInt(r.volPpl),
+        volPml: toInt(r.volPml),
+        savedIdRpdPpl: r.savedIdRpdPpl || (r.generated ? (r.idRpdPpl || '') : ''),
+        savedVolPpl: toInt(r.savedVolPpl !== undefined ? r.savedVolPpl : (r.generated ? r.volPpl : 0)),
+        savedIdRpdPml: r.savedIdRpdPml || (r.generated ? (r.idRpdPml || '') : ''),
+        savedVolPml: toInt(r.savedVolPml !== undefined ? r.savedVolPml : (r.generated ? r.volPml : 0)),
+        lampiran: Array.isArray(r.lampiran) ? r.lampiran.map(x => ({ ...x, sampel: toInt(x.sampel) })) : [],
+        alokasi: Array.isArray(r.alokasi) ? r.alokasi.map(x => ({ ...x, volBayar: toInt(x.volBayar) })) : [],
+        _dirty: false
+      };
+      if (obj.alokasi.length === 0 && obj.lampiran.length > 0) syncRowAlokasi(obj, false, false);
+      return obj;
+    }
+
     async function loadData() {
       setStatus('Memuat Database, RPD, Master Wilayah, Pegawai, Mitra, Preset & Arsip KAK...');
       try {
@@ -1562,20 +1870,7 @@
         pegawaiList.forEach(p => { pegawaiMap[p.nama.toLowerCase()] = p; });
         mitraSet = new Set(mitraList.map(m => m.nama.toLowerCase()));
 
-        allRows = (json.rows || []).map(r => {
-          const obj = {
-            ...r,
-            tipeDkPpl: r.tipeDkPpl || 'NONE',
-            tipeDkPml: r.tipeDkPml || 'SAMA',
-            volPpl: toInt(r.volPpl),
-            volPml: toInt(r.volPml),
-            lampiran: Array.isArray(r.lampiran) ? r.lampiran.map(x => ({ ...x, sampel: toInt(x.sampel) })) : [],
-            alokasi: Array.isArray(r.alokasi) ? r.alokasi.map(x => ({ ...x, volBayar: toInt(x.volBayar) })) : [],
-            _dirty: false
-          };
-          if (obj.alokasi.length === 0 && obj.lampiran.length > 0) syncRowAlokasi(obj, false);
-          return obj;
-        });
+        allRows = (json.rows || []).map(normalizeRowFromServer);
 
         populatePresetDropdown();
         if (!document.getElementById('kakTanggal').value) {
@@ -1591,6 +1886,7 @@
         renderSurtugPreview();
         renderKakChecklist();
         renderKakLinesTable();
+        renderKakQuotaValidation();
         renderKakPreview();
         renderArsipKak();
         renderRpdMonitor();
@@ -1708,7 +2004,7 @@
       return pages;
     }
 
-    function syncRowAlokasi(row, forceRecalcVol = false) {
+    function syncRowAlokasi(row, forceRecalcVol = false, updateHeaderTotals = true) {
       if (!row || row.tipeSurat === 'NON_SURTUG') return;
       const uniqueList = extractUniquePetugas(row).filter(p => p.nama !== '');
       const prevMap = {};
@@ -1743,18 +2039,18 @@
         };
       });
 
-      recalcRowTotalsFromAlokasi(row);
+      if (updateHeaderTotals) recalcRowTotalsFromAlokasi(row, false);
     }
 
-    function recalcRowTotalsFromAlokasi(row) {
-      if (!row || !Array.isArray(row.alokasi) || row.alokasi.length === 0) return;
+    function recalcRowTotalsFromAlokasi(row, forceZero = false) {
+      if (!row) return;
       let sumPpl = 0, sumPml = 0;
-      row.alokasi.forEach(a => {
+      (Array.isArray(row.alokasi) ? row.alokasi : []).forEach(a => {
         if (a.role === 'PML') sumPml += toInt(a.volBayar);
         else sumPpl += toInt(a.volBayar);
       });
-      if (row.idRpdPpl) row.volPpl = sumPpl;
-      if (row.idRpdPml) row.volPml = sumPml;
+      if (forceZero || row.idRpdPpl || sumPpl > 0) row.volPpl = sumPpl;
+      if (forceZero || row.idRpdPml || sumPml > 0) row.volPml = sumPml;
     }
 
     /* =====================================================================
@@ -1860,6 +2156,7 @@
 
       renderLampiranEditor();
       renderAlokasiPanel();
+      renderSurtugValidationUI();
     }
 
     function onFormFieldChange(field, val) {
@@ -1868,6 +2165,7 @@
       row[field] = val;
       row._dirty = true;
       document.getElementById('edDirtyBadge').innerHTML = getStatusSuratHtml(row);
+      renderSurtugValidationUI();
       renderSuratList();
       renderSurtugPreview();
     }
@@ -1902,7 +2200,7 @@
         document.getElementById('edMaksud').value = row.maksud;
       }
       row._dirty = true;
-      syncRowAlokasi(row, true);
+      syncRowAlokasi(row, true, true);
       document.getElementById('edRpdPplText').value = formatRpdDisplay(row.idRpdPpl);
       document.getElementById('edVolPpl').value = toInt(row.volPpl);
       document.getElementById('edRpdPmlText').value = formatRpdDisplay(row.idRpdPml);
@@ -1910,20 +2208,31 @@
       document.getElementById('edDirtyBadge').innerHTML = getStatusSuratHtml(row);
       renderSuratList();
       renderAlokasiPanel();
+      renderSurtugValidationUI();
       renderSurtugPreview();
     }
 
     function clearSurtugRpd(role) {
+      const row = allRows[selectedIdx];
+      if (!row) return;
       if (role === 'ppl') {
-        onSelectRpd('idRpdPpl', '');
+        row.idRpdPpl = '';
+        row.volPpl = 0;
+        document.getElementById('edRpdPplText').value = '';
         document.getElementById('edVolPpl').value = 0;
-        allRows[selectedIdx].volPpl = 0;
       } else {
-        onSelectRpd('idRpdPml', '');
+        row.idRpdPml = '';
+        row.volPml = 0;
+        document.getElementById('edRpdPmlText').value = '';
         document.getElementById('edVolPml').value = 0;
-        allRows[selectedIdx].volPml = 0;
       }
+      row._dirty = true;
+      syncRowAlokasi(row, true, true);
+      document.getElementById('edVolPpl').value = toInt(row.volPpl);
+      document.getElementById('edVolPml').value = toInt(row.volPml);
       renderAlokasiPanel();
+      renderSurtugValidationUI();
+      renderSuratList();
     }
 
     function renderLampiranEditor() {
@@ -2004,13 +2313,14 @@
         pml: last ? last.pml : ''
       });
       row._dirty = true;
-      syncRowAlokasi(row, false);
+      syncRowAlokasi(row, false, true);
       document.getElementById('edVolPpl').value = toInt(row.volPpl);
       document.getElementById('edVolPml').value = toInt(row.volPml);
       document.getElementById('edDirtyBadge').innerHTML = getStatusSuratHtml(row);
       renderSuratList();
       renderLampiranEditor();
       renderAlokasiPanel();
+      renderSurtugValidationUI();
       renderSurtugPreview();
       switchSurtugPreview('lampiran');
     }
@@ -2020,12 +2330,13 @@
       if (!row || !row.lampiran[wIdx]) return;
       row.lampiran[wIdx][field] = value;
       row._dirty = true;
-      syncRowAlokasi(row, false);
+      syncRowAlokasi(row, false, true);
       document.getElementById('edVolPpl').value = toInt(row.volPpl);
       document.getElementById('edVolPml').value = toInt(row.volPml);
       document.getElementById('edDirtyBadge').innerHTML = getStatusSuratHtml(row);
       renderLampiranEditorTitleOnly();
       renderAlokasiPanel();
+      renderSurtugValidationUI();
       renderSuratList();
       renderSurtugPreview();
     }
@@ -2040,11 +2351,12 @@
       const row = allRows[selectedIdx];
       row.lampiran.splice(wIdx, 1);
       row._dirty = true;
-      syncRowAlokasi(row, false);
+      syncRowAlokasi(row, false, true);
       document.getElementById('edVolPpl').value = toInt(row.volPpl);
       document.getElementById('edVolPml').value = toInt(row.volPml);
       renderLampiranEditor();
       renderAlokasiPanel();
+      renderSurtugValidationUI();
       renderSuratList();
       renderSurtugPreview();
     }
@@ -2098,12 +2410,13 @@
       row.alokasi[alokIdx].volBayar = clean;
       row.alokasi[alokIdx].manualEdited = true;
       row._dirty = true;
-      recalcRowTotalsFromAlokasi(row);
+      recalcRowTotalsFromAlokasi(row, false);
       document.getElementById('edVolPpl').value = toInt(row.volPpl);
       document.getElementById('edVolPml').value = toInt(row.volPml);
       document.getElementById('edDirtyBadge').innerHTML = getStatusSuratHtml(row);
-      renderSuratList();
       renderAlokasiPanel();
+      renderSurtugValidationUI();
+      renderSuratList();
     }
 
     /* =====================================================================
@@ -2253,21 +2566,22 @@
       if (spec.mode === 'TIPE1') {
         let h = '';
         for (let i = 1; i <= 3; i++) h += `<tr><td>${i}</td><td class="tall"></td><td class="tall"></td><td class="tall"></td></tr>`;
-        box.innerHTML = `<table class="dk-table"><thead><tr><th style="width:40px;">No</th><th>Nama</th><th>Tgl Kunjungan</th><th>Tanda Tangan/Stempel</th></tr></thead><tbody>${h}</tbody></table>`;
+        box.innerHTML = `<table class="dk-table"><thead><tr><th style="width:7%;">No</th><th style="width:38%;">Nama</th><th style="width:22%;">Tgl Kunjungan</th><th style="width:33%;">Tanda Tangan / Stempel</th></tr></thead><tbody>${h}</tbody></table>`;
       } else if (spec.mode === 'PML3') {
         let h = '';
         const totalRows = spec.desasOnPage * 3;
+        const hCls = spec.desasOnPage === 1 ? 'pml-lg' : (spec.desasOnPage === 2 ? 'pml-md' : 'pml-sm');
         for (let i = 1; i <= totalRows; i++) {
           const isBlockStart = ((i - 1) % 3 === 0);
-          h += `<tr><td>${i}</td><td class="med"></td><td class="med"></td><td class="med"></td>${isBlockStart ? '<td rowspan="3"></td>' : ''}</tr>`;
+          h += `<tr><td>${i}</td><td class="${hCls}"></td><td class="${hCls}"></td><td class="${hCls}"></td>${isBlockStart ? '<td rowspan="3"></td>' : ''}</tr>`;
         }
-        box.innerHTML = `<table class="dk-table"><thead><tr><th style="width:36px;">No</th><th>Nama Responden</th><th>Tgl Kunjungan</th><th>Tanda Tangan Responden</th><th>Tanda Tangan Desa/Kelurahan</th></tr></thead><tbody>${h}</tbody></table>`;
+        box.innerHTML = `<table class="dk-table"><thead><tr><th style="width:7%;">No</th><th style="width:32%;">Nama Responden</th><th style="width:17%;">Tgl Kunjungan</th><th style="width:22%;">Tanda Tangan Responden</th><th style="width:22%;">Tanda Tangan Desa/Kelurahan</th></tr></thead><tbody>${h}</tbody></table>`;
       } else {
         let h = '';
         for (let i = 1; i <= 10; i++) {
           h += `<tr><td>${i}</td><td class="med"></td><td class="med"></td><td class="med"></td>${i === 1 ? '<td rowspan="10"></td>' : ''}</tr>`;
         }
-        box.innerHTML = `<table class="dk-table"><thead><tr><th style="width:36px;">No</th><th>Nama Responden</th><th>Tgl Kunjungan</th><th>Tanda Tangan Responden</th><th>Tanda Tangan Desa/Kelurahan</th></tr></thead><tbody>${h}</tbody></table>`;
+        box.innerHTML = `<table class="dk-table"><thead><tr><th style="width:6%;">No</th><th style="width:32%;">Nama Responden</th><th style="width:16%;">Tgl Kunjungan</th><th style="width:23%;">Tanda Tangan Responden</th><th style="width:23%;">Tanda Tangan Desa/Kelurahan</th></tr></thead><tbody>${h}</tbody></table>`;
       }
     }
 
@@ -2338,7 +2652,7 @@
 
     function expandSuratRowToKakLines(row) {
       const tgl = ((row.waktuMulai || '') + (row.waktuSelesai ? ' s.d. ' + row.waktuSelesai : '')).trim() || row.tanggalSurat || '-';
-      if (!Array.isArray(row.alokasi) || row.alokasi.length === 0) syncRowAlokasi(row, false);
+      if (!Array.isArray(row.alokasi) || row.alokasi.length === 0) syncRowAlokasi(row, false, false);
       return (row.alokasi || []).filter(a => toInt(a.volBayar) > 0 || a.idRpd).map(a => ({
         sourceRowIndex: row.rowIndex,
         role: a.role,
@@ -2387,6 +2701,7 @@
       }
       updateKakSelectedSummary();
       renderKakLinesTable();
+      renderKakQuotaValidation();
       renderKakPreview();
     }
 
@@ -2403,6 +2718,7 @@
       }
       renderKakChecklist();
       renderKakLinesTable();
+      renderKakQuotaValidation();
       renderKakPreview();
     }
 
@@ -2414,6 +2730,7 @@
       });
       updateKakSelectedSummary();
       renderKakLinesTable();
+      renderKakQuotaValidation();
       renderKakPreview();
     }
 
@@ -2439,6 +2756,7 @@
       });
       updateKakSelectedSummary();
       renderKakLinesTable();
+      renderKakQuotaValidation();
       renderKakPreview();
     }
 
@@ -2492,9 +2810,16 @@
       const clean = toInt(inputEl.value);
       inputEl.value = clean;
       kakDraftLines[i].jumlah = clean;
+      renderKakQuotaValidation();
       renderKakPreview();
     }
-    function removeKakLine(i) { kakDraftLines.splice(i, 1); updateKakSelectedSummary(); renderKakLinesTable(); renderKakPreview(); }
+    function removeKakLine(i) {
+      kakDraftLines.splice(i, 1);
+      updateKakSelectedSummary();
+      renderKakLinesTable();
+      renderKakQuotaValidation();
+      renderKakPreview();
+    }
     function updateKakSelectedSummary() {
       document.getElementById('kakSelectedSummary').textContent = `${selectedKakRowIndices.size} Surat • ${kakDraftLines.length} baris rincian`;
     }
@@ -2666,6 +2991,7 @@
         wilayahTugas: 'Kabupaten Lembata', waktuMulai: todayId, waktuSelesai: todayId,
         lampiran: [], alokasi: [], jumlahRangkap: 0,
         idRpdPpl: '', volPpl: 0, idRpdPml: '', volPml: 0,
+        savedIdRpdPpl: '', savedVolPpl: 0, savedIdRpdPml: '', savedVolPml: 0,
         docUrl: '', pdfUrl: '', sheetUrl: '', generated: false,
         idKak: '', sudahKak: false, kakPdfUrl: '', _dirty: true
       });
@@ -2679,6 +3005,17 @@
     async function saveSelectedRow() {
       if (selectedIdx < 0) return alert('Pilih baris surat terlebih dahulu.');
       const row = allRows[selectedIdx];
+      const v = evaluateSurtugValidation(row);
+
+      if (v.syncWarnings.length > 0) {
+        const okSync = confirm(
+          'Peringatan ketidaksesuaian volume:\n- ' + v.syncWarnings.join('\n- ') +
+          '\n\nKlik OK untuk menyamakan Total Vol di Bagian 2 sesuai Bagian 4 lalu simpan, atau Cancel untuk memeriksa kembali.'
+        );
+        if (!okSync) return;
+        syncTotalsToAlokasi();
+      }
+
       const btn = document.getElementById('btnSave');
       btn.disabled = true;
       setStatus('Menyimpan perubahan ke Spreadsheet...');
@@ -2722,6 +3059,24 @@
       const row = allRows[selectedIdx];
       if (!row.noSurtug) return alert('Nomor Surat Tugas wajib diisi.');
 
+      // Validasi ketidaksesuaian Bagian 2 vs Bagian 4
+      let v = evaluateSurtugValidation(row);
+      if (v.syncWarnings.length > 0) {
+        const okSync = confirm(
+          'Peringatan ketidaksesuaian volume:\n- ' + v.syncWarnings.join('\n- ') +
+          '\n\nKlik OK untuk menyamakan otomatis sesuai Bagian 4 lalu lanjut Generate, atau Cancel untuk mengedit manual.'
+        );
+        if (!okSync) return;
+        syncTotalsToAlokasi();
+        v = evaluateSurtugValidation(row);
+      }
+
+      // Validasi kuota RPD sebelum kirim ke server
+      if (v.quotaErrors.length > 0) {
+        alert('Tidak dapat Generate karena melebihi sisa kuota RPD:\n- ' + v.quotaErrors.join('\n- '));
+        return;
+      }
+
       const multiRangkap = document.getElementById('chkMultiRangkap').checked;
       const outputFormat = document.getElementById('surtugOutputFormat').value;
       const totalRangkap = multiRangkap ? extractUniquePetugas(row).length : 1;
@@ -2744,6 +3099,10 @@
         if (json.docxDownloadUrl) row.docxDownloadUrl = json.docxDownloadUrl;
         if (json.xlsxDownloadUrl) row.xlsxDownloadUrl = json.xlsxDownloadUrl;
         row.generated = true;
+        row.savedIdRpdPpl = row.idRpdPpl || '';
+        row.savedVolPpl = toInt(row.volPpl);
+        row.savedIdRpdPml = row.idRpdPml || '';
+        row.savedVolPml = toInt(row.volPml);
         row._dirty = false;
         if (json.rpdItems) setRpdItems(json.rpdItems);
 
@@ -2763,6 +3122,12 @@
     async function generateKakDocument() {
       const validLines = kakDraftLines.filter(l => toInt(l.jumlah) > 0);
       if (validLines.length === 0) return alert('Centang minimal 1 Surat Tugas atau tambahkan item Non-Surat Tugas dengan jumlah minimal 1.');
+
+      const kakQuotaErrs = evaluateKakQuotaWarnings();
+      if (kakQuotaErrs.length > 0) {
+        alert('Tidak dapat Generate KAK karena item Non-Surtug melebihi sisa kuota RPD:\n- ' + kakQuotaErrs.join('\n- '));
+        return;
+      }
 
       const outputFormat = document.getElementById('kakOutputFormat').value;
       const presetIdx = document.getElementById('presetSelect').value;
@@ -2803,16 +3168,7 @@
           xlsxDownloadUrl: json.xlsxDownloadUrl
         };
 
-        allRows = (json.rows || []).map(r => ({
-          ...r,
-          tipeDkPpl: r.tipeDkPpl || 'NONE',
-          tipeDkPml: r.tipeDkPml || 'SAMA',
-          volPpl: toInt(r.volPpl),
-          volPml: toInt(r.volPml),
-          lampiran: Array.isArray(r.lampiran) ? r.lampiran.map(x => ({ ...x, sampel: toInt(x.sampel) })) : [],
-          alokasi: Array.isArray(r.alokasi) ? r.alokasi.map(x => ({ ...x, volBayar: toInt(x.volBayar) })) : [],
-          _dirty: false
-        }));
+        allRows = (json.rows || []).map(normalizeRowFromServer);
         if (json.rpdItems) setRpdItems(json.rpdItems);
         if (json.arsipKak) arsipKak = json.arsipKak;
 
@@ -2823,6 +3179,7 @@
         renderSuratList();
         renderKakChecklist();
         renderKakLinesTable();
+        renderKakQuotaValidation();
         renderKakPreview();
         renderArsipKak();
         renderRpdMonitor();
@@ -2843,16 +3200,7 @@
       try {
         const json = await postApi({ action: 'resetKakStatus', rowIndex: row.rowIndex });
         if (json.status !== 'success') throw new Error(json.message);
-        allRows = (json.rows || []).map(r => ({
-          ...r,
-          tipeDkPpl: r.tipeDkPpl || 'NONE',
-          tipeDkPml: r.tipeDkPml || 'SAMA',
-          volPpl: toInt(r.volPpl),
-          volPml: toInt(r.volPml),
-          lampiran: Array.isArray(r.lampiran) ? r.lampiran.map(x => ({ ...x, sampel: toInt(x.sampel) })) : [],
-          alokasi: Array.isArray(r.alokasi) ? r.alokasi.map(x => ({ ...x, volBayar: toInt(x.volBayar) })) : [],
-          _dirty: false
-        }));
+        allRows = (json.rows || []).map(normalizeRowFromServer);
         renderSuratList();
         renderKakChecklist();
         setStatus(json.message);
