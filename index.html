@@ -516,20 +516,26 @@
     .ttd-wrap { margin-top: 22px; display: flex; justify-content: flex-end; }
     .ttd-box { width: 52%; text-align: center; }
     .ttd-space {
-      height: 60px;
+      position: relative;
+      height: 62px;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: visible;
     }
     .ttd-space img.ttd-img {
-      height: 76px;
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -48%);
+      height: 190px;
       width: auto;
-      max-width: 170px;
+      max-width: 270px;
       object-fit: contain;
       display: block;
       mix-blend-mode: multiply;
       pointer-events: none;
+      z-index: 2;
     }
     .paper-footer {
       margin-top: auto;
