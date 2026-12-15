@@ -57,12 +57,12 @@
 
     .mode-nav { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
     .mode-btn {
-      padding: 7px 13px;
+      padding: 7px 12px;
       border: 1px solid rgba(255,255,255,0.28);
       border-radius: 7px;
       background: rgba(255,255,255,0.1);
       color: #fff;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.15s ease;
@@ -121,6 +121,7 @@
     .btn-soft-red { background: #fee2e2; color: #991b1b; }
     .btn-soft-red:hover { background: #fecaca; }
     .btn-sm { padding: 4px 8px; font-size: 11.5px; }
+    .btn-xs { padding: 2px 6px; font-size: 10.5px; }
 
     /* VIEWS & WORKSPACE */
     .view-section { flex: 1; display: none; overflow: hidden; }
@@ -378,6 +379,44 @@
       font-size: 12px;
     }
 
+    /* TANDA TERIMA TU SURAT GROUP CARD */
+    .tt-surat-group {
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: #fff;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    .tt-surat-group:last-child { margin-bottom: 0; }
+    .tt-surat-head {
+      background: #f8fafc;
+      padding: 7px 10px;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tt-surat-subbar {
+      background: #f0f9ff;
+      padding: 5px 10px;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      color: #0c4a6e;
+    }
+    .tt-surat-subbar input {
+      flex: 1;
+      padding: 3px 6px;
+      border: 1px solid #bae6fd;
+      border-radius: 4px;
+      font-size: 11px;
+      background: #fff;
+    }
+
     /* RIGHT PREVIEW PANEL */
     .preview-bar {
       padding: 8px 12px;
@@ -584,6 +623,109 @@
     .dk-table td.pml-sm { height: 56px; }
     .dk-table td.med { height: 50px; }
 
+    /* TANDA TERIMA TU PAPER (A4 POTONG 2 ATAS-BAWAH & A4 PENUH) */
+    .tt-paper {
+      padding: 8mm 10mm;
+      justify-content: space-between;
+      line-height: 1.3;
+    }
+    .tt-paper.full-mode {
+      padding: 12mm 10mm;
+      justify-content: flex-start;
+      line-height: 1.42;
+    }
+    .tt-half-block {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 132mm;
+    }
+    .tt-full-block {
+      display: flex;
+      flex-direction: column;
+      min-height: 270mm;
+    }
+    .tt-copy-tag {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 7.5pt;
+      font-weight: 700;
+      color: #475569;
+      text-align: right;
+      margin-bottom: 2px;
+      letter-spacing: 0.3px;
+    }
+    .tt-kop-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border-bottom: 1.5px solid #000;
+      padding-bottom: 5px;
+      margin-bottom: 6px;
+    }
+    .tt-kop-row img {
+      height: 34px;
+      width: auto;
+    }
+    .tt-kop-text {
+      text-align: center;
+    }
+    .tt-kop-text .instansi { font-size: 10.5pt; font-weight: bold; }
+    .tt-kop-text .judul { font-size: 10.5pt; font-weight: bold; text-decoration: underline; }
+    .tt-kop-text .meta { font-size: 9pt; margin-top: 1px; }
+    .tt-intro { font-size: 9pt; margin-bottom: 5px; text-align: justify; }
+    .tt-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 8.5pt;
+      table-layout: fixed;
+      margin-bottom: 5px;
+    }
+    .tt-paper.full-mode .tt-table { font-size: 9.5pt; }
+    .tt-table th, .tt-table td {
+      border: 1px solid #000;
+      padding: 3.5px 5px;
+      vertical-align: top;
+      word-wrap: break-word;
+    }
+    .tt-table th {
+      background: #e2e8f0;
+      font-weight: bold;
+      text-align: center;
+    }
+    .tt-summary {
+      font-size: 8.8pt;
+      font-weight: bold;
+      margin-bottom: 6px;
+    }
+    .tt-sign-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      font-size: 9pt;
+      margin-top: 2px;
+    }
+    .tt-sign-col { text-align: center; }
+    .tt-sign-space { height: 38px; }
+    .tt-paper.full-mode .tt-sign-space { height: 56px; }
+    .tt-cut-line {
+      border-top: 1.5px dashed #64748b;
+      text-align: center;
+      margin: 4mm 0;
+      position: relative;
+      height: 12px;
+    }
+    .tt-cut-line span {
+      position: relative;
+      top: -8px;
+      background: #fff;
+      padding: 0 10px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 8pt;
+      font-weight: 700;
+      color: #64748b;
+    }
+
     /* ARSIP & MONITOR DASHBOARD */
     .full-dashboard {
       width: 100%;
@@ -684,6 +826,10 @@
         display: block !important;
         min-height: auto !important;
       }
+      #printStage .print-page.print-tt-half {
+        padding: 8mm 10mm !important;
+        justify-content: space-between !important;
+      }
     }
   </style>
 </head>
@@ -719,6 +865,7 @@
       <button class="mode-btn active" id="navSurtug" onclick="switchMode('surtug')">1. Buat Surat Tugas</button>
       <button class="mode-btn" id="navKak" onclick="switchMode('kak')">2. Buat KAK (<span id="countBelumKak">0</span>)</button>
       <button class="mode-btn" id="navArsip" onclick="switchMode('arsip')">3. Arsip KAK & Monitor RPD</button>
+      <button class="mode-btn" id="navTandaTerima" onclick="switchMode('tandaterima')">4. Tanda Terima TU (<span id="countBelumTu">0</span>)</button>
       <button class="btn btn-light" onclick="loadData()">Muat Ulang</button>
     </div>
   </header>
@@ -751,10 +898,11 @@
                 <th>Tanggal Buat</th>
                 <th>Status Dokumen</th>
                 <th>Status KAK</th>
+                <th>Status TU</th>
               </tr>
             </thead>
             <tbody id="suratListBody">
-              <tr><td colspan="6" style="padding:18px; text-align:center; color:#64748b;">Memuat data dari spreadsheet...</td></tr>
+              <tr><td colspan="7" style="padding:18px; text-align:center; color:#64748b;">Memuat data dari spreadsheet...</td></tr>
             </tbody>
           </table>
         </div>
@@ -1344,6 +1492,142 @@
     </div>
   </div>
 
+  <!-- ====================================================================== -->
+  <!-- MODUL 4: TANDA TERIMA SURAT TUGAS OLEH TATA USAHA (PER PETUGAS)        -->
+  <!-- ====================================================================== -->
+  <div class="view-section" id="viewTandaTerima">
+    <div class="workspace">
+      <section class="panel-left">
+        <div class="toolbar">
+          <input type="text" id="ttSearchInput" placeholder="Cari no. surat, kegiatan, atau nama petugas..." oninput="renderTandaTerimaManager()" />
+          <select id="ttFilterStatus" onchange="renderTandaTerimaManager()">
+            <option value="BELUM_LENGKAP" selected>Belum Lengkap Serah TU</option>
+            <option value="SIAP_TU">Siap Serah TU (Sudah Kumpul)</option>
+            <option value="BELUM_KUMPUL">Belum Kumpul Berkas</option>
+            <option value="SUDAH_TU">Sudah Serah TU</option>
+            <option value="ALL">Semua Surat Tugas</option>
+          </select>
+          <button class="btn btn-primary" id="btnSaveStatusTu" onclick="saveStatusTuPetugas()">Simpan Status Kumpul</button>
+        </div>
+
+        <div class="editor-scroll">
+          <!-- Card A: Identitas Serah Terima & Penerima TU -->
+          <div class="card">
+            <div class="card-header">
+              <span>A. Identitas Serah Terima & Penerima Tata Usaha</span>
+              <span id="ttSelectionSummary" class="badge badge-blue">0 Surat • 0 Berkas dipilih untuk TU</span>
+            </div>
+            <div class="card-body">
+              <div class="grid-2">
+                <div>
+                  <label class="field-label">Yang Menyerahkan (Pilih dari Daftar Pegawai)</label>
+                  <div class="combo-wrap">
+                    <input class="form-input" id="ttNamaPenyerah" placeholder="Ketik nama pegawai penyerah..." autocomplete="off"
+                      onfocus="openTtPegawaiCombo(this, 'penyerah')" oninput="onTtPegawaiManualChange('penyerah', this.value); openTtPegawaiCombo(this, 'penyerah')" />
+                    <button type="button" class="combo-clear" title="Kosongkan" onclick="clearTtPegawai('penyerah')">×</button>
+                  </div>
+                  <div class="field-hint" id="hintTtPenyerah">NIP: -</div>
+                </div>
+                <div>
+                  <label class="field-label">Yang Menerima — Tata Usaha (Opsional)</label>
+                  <div class="combo-wrap">
+                    <input class="form-input" id="ttNamaPenerima" placeholder="Pilih pegawai TU atau kosongkan untuk isi manual..." autocomplete="off"
+                      onfocus="openTtPegawaiCombo(this, 'penerima')" oninput="onTtPegawaiManualChange('penerima', this.value); openTtPegawaiCombo(this, 'penerima')" />
+                    <button type="button" class="combo-clear" title="Kosongkan" onclick="clearTtPegawai('penerima')">×</button>
+                  </div>
+                  <div class="field-hint" id="hintTtPenerima">Kosongkan jika diisi tulisan tangan di loket TU</div>
+                </div>
+              </div>
+
+              <div class="grid-3">
+                <div>
+                  <label class="field-label">Tanggal Penyerahan (Kalender)</label>
+                  <input class="form-input" type="date" id="ttTanggalSerah" onchange="renderTandaTerimaPreview()" />
+                  <div class="field-hint" id="hintTtTanggal">-</div>
+                </div>
+                <div>
+                  <label class="field-label">Model Kertas Cetak</label>
+                  <select class="form-select" id="ttLayoutMode" onchange="renderTandaTerimaPreview()">
+                    <option value="HALF_A4" selected>A4 Dibagi 2 (Potong Atas-Bawah)</option>
+                    <option value="FULL_A4">1 Halaman A4 Penuh (Bundel Besar)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="field-label">Catatan (Opsional)</label>
+                  <input class="form-input" id="ttCatatan" placeholder="Mis. Gelombang 1 / Lengkap" oninput="renderTandaTerimaPreview()" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card B: Kontrol Berkas Per Petugas (PPL & PML) -->
+          <div class="card">
+            <div class="card-header sky">
+              <span>B. Kontrol Kumpul Berkas Per Petugas & Pilihan Bundel TU</span>
+              <div style="display:flex; gap:5px; flex-wrap:wrap;">
+                <button class="btn btn-soft-blue btn-sm" onclick="selectAllSiapTu()">+ Centang Semua Siap TU</button>
+                <button class="btn btn-outline btn-sm" onclick="clearTtBundleSelection()">Kosongkan Pilihan</button>
+              </div>
+            </div>
+            <div class="card-body" id="ttPetugasChecklistWrap" style="background:#f8fafc;">
+              <div class="empty-state">Memuat daftar petugas...</div>
+            </div>
+          </div>
+
+          <!-- Card C: Arsip Riwayat Tanda Terima TU -->
+          <div class="card">
+            <div class="card-header green">
+              <span>C. Arsip Riwayat Tanda Terima TU</span>
+              <span id="ttArsipBadge" class="badge badge-ok">0 Register</span>
+            </div>
+            <div style="max-height:220px; overflow:auto;">
+              <table class="db-table">
+                <thead>
+                  <tr>
+                    <th>No. Register</th>
+                    <th>Tanggal</th>
+                    <th>Penyerah → Penerima TU</th>
+                    <th>Jumlah</th>
+                    <th>Dokumen & Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="ttArsipBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT PANEL: PREVIEW A4 POTONG 2 & CETAK / GENERATE -->
+      <section class="panel-right">
+        <div class="preview-bar">
+          <strong style="font-size:13px; color:var(--primary);">Preview Tanda Terima TU</strong>
+          <div class="gen-controls">
+            <select id="ttOutputFormat" title="Pilih format hasil generate Tanda Terima">
+              <option value="pdf">Generate PDF + Docs</option>
+              <option value="doc">Generate Docs / Word</option>
+            </select>
+            <button class="btn btn-primary" id="btnGenTt" onclick="submitTandaTerima('generate')">Generate PDF + Docs</button>
+            <button class="btn btn-success" id="btnPrintSaveTt" onclick="submitTandaTerima('print_and_save')">Cetak & Simpan Status</button>
+          </div>
+        </div>
+
+        <div class="print-bar">
+          <span style="font-size:11.5px; color:#334155;">
+            Bagian atas untuk <strong>Arsip Pengelola/Tim</strong>, bagian bawah untuk <strong>Arsip Tata Usaha</strong> (garis potong tengah).
+          </span>
+          <button class="btn btn-outline btn-sm" onclick="printTandaTerimaOnly()">Cetak Preview Saja</button>
+        </div>
+
+        <div class="download-bar" id="ttResultBar"></div>
+
+        <div class="preview-scroll">
+          <div class="paper tt-paper" id="paperTandaTerima"></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
   <div class="status-bar">
     <span id="statusText">Siap.</span>
     <span id="resultLinks"></span>
@@ -1362,6 +1646,7 @@
     let rpdMap = {};
     let presets = [];
     let arsipKak = [];
+    let arsipTandaTerima = [];
     let pegawaiList = [];
     let mitraList = [];
     let pegawaiMap = {};
@@ -1377,6 +1662,14 @@
     let kakDraftLines = [];
     let bulkExtraRpdId = '';
     let lastKakResult = null;
+
+    // State Modul 4: Tanda Terima TU
+    let ttSelectedKeys = new Set(); // format: `${rowIndex}::${petugasKey}`
+    let ttKelengkapanOverride = {}; // map: rowIndex -> string
+    let ttNipPenyerah = '';
+    let ttNipPenerima = '';
+    let lastTtResult = null;
+    let archivedPreviewRecord = null; // jika user klik "Muat ke Preview" dari riwayat
 
     /* =====================================================================
      * HELPER TANDA TANGAN KEPALA BPS (DENGAN / TANPA TTD)
@@ -1476,11 +1769,11 @@
     }
 
     function getDownloadUrlsForRecord(rec) {
-      const docId = extractDriveIdFromUrl(rec.docUrl || rec.kakDocUrl);
+      const docId = extractDriveIdFromUrl(rec.docUrl || rec.kakDocUrl || rec.ttDocUrl);
       const sheetId = extractDriveIdFromUrl(rec.sheetUrl || rec.kakSheetUrl);
       return {
-        docUrl: rec.docUrl || rec.kakDocUrl || '',
-        pdfUrl: rec.pdfUrl || rec.kakPdfUrl || '',
+        docUrl: rec.docUrl || rec.kakDocUrl || rec.ttDocUrl || '',
+        pdfUrl: rec.pdfUrl || rec.kakPdfUrl || rec.ttPdfUrl || '',
         sheetUrl: rec.sheetUrl || rec.kakSheetUrl || '',
         pdfDownloadUrl: rec.pdfDownloadUrl || (docId ? `https://docs.google.com/document/d/${docId}/export?format=pdf` : (sheetId ? `https://docs.google.com/spreadsheets/d/${sheetId}/export?format=pdf&portrait=true&size=A4&fitw=true` : '')),
         docxDownloadUrl: rec.docxDownloadUrl || (docId ? `https://docs.google.com/document/d/${docId}/export?format=docx` : ''),
@@ -1489,8 +1782,7 @@
     }
 
     /* =====================================================================
-     * CETAK LANGSUNG (SEMUA RANGKAP / PER NAMA PETUGAS / TAB AKTIF)
-     * DENGAN / TANPA TTD KEPALA BPS — BEBAS HEADER/FOOTER BROWSER
+     * CETAK LANGSUNG (SURAT TUGAS, KAK & TANDA TERIMA TU)
      * ===================================================================== */
     function buildLampiranRowsHtml(row) {
       if (!row || !row.lampiran || row.lampiran.length === 0) {
@@ -1706,6 +1998,15 @@
       return true;
     }
 
+    function prepareTandaTerimaPrintStage() {
+      const stage = document.getElementById('printStage');
+      const ttPaper = document.getElementById('paperTandaTerima');
+      if (!ttPaper || !ttPaper.innerHTML.trim()) return false;
+      const isHalf = !ttPaper.classList.contains('full-mode');
+      stage.innerHTML = `<div class="paper tt-paper print-page ${isHalf ? 'print-tt-half' : 'full-mode'}">${ttPaper.innerHTML}</div>`;
+      return true;
+    }
+
     function printSuratTugas() {
       if (selectedIdx < 0) return alert('Pilih baris Surat Tugas terlebih dahulu.');
       hideComboMenu();
@@ -1719,10 +2020,17 @@
       window.print();
     }
 
+    function printTandaTerimaOnly() {
+      hideComboMenu();
+      if (!prepareTandaTerimaPrintStage()) return;
+      window.print();
+    }
+
     window.addEventListener('beforeprint', () => {
       const stage = document.getElementById('printStage');
       if (!stage.innerHTML.trim()) {
         if (activeMode === 'kak') prepareKakPrintStage();
+        else if (activeMode === 'tandaterima') prepareTandaTerimaPrintStage();
         else if (activeMode === 'surtug') prepareSuratPrintStage();
       }
     });
@@ -1898,6 +2206,67 @@
         inputEl.value = picked.value;
         onKakTtdChange(picked.value);
       }, 'Pegawai tidak ditemukan.');
+    }
+
+    function openTtPegawaiCombo(inputEl, roleType) {
+      const q = String(inputEl.value || '').trim().toLowerCase();
+      let pool = pegawaiList.slice();
+      if (roleType === 'penerima') {
+        pool.sort((a, b) => {
+          const aUmum = /umum/i.test(a.timKerja || '') ? 0 : 1;
+          const bUmum = /umum/i.test(b.timKerja || '') ? 0 : 1;
+          return aUmum - bUmum || a.nama.localeCompare(b.nama);
+        });
+      }
+      const items = pool
+        .filter(p => !q || (p.nama + ' ' + p.timKerja + ' ' + p.jabatan + ' ' + p.nip).toLowerCase().includes(q))
+        .map(p => ({
+          value: p.nama,
+          nip: p.nip || '',
+          label: p.nama,
+          sub: `${p.timKerja || p.jabatan || 'Pegawai BPS'} • NIP. ${p.nip || '-'}`
+        }));
+      showComboMenu(inputEl, items, (picked) => {
+        inputEl.value = picked.value;
+        if (roleType === 'penyerah') {
+          ttNipPenyerah = picked.nip || '';
+          document.getElementById('hintTtPenyerah').textContent = 'NIP: ' + (ttNipPenyerah || '-');
+        } else {
+          ttNipPenerima = picked.nip || '';
+          document.getElementById('hintTtPenerima').textContent = 'NIP: ' + (ttNipPenerima || '-');
+        }
+        archivedPreviewRecord = null;
+        renderTandaTerimaPreview();
+      }, 'Nama pegawai tidak ditemukan.');
+    }
+
+    function onTtPegawaiManualChange(roleType, val) {
+      const peg = pegawaiMap[String(val || '').trim().toLowerCase()];
+      if (roleType === 'penyerah') {
+        ttNipPenyerah = peg ? (peg.nip || '') : '';
+        document.getElementById('hintTtPenyerah').textContent = 'NIP: ' + (ttNipPenyerah || '-');
+      } else {
+        ttNipPenerima = peg ? (peg.nip || '') : '';
+        document.getElementById('hintTtPenerima').textContent = val.trim()
+          ? ('NIP: ' + (ttNipPenerima || '-'))
+          : 'Kosongkan jika diisi tulisan tangan di loket TU';
+      }
+      archivedPreviewRecord = null;
+      renderTandaTerimaPreview();
+    }
+
+    function clearTtPegawai(roleType) {
+      if (roleType === 'penyerah') {
+        document.getElementById('ttNamaPenyerah').value = '';
+        ttNipPenyerah = '';
+        document.getElementById('hintTtPenyerah').textContent = 'NIP: -';
+      } else {
+        document.getElementById('ttNamaPenerima').value = '';
+        ttNipPenerima = '';
+        document.getElementById('hintTtPenerima').textContent = 'Kosongkan jika diisi tulisan tangan di loket TU';
+      }
+      archivedPreviewRecord = null;
+      renderTandaTerimaPreview();
     }
 
     function openWilayahTugasCombo(inputEl) {
@@ -2197,10 +2566,12 @@
       document.getElementById('navSurtug').classList.toggle('active', mode === 'surtug');
       document.getElementById('navKak').classList.toggle('active', mode === 'kak');
       document.getElementById('navArsip').classList.toggle('active', mode === 'arsip');
+      document.getElementById('navTandaTerima').classList.toggle('active', mode === 'tandaterima');
 
       document.getElementById('viewSurtug').classList.toggle('active', mode === 'surtug');
       document.getElementById('viewKak').classList.toggle('active', mode === 'kak');
       document.getElementById('viewArsip').classList.toggle('active', mode === 'arsip');
+      document.getElementById('viewTandaTerima').classList.toggle('active', mode === 'tandaterima');
 
       if (mode === 'kak') {
         renderKakChecklist();
@@ -2210,6 +2581,10 @@
       } else if (mode === 'arsip') {
         renderArsipKak();
         renderRpdMonitor();
+      } else if (mode === 'tandaterima') {
+        renderTandaTerimaManager();
+        renderTandaTerimaArsip();
+        renderTandaTerimaPreview();
       } else {
         renderSurtugForm();
         renderSurtugPreview();
@@ -2249,14 +2624,16 @@
         savedVolPml: toInt(r.savedVolPml !== undefined ? r.savedVolPml : (r.generated ? r.volPml : 0)),
         lampiran: Array.isArray(r.lampiran) ? r.lampiran.map(x => ({ ...x, sampel: toInt(x.sampel) })) : [],
         alokasi: Array.isArray(r.alokasi) ? r.alokasi.map(x => ({ ...x, volBayar: toInt(x.volBayar) })) : [],
-        _dirty: false
+        statusTuList: Array.isArray(r.statusTuList) ? r.statusTuList : [],
+        _dirty: false,
+        _tuDirty: false
       };
       if (obj.alokasi.length === 0 && obj.lampiran.length > 0) syncRowAlokasi(obj, false, false);
       return obj;
     }
 
     async function loadData() {
-      setStatus('Memuat Database, RPD, Master Wilayah, Pegawai, Mitra, TTD, Preset & Arsip KAK...');
+      setStatus('Memuat Database, RPD, Master Wilayah, Pegawai, Mitra, TTD, KAK & Tanda Terima TU...');
       try {
         const res = await fetch(API_URL);
         const json = await res.json();
@@ -2266,6 +2643,7 @@
         setRpdItems(json.rpdItems || []);
         presets = json.presets || [];
         arsipKak = json.arsipKak || [];
+        arsipTandaTerima = json.arsipTandaTerima || [];
         pegawaiList = json.pegawai || [];
         mitraList = json.mitra || [];
         masterWilayah = json.wilayah || { kecamatanList: [], desaByKecamatan: {}, allRows: [] };
@@ -2279,6 +2657,9 @@
         populatePresetDropdown();
         if (!document.getElementById('kakTanggal').value) {
           document.getElementById('kakTanggal').value = getTodayIso();
+        }
+        if (!document.getElementById('ttTanggalSerah').value) {
+          document.getElementById('ttTanggalSerah').value = getTodayIso();
         }
 
         if (selectedIdx < 0 || selectedIdx >= allRows.length) {
@@ -2294,13 +2675,16 @@
         renderKakPreview();
         renderArsipKak();
         renderRpdMonitor();
+        renderTandaTerimaManager();
+        renderTandaTerimaArsip();
+        renderTandaTerimaPreview();
 
         const ttdReadyText = ttdKepalaDataUri ? 'TTD Kepala Siap' : 'TTD belum termuat';
         setStatus(`Siap — ${allRows.length} Surat, ${rpdItems.length} RPD, ${masterWilayah.kecamatanList.length} Kec / ${masterWilayah.allRows.length} Desa, ${pegawaiList.length} Pegawai, ${mitraList.length} Mitra (${ttdReadyText}).`);
       } catch (err) {
         setStatus('Error: ' + err.message);
         document.getElementById('suratListBody').innerHTML =
-          `<tr><td colspan="6" style="padding:18px; color:#b91c1c;">Gagal terhubung: ${escapeHtml(err.message)}</td></tr>`;
+          `<tr><td colspan="7" style="padding:18px; color:#b91c1c;">Gagal terhubung: ${escapeHtml(err.message)}</td></tr>`;
       }
     }
 
@@ -2344,7 +2728,7 @@
         const ds = String(desa || '').trim();
         const dKey = (kc + '|' + ds).toLowerCase();
         if (!map[key]) {
-          map[key] = { nama: clean, role, totalSampel: 0, desaMap: {}, desaList: [], kecamatanList: [] };
+          map[key] = { key, nama: clean, role, totalSampel: 0, desaMap: {}, desaList: [], kecamatanList: [] };
           list.push(map[key]);
         }
         const entry = map[key];
@@ -2362,9 +2746,12 @@
       lamp.forEach(it => addEntry(it.pml, 'PML', it.sampel, it.kecamatan, it.desa));
 
       if (list.length === 0) {
+        const fallbackNama = String(row.namaPetugas || '').trim();
+        const fallbackRole = row.tipeSurat === 'PML' ? 'PML' : 'PPL';
         list.push({
-          nama: String(row.namaPetugas || '').trim(),
-          role: row.tipeSurat === 'PML' ? 'PML' : 'PPL',
+          key: fallbackRole + '::' + fallbackNama.toLowerCase(),
+          nama: fallbackNama,
+          role: fallbackRole,
           totalSampel: 1,
           desaList: [{ kecamatan: row.wilayahTugas || '', desa: '', sampel: 1 }],
           kecamatanList: row.wilayahTugas ? [row.wilayahTugas] : []
@@ -2481,6 +2868,72 @@
     }
 
     /* =====================================================================
+     * HELPER STATUS TU PER PETUGAS (DIGUNAKAN DI MODUL 1 & MODUL 4)
+     * ===================================================================== */
+    function getMergedPetugasTuStatuses(row) {
+      if (!row || row.tipeSurat === 'NON_SURTUG') return [];
+      const uniquePtg = extractUniquePetugas(row).filter(p => p.nama);
+      const savedMap = {};
+      (Array.isArray(row.statusTuList) ? row.statusTuList : []).forEach(st => {
+        if (st && st.key) savedMap[st.key] = st;
+      });
+
+      return uniquePtg.map(ptg => {
+        const key = ptg.role + '::' + ptg.nama.toLowerCase();
+        const st = savedMap[key] || {};
+        return {
+          key: key,
+          role: ptg.role,
+          nama: ptg.nama,
+          totalSampel: ptg.totalSampel,
+          desaCount: ptg.desaList.length,
+          kumpul: Boolean(st.kumpul || st.sudahSerahTU),
+          tglKumpul: st.tglKumpul || '',
+          sudahSerahTU: Boolean(st.sudahSerahTU),
+          idTandaTerima: st.idTandaTerima || '',
+          tglSerahTU: st.tglSerahTU || '',
+          penerimaTU: st.penerimaTU || '',
+          penyerah: st.penyerah || ''
+        };
+      });
+    }
+
+    function getSuratTuProgressSummary(row) {
+      const list = getMergedPetugasTuStatuses(row);
+      const total = list.length;
+      const kumpulCount = list.filter(x => x.kumpul && !x.sudahSerahTU).length;
+      const serahCount = list.filter(x => x.sudahSerahTU).length;
+      const belumCount = total - serahCount;
+      return { total, kumpulCount, serahCount, belumCount, list };
+    }
+
+    function updateBelumTuCounter() {
+      let totalBelumSerah = 0;
+      allRows.forEach(r => {
+        if (!r.rowIndex || r.tipeSurat === 'NON_SURTUG') return;
+        const prog = getSuratTuProgressSummary(r);
+        totalBelumSerah += prog.belumCount;
+      });
+      document.getElementById('countBelumTu').textContent = totalBelumSerah;
+    }
+
+    function getStatusTuBadgeHtml(row) {
+      if (row.tipeSurat === 'NON_SURTUG') return '<span class="badge badge-gray">-</span>';
+      const prog = getSuratTuProgressSummary(row);
+      if (prog.total === 0) return '<span class="badge badge-gray">0 Petugas</span>';
+      if (prog.serahCount === prog.total) {
+        return `<span class="badge badge-ok">Lengkap (${prog.serahCount}/${prog.total})</span>`;
+      }
+      if (prog.serahCount > 0) {
+        return `<span class="badge badge-blue">Sebagian (${prog.serahCount}/${prog.total})</span>`;
+      }
+      if (prog.kumpulCount > 0) {
+        return `<span class="badge badge-blue">Siap TU (${prog.kumpulCount}/${prog.total})</span>`;
+      }
+      return `<span class="badge badge-wait">Belum (0/${prog.total})</span>`;
+    }
+
+    /* =====================================================================
      * MODUL 1: DAFTAR & FORM EDITOR SURAT TUGAS
      * ===================================================================== */
     function updateBelumKakCounter() {
@@ -2510,13 +2963,14 @@
 
     function renderSuratList() {
       updateBelumKakCounter();
+      updateBelumTuCounter();
       const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
       const fKak = document.getElementById('filterKakStatus').value;
       const tbody = document.getElementById('suratListBody');
       tbody.innerHTML = '';
 
       if (allRows.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="6" style="padding:18px; text-align:center; color:#64748b;">Belum ada data. Klik <strong>+ Surat Baru</strong>.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="7" style="padding:18px; text-align:center; color:#64748b;">Belum ada data. Klik <strong>+ Surat Baru</strong>.</td></tr>';
         return;
       }
 
@@ -2538,12 +2992,13 @@
           <td style="white-space:nowrap;">${escapeHtml(row.tanggalSurat || '-')}</td>
           <td>${getStatusSuratHtml(row)}</td>
           <td style="white-space:nowrap;">${getStatusKakHtml(row, idx)}</td>
+          <td style="white-space:nowrap;">${getStatusTuBadgeHtml(row)}</td>
         `;
         tbody.appendChild(tr);
       });
 
       if (shown === 0) {
-        tbody.innerHTML = '<tr><td colspan="6" style="padding:16px; text-align:center; color:#64748b;">Tidak ada surat tugas yang cocok dengan pencarian.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="7" style="padding:16px; text-align:center; color:#64748b;">Tidak ada surat tugas yang cocok dengan pencarian.</td></tr>';
       }
     }
 
@@ -3370,6 +3825,644 @@
     }
 
     /* =====================================================================
+     * MODUL 4: TANDA TERIMA SURAT TUGAS OLEH TATA USAHA (PER PETUGAS)
+     * ===================================================================== */
+    function getDefaultKelengkapanForRow(row) {
+      if (ttKelengkapanOverride[row.rowIndex] !== undefined) {
+        return ttKelengkapanOverride[row.rowIndex];
+      }
+      const pplDk = resolveTipeDKForRole(row, 'PPL');
+      const pmlDk = resolveTipeDKForRole(row, 'PML');
+      if (pplDk === 'NONE' && pmlDk === 'NONE') {
+        return 'ST, Lampiran';
+      }
+      return 'ST, Lampiran, DK';
+    }
+
+    function updateTtKelengkapan(rowIndex, val) {
+      ttKelengkapanOverride[rowIndex] = val;
+      archivedPreviewRecord = null;
+      renderTandaTerimaPreview();
+    }
+
+    function getTtTanggalFormatted() {
+      const iso = document.getElementById('ttTanggalSerah').value;
+      return isoToIndonesianDate(iso) || isoToIndonesianDate(getTodayIso());
+    }
+
+    function renderTandaTerimaManager() {
+      updateBelumTuCounter();
+      const wrap = document.getElementById('ttPetugasChecklistWrap');
+      const q = (document.getElementById('ttSearchInput').value || '').trim().toLowerCase();
+      const filterMode = document.getElementById('ttFilterStatus').value;
+
+      const eligibleSurats = allRows.filter(r => r.rowIndex && r.tipeSurat !== 'NON_SURTUG');
+      if (eligibleSurats.length === 0) {
+        wrap.innerHTML = '<div class="empty-state">Belum ada Surat Tugas tersimpan di Database.</div>';
+        updateTtSelectionSummary();
+        return;
+      }
+
+      let html = '';
+      let shownSurats = 0;
+
+      eligibleSurats.forEach(row => {
+        const prog = getSuratTuProgressSummary(row);
+        if (prog.total === 0) return;
+
+        if (filterMode === 'BELUM_LENGKAP' && prog.serahCount === prog.total) return;
+        if (filterMode === 'SIAP_TU' && prog.kumpulCount === 0) return;
+        if (filterMode === 'BELUM_KUMPUL' && (prog.total - prog.kumpulCount - prog.serahCount) === 0) return;
+        if (filterMode === 'SUDAH_TU' && prog.serahCount === 0) return;
+
+        const ptgHay = prog.list.map(p => p.nama).join(' ');
+        const hay = `${row.noSurtug} ${row.maksud} ${row.wilayahTugas} ${ptgHay}`.toLowerCase();
+        if (q && !hay.includes(q)) return;
+
+        shownSurats++;
+        const kelengkapanVal = getDefaultKelengkapanForRow(row);
+        const allCollected = prog.list.every(p => p.kumpul || p.sudahSerahTU);
+
+        let rowsHtml = '';
+        prog.list.forEach(ptg => {
+          const selToken = `${row.rowIndex}::${ptg.key}`;
+          const isCheckedTu = ttSelectedKeys.has(selToken);
+          const bebanTxt = ptg.role === 'PML' ? `${ptg.desaCount} Desa` : `${ptg.totalSampel} spl / ${ptg.desaCount} Desa`;
+
+          let statusBadge = '';
+          if (ptg.sudahSerahTU) {
+            statusBadge = `<span class="badge badge-ok" title="Diserahkan tgl ${escapeHtml(ptg.tglSerahTU)} ke ${escapeHtml(ptg.penerimaTU)}">Sudah Serah TU • ${escapeHtml(ptg.idTandaTerima)}</span>` +
+              ` <button type="button" class="btn btn-outline btn-xs" title="Reset status TU petugas ini" onclick="resetSinglePetugasTu(${row.rowIndex}, '${escapeHtml(ptg.key)}')">↺</button>`;
+          } else if (ptg.kumpul) {
+            statusBadge = `<span class="badge badge-blue">Siap Serah TU</span>`;
+          } else {
+            statusBadge = `<span class="badge badge-dirty">Belum Kumpul</span>`;
+          }
+
+          rowsHtml += `
+            <tr style="${isCheckedTu ? 'background:#eff6ff;' : ''}">
+              <td>
+                <strong>${escapeHtml(ptg.nama)}</strong>
+                <span class="badge ${ptg.role === 'PML' ? 'badge-blue' : 'badge-gray'}" style="margin-left:4px;">${escapeHtml(ptg.role)}</span>
+                <span style="font-size:10.5px; color:#64748b; margin-left:4px;">(${escapeHtml(bebanTxt)})</span>
+              </td>
+              <td style="text-align:center;">
+                <input type="checkbox" ${ptg.kumpul ? 'checked' : ''} ${ptg.sudahSerahTU ? 'disabled' : ''}
+                  title="Centang jika petugas sudah mengumpulkan fisik berkas ke pengelola"
+                  onchange="togglePetugasKumpul(${row.rowIndex}, '${escapeHtml(ptg.key)}', this.checked)" />
+              </td>
+              <td>${statusBadge}</td>
+              <td style="text-align:center;">
+                ${ptg.sudahSerahTU
+                  ? '<span style="color:#16a34a; font-weight:700;">✓</span>'
+                  : `<input type="checkbox" ${isCheckedTu ? 'checked' : ''}
+                      title="Centang untuk memasukkan berkas petugas ini ke Tanda Terima TU sekarang"
+                      onchange="togglePetugasAntarTu(${row.rowIndex}, '${escapeHtml(ptg.key)}', this.checked)" />`
+                }
+              </td>
+            </tr>
+          `;
+        });
+
+        html += `
+          <div class="tt-surat-group">
+            <div class="tt-surat-head">
+              <div>
+                <strong style="color:var(--primary);">${escapeHtml(row.noSurtug || '-')}</strong>
+                <span style="font-size:11px; color:#64748b;">(${escapeHtml(row.tanggalSurat || '-')})</span>
+                <div style="font-size:11.5px; color:#1e293b; margin-top:1px;">${escapeHtml(row.maksud || '-')}</div>
+              </div>
+              <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
+                ${getStatusTuBadgeHtml(row)}
+                ${!allCollected
+                  ? `<button type="button" class="btn btn-outline btn-xs" onclick="markSuratAllKumpul(${row.rowIndex})">✓ Tandai Semua Kumpul</button>`
+                  : ''
+                }
+              </div>
+            </div>
+            <div class="tt-surat-subbar">
+              <strong>Kelengkapan:</strong>
+              <input type="text" value="${escapeHtml(kelengkapanVal)}" oninput="updateTtKelengkapan(${row.rowIndex}, this.value)" />
+            </div>
+            <table class="db-table">
+              <thead>
+                <tr>
+                  <th>Nama Petugas & Peran</th>
+                  <th style="width:74px; text-align:center;">Kumpul</th>
+                  <th style="width:175px;">Status Berkas</th>
+                  <th style="width:74px; text-align:center;">Antar TU</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          </div>
+        `;
+      });
+
+      if (shownSurats === 0) {
+        wrap.innerHTML = '<div class="empty-state">Tidak ada Surat Tugas yang cocok dengan filter status saat ini.</div>';
+      } else {
+        wrap.innerHTML = html;
+      }
+      updateTtSelectionSummary();
+    }
+
+    function setRowPetugasKumpulState(row, petugasKey, isKumpul) {
+      const merged = getMergedPetugasTuStatuses(row);
+      const tglNow = getTtTanggalFormatted();
+      row.statusTuList = merged.map(item => {
+        if (item.key === petugasKey && !item.sudahSerahTU) {
+          return {
+            ...item,
+            kumpul: isKumpul,
+            tglKumpul: isKumpul ? (item.tglKumpul || tglNow) : ''
+          };
+        }
+        return item;
+      });
+      row._tuDirty = true;
+    }
+
+    function togglePetugasKumpul(rowIndex, petugasKey, checked) {
+      const row = allRows.find(r => r.rowIndex === rowIndex);
+      if (!row) return;
+      setRowPetugasKumpulState(row, petugasKey, checked);
+      if (!checked) {
+        ttSelectedKeys.delete(`${rowIndex}::${petugasKey}`);
+      }
+      renderSuratList();
+      renderTandaTerimaManager();
+      renderTandaTerimaPreview();
+    }
+
+    function markSuratAllKumpul(rowIndex) {
+      const row = allRows.find(r => r.rowIndex === rowIndex);
+      if (!row) return;
+      const merged = getMergedPetugasTuStatuses(row);
+      const tglNow = getTtTanggalFormatted();
+      row.statusTuList = merged.map(item => {
+        if (!item.sudahSerahTU) {
+          return { ...item, kumpul: true, tglKumpul: item.tglKumpul || tglNow };
+        }
+        return item;
+      });
+      row._tuDirty = true;
+      renderSuratList();
+      renderTandaTerimaManager();
+      setStatus(`Semua petugas pada ${row.noSurtug} ditandai sudah kumpul. Klik "Simpan Status Kumpul" untuk menyimpan ke Spreadsheet.`);
+    }
+
+    function togglePetugasAntarTu(rowIndex, petugasKey, checked) {
+      const row = allRows.find(r => r.rowIndex === rowIndex);
+      if (!row) return;
+      const token = `${rowIndex}::${petugasKey}`;
+      if (checked) {
+        ttSelectedKeys.add(token);
+        setRowPetugasKumpulState(row, petugasKey, true);
+      } else {
+        ttSelectedKeys.delete(token);
+      }
+      archivedPreviewRecord = null;
+      renderSuratList();
+      renderTandaTerimaManager();
+      renderTandaTerimaPreview();
+    }
+
+    function selectAllSiapTu() {
+      let added = 0;
+      allRows.forEach(row => {
+        if (!row.rowIndex || row.tipeSurat === 'NON_SURTUG') return;
+        const prog = getSuratTuProgressSummary(row);
+        prog.list.forEach(ptg => {
+          if (ptg.kumpul && !ptg.sudahSerahTU) {
+            ttSelectedKeys.add(`${row.rowIndex}::${ptg.key}`);
+            added++;
+          }
+        });
+      });
+      archivedPreviewRecord = null;
+      renderTandaTerimaManager();
+      renderTandaTerimaPreview();
+      if (added === 0) {
+        alert('Belum ada petugas berstatus "Siap Serah TU". Centang kolom "Kumpul" terlebih dahulu pada petugas yang sudah menyetor berkas.');
+      }
+    }
+
+    function clearTtBundleSelection() {
+      ttSelectedKeys.clear();
+      archivedPreviewRecord = null;
+      renderTandaTerimaManager();
+      renderTandaTerimaPreview();
+    }
+
+    function buildSelectedTandaTerimaItems() {
+      const byRow = {};
+      const order = [];
+
+      allRows.forEach(row => {
+        if (!row.rowIndex || row.tipeSurat === 'NON_SURTUG') return;
+        const prog = getSuratTuProgressSummary(row);
+        prog.list.forEach(ptg => {
+          if (ptg.sudahSerahTU) return;
+          const token = `${row.rowIndex}::${ptg.key}`;
+          if (!ttSelectedKeys.has(token)) return;
+
+          if (!byRow[row.rowIndex]) {
+            byRow[row.rowIndex] = {
+              rowIndex: row.rowIndex,
+              noSurtug: row.noSurtug || '-',
+              tanggalSurat: row.tanggalSurat || '-',
+              maksud: row.maksud || '-',
+              wilayahTugas: row.wilayahTugas || '-',
+              kelengkapan: getDefaultKelengkapanForRow(row),
+              petugasList: []
+            };
+            order.push(row.rowIndex);
+          }
+          byRow[row.rowIndex].petugasList.push({
+            key: ptg.key,
+            role: ptg.role,
+            nama: ptg.nama
+          });
+        });
+      });
+
+      return order.map(rIdx => byRow[rIdx]);
+    }
+
+    function updateTtSelectionSummary() {
+      const items = buildSelectedTandaTerimaItems();
+      const totalSurat = items.length;
+      const totalBerkas = items.reduce((acc, it) => acc + it.petugasList.length, 0);
+      document.getElementById('ttSelectionSummary').textContent = `${totalSurat} Surat • ${totalBerkas} Berkas dipilih untuk TU`;
+    }
+
+    function getNextTandaTerimaRegisterPreview() {
+      const yr = new Date().getFullYear();
+      const nextNum = String(arsipTandaTerima.length + 1).padStart(3, '0');
+      return `TT-ST/${yr}/${nextNum}`;
+    }
+
+    function buildSingleTandaTerimaCopyHtml(copyLabel, ttId, meta, items, isFullMode) {
+      const logoTag = logoBpsDataUri
+        ? `<img src="${logoBpsDataUri}" alt="Logo BPS" />`
+        : '';
+
+      let rowsHtml = '';
+      let totalBerkas = 0;
+
+      if (!items || items.length === 0) {
+        rowsHtml = `<tr><td colspan="5" style="text-align:center; padding:14px; color:#64748b;">Centang petugas pada kolom <strong>Antar TU</strong> di sebelah kiri untuk mengisi daftar berkas.</td></tr>`;
+      } else {
+        items.forEach((it, idx) => {
+          const ptgList = it.petugasList || [];
+          totalBerkas += ptgList.length;
+          const ptgHtml = ptgList.map((p, i) => `${i + 1}. ${escapeHtml(p.nama)} (${escapeHtml(p.role)})`).join('<br />');
+          rowsHtml += `
+            <tr>
+              <td style="text-align:center;">${idx + 1}</td>
+              <td><strong>${escapeHtml(it.noSurtug || '-')}</strong><br /><span style="font-size:8pt;">(${escapeHtml(it.tanggalSurat || '-')})</span></td>
+              <td>${escapeHtml(it.maksud || '-')}</td>
+              <td>${ptgHtml || '-'}</td>
+              <td style="text-align:center;">${escapeHtml(it.kelengkapan || 'ST, Lampiran, DK')}</td>
+            </tr>
+          `;
+        });
+      }
+
+      const penerimaNama = String(meta.namaPenerima || '').trim();
+      const penerimaNip = String(meta.nipPenerima || '').trim();
+      const penyerahNama = String(meta.namaPenyerah || '').trim();
+      const penyerahNip = String(meta.nipPenyerah || '').trim();
+
+      const penerimaLine = penerimaNama
+        ? `<strong><u>( ${escapeHtml(penerimaNama)} )</u></strong>`
+        : `( ................................................ )`;
+      const penerimaNipLine = penerimaNip
+        ? `NIP. ${escapeHtml(penerimaNip.replace(/^NIP\.?\s*/i, ''))}`
+        : `NIP. ........................................`;
+
+      const penyerahLine = penyerahNama
+        ? `<strong><u>( ${escapeHtml(penyerahNama)} )</u></strong>`
+        : `( ................................................ )`;
+      const penyerahNipLine = penyerahNip
+        ? `NIP. ${escapeHtml(penyerahNip.replace(/^NIP\.?\s*/i, ''))}`
+        : `NIP. ........................................`;
+
+      let summaryText = `Total Penyerahan: ${items.length} Surat Tugas (${totalBerkas} Berkas Petugas)`;
+      if (meta.catatan) summaryText += ` • Catatan: ${escapeHtml(meta.catatan)}`;
+
+      return `
+        <div class="${isFullMode ? 'tt-full-block' : 'tt-half-block'}">
+          <div>
+            <div class="tt-copy-tag">${escapeHtml(copyLabel)}</div>
+            <div class="tt-kop-row">
+              ${logoTag}
+              <div class="tt-kop-text">
+                <div class="instansi">BADAN PUSAT STATISTIK KABUPATEN LEMBATA</div>
+                <div class="judul">TANDA TERIMA PENYERAHAN SURAT TUGAS</div>
+                <div class="meta">Nomor: <strong>${escapeHtml(ttId)}</strong> &nbsp;|&nbsp; Tanggal Penyerahan: <strong>${escapeHtml(meta.tanggalSerah || '-')}</strong></div>
+              </div>
+            </div>
+            <div class="tt-intro">
+              Telah diserahkan berkas pelaksanaan tugas lapangan kepada Tata Usaha BPS Kabupaten Lembata dengan rincian sebagai berikut:
+            </div>
+            <table class="tt-table">
+              <thead>
+                <tr>
+                  <th style="width:5%;">No</th>
+                  <th style="width:25%;">Nomor & Tgl Surtug</th>
+                  <th style="width:26%;">Kegiatan / Maksud</th>
+                  <th style="width:27%;">Petugas Diserahkan</th>
+                  <th style="width:17%;">Kelengkapan</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+            <div class="tt-summary">${summaryText}</div>
+          </div>
+          <div class="tt-sign-grid">
+            <div class="tt-sign-col">
+              <div>Yang Menerima (Tata Usaha),</div>
+              <div class="tt-sign-space"></div>
+              <div>${penerimaLine}</div>
+              <div style="font-size:8pt;">${penerimaNipLine}</div>
+            </div>
+            <div class="tt-sign-col">
+              <div>Yang Menyerahkan,</div>
+              <div class="tt-sign-space"></div>
+              <div>${penyerahLine}</div>
+              <div style="font-size:8pt;">${penyerahNipLine}</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTandaTerimaPreview() {
+      const paper = document.getElementById('paperTandaTerima');
+      const tglId = getTtTanggalFormatted();
+      document.getElementById('hintTtTanggal').textContent = tglId || '-';
+      renderDownloadBar('ttResultBar', lastTtResult);
+
+      const layoutMode = document.getElementById('ttLayoutMode').value || 'HALF_A4';
+      const isFullMode = layoutMode === 'FULL_A4';
+      paper.classList.toggle('full-mode', isFullMode);
+
+      let ttId, meta, items;
+      if (archivedPreviewRecord) {
+        ttId = archivedPreviewRecord.idTandaTerima;
+        meta = {
+          tanggalSerah: archivedPreviewRecord.tanggalSerah,
+          namaPenyerah: archivedPreviewRecord.yangMenyerahkan,
+          nipPenyerah: archivedPreviewRecord.nipPenyerah,
+          namaPenerima: archivedPreviewRecord.penerimaTu,
+          nipPenerima: archivedPreviewRecord.nipPenerima,
+          catatan: archivedPreviewRecord.catatan
+        };
+        items = archivedPreviewRecord.rincian || [];
+      } else {
+        ttId = getNextTandaTerimaRegisterPreview();
+        meta = {
+          tanggalSerah: tglId,
+          namaPenyerah: document.getElementById('ttNamaPenyerah').value.trim(),
+          nipPenyerah: ttNipPenyerah,
+          namaPenerima: document.getElementById('ttNamaPenerima').value.trim(),
+          nipPenerima: ttNipPenerima,
+          catatan: document.getElementById('ttCatatan').value.trim()
+        };
+        items = buildSelectedTandaTerimaItems();
+      }
+
+      if (isFullMode) {
+        paper.innerHTML = buildSingleTandaTerimaCopyHtml('ARSIP TATA USAHA & PENGELOLA', ttId, meta, items, true);
+      } else {
+        paper.innerHTML =
+          buildSingleTandaTerimaCopyHtml('ARSIP PENGELOLA / TIM', ttId, meta, items, false) +
+          `<div class="tt-cut-line"><span>✂ POTONG DI SINI ✂</span></div>` +
+          buildSingleTandaTerimaCopyHtml('ARSIP TATA USAHA', ttId, meta, items, false);
+      }
+    }
+
+    function renderTandaTerimaArsip() {
+      document.getElementById('ttArsipBadge').textContent = arsipTandaTerima.length + ' Register';
+      const tbody = document.getElementById('ttArsipBody');
+      if (arsipTandaTerima.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" style="padding:16px; text-align:center; color:#64748b;">Belum ada riwayat Tanda Terima TU.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = '';
+      arsipTandaTerima.forEach((rec, idx) => {
+        const u = getDownloadUrlsForRecord(rec);
+        const actions = [];
+        if (u.pdfUrl) actions.push(`<a href="${escapeHtml(u.pdfUrl)}" target="_blank" class="badge badge-dirty">PDF</a>`);
+        if (u.docUrl) actions.push(`<a href="${escapeHtml(u.docUrl)}" target="_blank" class="badge badge-blue">Docs</a>`);
+        if (!u.pdfUrl && !u.docUrl) {
+          actions.push(`<button type="button" class="btn btn-soft-blue btn-xs" onclick="generateTtFromArsip(${rec.arsipRowIndex})">Buat PDF</button>`);
+        }
+        actions.push(`<button type="button" class="btn btn-outline btn-xs" title="Tampilkan di preview untuk cetak ulang" onclick="loadArchivedTtToPreview(${idx})">Preview</button>`);
+        actions.push(`<button type="button" class="btn btn-soft-red btn-xs" title="Reset / batalkan tanda terima ini" onclick="resetArchivedTandaTerima('${escapeHtml(rec.idTandaTerima)}')">↺</button>`);
+
+        const penerimaLbl = rec.penerimaTu ? escapeHtml(rec.penerimaTu) : '<em style="color:#64748b;">(Manual Loket)</em>';
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><strong>${escapeHtml(rec.idTandaTerima)}</strong></td>
+          <td style="white-space:nowrap;">${escapeHtml(rec.tanggalSerah)}</td>
+          <td style="font-size:11.5px;">${escapeHtml(rec.yangMenyerahkan)} → ${penerimaLbl}</td>
+          <td style="white-space:nowrap;">${rec.jumlahSurat} Surat (${rec.jumlahBerkas} ptg)</td>
+          <td style="display:flex; gap:4px; flex-wrap:wrap;">${actions.join('')}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function loadArchivedTtToPreview(idx) {
+      const rec = arsipTandaTerima[idx];
+      if (!rec) return;
+      archivedPreviewRecord = rec;
+      lastTtResult = {
+        ttDocUrl: rec.ttDocUrl,
+        ttPdfUrl: rec.ttPdfUrl,
+        pdfDownloadUrl: rec.pdfDownloadUrl,
+        docxDownloadUrl: rec.docxDownloadUrl
+      };
+      renderTandaTerimaPreview();
+      setStatus(`Menampilkan arsip ${rec.idTandaTerima} di preview. Klik "Cetak Preview Saja" untuk mencetak ulang.`);
+    }
+
+    async function saveStatusTuPetugas() {
+      const dirtyRows = allRows.filter(r => r.rowIndex && r._tuDirty);
+      if (dirtyRows.length === 0) {
+        return alert('Tidak ada perubahan status "Kumpul" yang perlu disimpan.');
+      }
+
+      const btn = document.getElementById('btnSaveStatusTu');
+      btn.disabled = true;
+      setStatus('Menyimpan status pengumpulan berkas petugas ke Spreadsheet...');
+      try {
+        const updates = dirtyRows.map(r => ({
+          rowIndex: r.rowIndex,
+          statusTuList: getMergedPetugasTuStatuses(r)
+        }));
+        const json = await postApi({ action: 'saveStatusTuPetugas', updates });
+        if (json.status !== 'success') throw new Error(json.message);
+
+        allRows = (json.rows || []).map(normalizeRowFromServer);
+        renderSuratList();
+        renderTandaTerimaManager();
+        setStatus(json.message);
+      } catch (err) {
+        alert('Gagal menyimpan status kumpul: ' + err.message);
+        setStatus('Error: ' + err.message);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function submitTandaTerima(mode) {
+      archivedPreviewRecord = null;
+      const items = buildSelectedTandaTerimaItems();
+      if (items.length === 0) {
+        return alert('Centang minimal 1 petugas pada kolom "Antar TU" terlebih dahulu.');
+      }
+
+      const namaPenyerah = document.getElementById('ttNamaPenyerah').value.trim();
+      if (!namaPenyerah) {
+        return alert('Pilih nama pegawai pada kolom "Yang Menyerahkan" terlebih dahulu.');
+      }
+
+      const outputFormat = (mode === 'print_and_save')
+        ? 'print_only'
+        : (document.getElementById('ttOutputFormat').value || 'pdf');
+
+      const ttMeta = {
+        tanggalSerah: getTtTanggalFormatted(),
+        namaPenyerah: namaPenyerah,
+        nipPenyerah: ttNipPenyerah,
+        namaPenerima: document.getElementById('ttNamaPenerima').value.trim(),
+        nipPenerima: ttNipPenerima,
+        layoutMode: document.getElementById('ttLayoutMode').value || 'HALF_A4',
+        catatan: document.getElementById('ttCatatan').value.trim()
+      };
+
+      const btnGen = document.getElementById('btnGenTt');
+      const btnPrint = document.getElementById('btnPrintSaveTt');
+      btnGen.disabled = true;
+      btnPrint.disabled = true;
+      setStatus('Menyimpan status penyerahan TU & menyusun Tanda Terima...');
+
+      try {
+        const json = await postApi({
+          action: 'generateTandaTerima',
+          selectedItems: items,
+          ttMeta: ttMeta,
+          outputFormat: outputFormat
+        });
+        if (json.status !== 'success') throw new Error(json.message);
+
+        lastTtResult = (json.ttDocUrl || json.ttPdfUrl) ? {
+          ttDocUrl: json.ttDocUrl,
+          ttPdfUrl: json.ttPdfUrl,
+          pdfDownloadUrl: json.pdfDownloadUrl,
+          docxDownloadUrl: json.docxDownloadUrl
+        } : null;
+
+        allRows = (json.rows || []).map(normalizeRowFromServer);
+        if (json.arsipTandaTerima) arsipTandaTerima = json.arsipTandaTerima;
+
+        // Muat dokumen yang baru disimpan ke preview dengan nomor register resmi (mis. TT-ST/2026/001)
+        const savedRec = arsipTandaTerima.find(x => x.idTandaTerima === json.ttId);
+        if (savedRec) archivedPreviewRecord = savedRec;
+
+        ttSelectedKeys.clear();
+        renderSuratList();
+        renderTandaTerimaManager();
+        renderTandaTerimaArsip();
+        renderTandaTerimaPreview();
+        setStatus(json.message);
+
+        if (mode === 'print_and_save') {
+          setTimeout(() => { printTandaTerimaOnly(); }, 150);
+        }
+      } catch (err) {
+        alert('Gagal memproses Tanda Terima TU: ' + err.message);
+        setStatus('Error: ' + err.message);
+      } finally {
+        btnGen.disabled = false;
+        btnPrint.disabled = false;
+      }
+    }
+
+    async function generateTtFromArsip(arsipRowIndex) {
+      setStatus('Membuat file PDF & Docs dari arsip Tanda Terima...');
+      try {
+        const json = await postApi({
+          action: 'generateTandaTerimaFromArsip',
+          arsipRowIndex: arsipRowIndex,
+          layoutMode: document.getElementById('ttLayoutMode').value || 'HALF_A4'
+        });
+        if (json.status !== 'success') throw new Error(json.message);
+
+        lastTtResult = {
+          ttDocUrl: json.ttDocUrl,
+          ttPdfUrl: json.ttPdfUrl,
+          pdfDownloadUrl: json.pdfDownloadUrl,
+          docxDownloadUrl: json.docxDownloadUrl
+        };
+        if (json.arsipTandaTerima) arsipTandaTerima = json.arsipTandaTerima;
+        renderTandaTerimaArsip();
+        renderTandaTerimaPreview();
+        setStatus(json.message);
+      } catch (err) {
+        alert('Gagal membuat PDF arsip: ' + err.message);
+      }
+    }
+
+    async function resetSinglePetugasTu(rowIndex, petugasKey) {
+      if (!confirm('Reset status penyerahan TU petugas ini agar kembali ke status "Siap Serah TU"?')) return;
+      try {
+        const json = await postApi({
+          action: 'resetTandaTerima',
+          rowIndex: rowIndex,
+          petugasKey: petugasKey
+        });
+        if (json.status !== 'success') throw new Error(json.message);
+        allRows = (json.rows || []).map(normalizeRowFromServer);
+        if (json.arsipTandaTerima) arsipTandaTerima = json.arsipTandaTerima;
+        archivedPreviewRecord = null;
+        renderSuratList();
+        renderTandaTerimaManager();
+        renderTandaTerimaArsip();
+        renderTandaTerimaPreview();
+        setStatus(json.message);
+      } catch (err) {
+        alert(err.message);
+      }
+    }
+
+    async function resetArchivedTandaTerima(idTandaTerima) {
+      if (!confirm(`Batalkan & reset seluruh berkas pada register ${idTandaTerima} agar kembali ke status "Siap Serah TU"?`)) return;
+      try {
+        const json = await postApi({
+          action: 'resetTandaTerima',
+          idTandaTerima: idTandaTerima
+        });
+        if (json.status !== 'success') throw new Error(json.message);
+        allRows = (json.rows || []).map(normalizeRowFromServer);
+        if (json.arsipTandaTerima) arsipTandaTerima = json.arsipTandaTerima;
+        archivedPreviewRecord = null;
+        renderSuratList();
+        renderTandaTerimaManager();
+        renderTandaTerimaArsip();
+        renderTandaTerimaPreview();
+        setStatus(json.message);
+      } catch (err) {
+        alert(err.message);
+      }
+    }
+
+    /* =====================================================================
      * API ACTIONS (CRUD, GENERATE SURAT TUGAS, GENERATE KAK)
      * ===================================================================== */
     async function postApi(payload) {
@@ -3394,11 +4487,11 @@
         tanggalSurat: todayId,
         namaPetugas: '', nip: '-', jabatan: 'Mitra BPS', maksud: '',
         wilayahTugas: 'Kabupaten Lembata', waktuMulai: todayId, waktuSelesai: todayId,
-        lampiran: [], alokasi: [], jumlahRangkap: 0,
+        lampiran: [], alokasi: [], statusTuList: [], jumlahRangkap: 0,
         idRpdPpl: '', volPpl: 0, idRpdPml: '', volPml: 0,
         savedIdRpdPpl: '', savedVolPpl: 0, savedIdRpdPml: '', savedVolPml: 0,
         docUrl: '', pdfUrl: '', sheetUrl: '', generated: false,
-        idKak: '', sudahKak: false, kakPdfUrl: '', _dirty: true
+        idKak: '', sudahKak: false, kakPdfUrl: '', _dirty: true, _tuDirty: false
       });
       selectedIdx = allRows.length - 1;
       renderSuratList();
